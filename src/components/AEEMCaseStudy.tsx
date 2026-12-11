@@ -21,7 +21,7 @@ export function AEEMCaseStudy({ source, liveUrl }: { source: string; liveUrl?: s
             <Link
               prefetch={false}
               href="/work"
-              className="text-sm text-accent underline underline-offset-4"
+              className="editorial-kicker text-accent transition-colors hover:text-ivory"
             >
               ← Selected work
             </Link>

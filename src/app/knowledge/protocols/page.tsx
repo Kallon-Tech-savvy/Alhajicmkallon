@@ -63,7 +63,7 @@ export default function ProtocolCourse() {
           <Link
             prefetch={false}
             href="/knowledge"
-            className="text-sm text-accent underline underline-offset-4"
+            className="editorial-kicker inline-flex items-center gap-2 text-accent transition-colors hover:text-ivory"
           >
             ← Knowledge hub
           </Link>

@@ -268,16 +268,18 @@ export default function KnowledgePage() {
           </p>
         </aside>
       </div>
-      <div className="site-container border-t border-border py-10">
-        <p className="editorial-kicker text-accent">Keep learning</p>
-        <h2 className="mt-3 text-2xl font-medium">Missing something?</h2>
-        <p className="mt-3 text-muted">
-          Tell me which topic you want next, or point out a mistake.
-        </p>
-        <Link prefetch={false} href="/contact" className="editorial-link mt-4">
-          Suggest a topic ↗
-        </Link>
-      </div>
+      <section className="site-gutter border-t border-border py-12">
+        <div className="mx-auto max-w-[var(--layout-max)]">
+          <p className="editorial-kicker text-accent">Keep learning</p>
+          <h2 className="mt-3 text-2xl font-medium tracking-tight">Missing something?</h2>
+          <p className="mt-3 text-muted">
+            Tell me which topic you want next, or point out a mistake.
+          </p>
+          <Link prefetch={false} href="/contact" className="editorial-link mt-4">
+            Suggest a topic ↗
+          </Link>
+        </div>
+      </section>
       <Footer showInvitation={false} />
     </main>
   );

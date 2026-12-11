@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { MAX_HISTORY_MESSAGES, MAX_MESSAGE_LENGTH } from '../shared';
-import type { ChatMessage } from '../shared';
+import type { ChatBookingSuggestion, ChatMessage } from '../shared';
 
 type RequestState =
   | { status: 'idle' }
@@ -28,6 +28,7 @@ export function useChatConversation({
 } = {}) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
+  const [booking, setBooking] = useState<ChatBookingSuggestion | null>(null);
   const [request, setRequest] = useState<RequestState>({ status: 'idle' });
   const activeRequest = useRef<AbortController | null>(null);
   const mounted = useRef(false);
@@ -77,6 +78,14 @@ export function useChatConversation({
         typeof payload === 'object' && payload !== null && 'reply' in payload
           ? payload.reply
           : null;
+      const nextBooking =
+        typeof payload === 'object' &&
+        payload !== null &&
+        'booking' in payload &&
+        typeof payload.booking === 'object' &&
+        payload.booking !== null
+          ? (payload.booking as ChatBookingSuggestion)
+          : null;
       if (!response.ok || typeof reply !== 'string' || !reply.trim()) {
         if (response.status === 429)
           throw new Error(
@@ -88,6 +97,7 @@ export function useChatConversation({
       }
       if (mounted.current) {
         setMessages([...next, { role: 'assistant', content: reply.trim() }]);
+        setBooking(nextBooking);
         setRequest({ status: 'idle' });
       }
     } catch (error) {
@@ -115,6 +125,7 @@ export function useChatConversation({
     if (activeRequest.current) return;
     setMessages([]);
     setInput('');
+    setBooking(null);
     setRequest({ status: 'idle' });
   }
 
@@ -122,6 +133,7 @@ export function useChatConversation({
     messages,
     input,
     setInput: editInput,
+    booking,
     sendMessage,
     clearConversation,
     loading: request.status === 'sending',

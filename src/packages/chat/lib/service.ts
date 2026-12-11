@@ -1,5 +1,6 @@
 import { MAX_HISTORY_MESSAGES, MAX_MESSAGE_LENGTH } from '../shared';
 import type { ChatMessage } from '../shared';
+import { detectBookingSuggestion } from './booking';
 import type {
   ChatFailureStage,
   ChatProvider,
@@ -92,8 +93,9 @@ export function createChatService({
           retryAfterSeconds: rate.retryAfterSeconds,
         };
       signal.throwIfAborted();
-      const faq = matchFaq(message);
-      if (faq) return { status: 200, body: { reply: faq } };
+      const faq = matchFaq(message, { allowDetailedAi: Boolean(provider) });
+      const booking = detectBookingSuggestion(message, history);
+      if (faq) return { status: 200, body: booking ? { reply: faq, booking } : { reply: faq } };
       if (!provider) {
         onError(undefined, 'provider_configuration');
         return UNAVAILABLE;
@@ -137,7 +139,8 @@ export function createChatService({
           status: 502,
           body: { error: 'The assistant did not return a reply. Please retry.' },
         };
-      return { status: 200, body: { reply: reply.trim() } };
+      const trimmed = reply.trim();
+      return { status: 200, body: booking ? { reply: trimmed, booking } : { reply: trimmed } };
     }
 
     let rejectOnAbort: (() => void) | undefined;

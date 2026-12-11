@@ -113,7 +113,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     href={project.links.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-border px-5 py-3 text-xs font-medium uppercase tracking-[0.06em] text-ivory hover:bg-surface transition-colors"
+                    className="ui-secondary"
                   >
                     View source code <ArrowUpRight size={14} />
                   </a>

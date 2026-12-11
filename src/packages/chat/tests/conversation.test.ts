@@ -135,3 +135,21 @@ test('editing a failed question clears its obsolete retry action', async () => {
   act(() => result.current.setInput('A different question'));
   assert.equal(result.current.retry, null);
 });
+
+test('booking metadata from responses is surfaced and cleared with the conversation', async () => {
+  const booking = {
+    topic: 'Design and build a product',
+    email: 'dev@alhajikallon.com',
+    summary: 'Build an ordering app',
+    ctaLabel: 'Prepare project booking brief',
+  } as const;
+  const { result } = renderHook(() =>
+    useChatConversation({
+      fetcher: async () => Response.json({ reply: 'Share your timing.', booking }),
+    }),
+  );
+  await act(async () => result.current.sendMessage('Book a call to build an ordering app'));
+  assert.deepEqual(result.current.booking, booking);
+  act(() => result.current.clearConversation());
+  assert.equal(result.current.booking, null);
+});

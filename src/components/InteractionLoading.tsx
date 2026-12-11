@@ -44,8 +44,8 @@ export function InteractionLoading() {
       aria-busy="true"
       className={
         chat
-          ? 'fixed bottom-24 right-4 z-[70] w-[calc(100%-2rem)] max-w-sm border border-border bg-surface p-6 text-ivory shadow-xl'
-          : 'fixed left-4 right-4 top-24 z-[70] mx-auto max-w-xl border border-border bg-surface p-6 text-ivory shadow-xl'
+          ? 'fixed bottom-24 right-4 z-[70] w-[calc(100%-2rem)] max-w-sm border border-border border-t-2 border-t-[var(--ui-action)] bg-surface p-6 text-ivory shadow-[var(--shadow-panel)]'
+          : 'fixed left-4 right-4 top-24 z-[70] mx-auto max-w-xl border border-border border-t-2 border-t-[var(--ui-action)] bg-surface p-6 text-ivory shadow-[var(--shadow-panel)]'
       }
     >
       <button

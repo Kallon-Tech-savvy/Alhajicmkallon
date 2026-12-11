@@ -240,7 +240,7 @@ export function ResearchLibrary({ resources }: { resources: readonly ResearchRes
           <p className="font-mono text-xs text-muted">{resources.length} curated resources</p>
         </div>
 
-        <div className="border-y border-border bg-surface/60 px-4 py-5 sm:px-6">
+        <div className="border-y border-border bg-surface px-4 py-5 sm:px-6">
           <div className="grid gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <label htmlFor="source-search" className="mb-2 block text-sm font-medium">
@@ -330,7 +330,7 @@ export function ResearchLibrary({ resources }: { resources: readonly ResearchRes
             {filtered.map((resource) => (
               <li
                 key={resource.id}
-                className="flex min-w-0 flex-col border border-border bg-surface p-5 sm:p-6"
+                className="flex min-w-0 flex-col border border-border bg-surface p-5 transition-colors hover:border-[var(--ui-border)] sm:p-6"
               >
                 <article className="flex h-full flex-col">
                   <p className="editorial-kicker text-accent">

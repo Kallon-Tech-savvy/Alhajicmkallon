@@ -6,6 +6,8 @@ import { Send, CheckCircle2 } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { buildContactMailto } from '@/lib/contact-form.mjs';
 import { CONTACT_INTENTS } from '@/lib/contact-intents.mjs';
+import { CHAT_BOOKING_DRAFT_KEY } from '@/packages/chat/shared';
+import type { ChatBookingDraft } from '@/packages/chat/shared';
 
 type TurnstileApi = {
   render: (
@@ -35,6 +37,7 @@ export function ContactForm() {
   );
   const [statusMessage, setStatusMessage] = useState('');
   const [selectedIntent, setSelectedIntent] = useState<string>('');
+  const [draftLoadedFromChat, setDraftLoadedFromChat] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -59,6 +62,33 @@ export function ContactForm() {
     },
     [],
   );
+
+  useEffect(() => {
+    // Hydrate an optional booking draft passed from the chat widget after initial paint.
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        const raw = window.sessionStorage.getItem(CHAT_BOOKING_DRAFT_KEY);
+        if (!raw) return;
+        window.sessionStorage.removeItem(CHAT_BOOKING_DRAFT_KEY);
+        const parsed = JSON.parse(raw) as Partial<ChatBookingDraft>;
+        if (
+          typeof parsed.intent === 'string' &&
+          (CONTACT_INTENTS as readonly string[]).includes(parsed.intent)
+        ) {
+          setSelectedIntent(parsed.intent);
+        }
+        if (typeof parsed.message === 'string' && parsed.message.trim()) {
+          setFormData((current) =>
+            current.message.trim() ? current : { ...current, message: parsed.message!.trim() },
+          );
+        }
+        setDraftLoadedFromChat(true);
+      } catch {
+        /* Storage may be unavailable; standard form usage continues unaffected. */
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   // Cloudflare's flexible widget has a 300px minimum width. Narrow mobile
   // containers need the 150px compact widget instead of horizontal overflow.
@@ -202,6 +232,21 @@ export function ContactForm() {
                 be unsure.
               </p>
             </div>
+            {draftLoadedFromChat && (
+              <div role="status" className="ui-notice flex items-start justify-between gap-3">
+                <p>
+                  Brief prepared from your chat notes. Review the topic and message, add your name
+                  and email, and send when ready.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setDraftLoadedFromChat(false)}
+                  className="ui-ghost min-h-8 shrink-0 px-2 py-1 text-xs"
+                >
+                  Dismiss
+                </button>
+              </div>
+            )}
             <fieldset>
               <legend className="ui-label">What do you need help with? (optional)</legend>
               <div className="flex flex-wrap gap-2">

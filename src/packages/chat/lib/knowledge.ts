@@ -75,6 +75,27 @@ export const CONTACT_CHUNK: KnowledgeChunk = {
   content:
     'Use the contact form at /contact. General enquiries: info@alhajikallon.com. Development enquiries: dev@alhajikallon.com. No public phone or WhatsApp number. The assistant cannot submit forms, send messages, book meetings or promise a response time.',
 };
+export const BOOKING_CHUNK: KnowledgeChunk = {
+  id: 'booking',
+  title: 'Booking calls and starting a project',
+  keywords: [
+    'book',
+    'booking',
+    'schedule',
+    'call',
+    'meeting',
+    'consultation',
+    'appointment',
+    'calendar',
+    'time slot',
+    'availability',
+    'timeline',
+    'start a project',
+    'hire',
+  ],
+  content:
+    'Alhaji does not publish an automated live calendar or fixed open slots. Calls and project starts are arranged directly by email or through the Contact page after sharing brief context: (1) what needs to change or be built, (2) who it affects, and (3) preferred days, timezone or timing limits. Idea-clarification enquiries go to info@alhajikallon.com; product build or improvement enquiries go to dev@alhajikallon.com. Visitors can prepare an editable booking brief in the chat widget to carry straight into the Contact form or an email draft.',
+};
 export const EXTRA_CHUNKS: KnowledgeChunk[] = [];
 export const KNOWLEDGE_CHUNKS = [
   IDENTITY_CHUNK,
@@ -82,6 +103,7 @@ export const KNOWLEDGE_CHUNKS = [
   ...PROJECT_CHUNKS,
   PROJECT_INDEX_CHUNK,
   CONTACT_CHUNK,
+  BOOKING_CHUNK,
   ...EXTRA_CHUNKS,
 ];
 export const FAQ_ENTRIES: FaqEntry[] = [
@@ -91,6 +113,25 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     minMatches: 1,
     answer:
       'A design engineer connects experience design and software engineering: understanding a problem, shaping how a product works and building it. Alhaji combines product discovery, interface design and frontend development. Read the About page for his approach or Work for published examples.',
+  },
+  {
+    id: 'booking',
+    triggerKeywords: [
+      'how do i book a project call',
+      'book a call',
+      'book a meeting',
+      'schedule a call',
+      'schedule a meeting',
+      'book a consultation',
+      'discovery call',
+      'booking',
+      'time slot',
+      'appointment',
+      'calendar',
+    ],
+    minMatches: 1,
+    answer:
+      'Alhaji arranges discovery calls directly rather than through an automated calendar. Use the booking brief below to carry your context to the Contact page (or email info@alhajikallon.com for early ideas, dev@alhajikallon.com for product builds), and include what you are working on plus your preferred days and timezone.',
   },
   {
     id: 'availability',
@@ -103,7 +144,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     ],
     minMatches: 1,
     answer:
-      'To discuss a project or confirm availability, use the Contact page. Share the problem, intended users and any timing constraints. General enquiries go to info@alhajikallon.com; development enquiries go to dev@alhajikallon.com.',
+      'To discuss a project or confirm availability, prepare a short brief below or open the Contact page. Share the problem, intended users and any timing constraints. General enquiries go to info@alhajikallon.com; development enquiries go to dev@alhajikallon.com.',
   },
   {
     id: 'pricing',

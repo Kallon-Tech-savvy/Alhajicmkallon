@@ -227,7 +227,7 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                       href={item.href}
                       prefetch={false}
                       onClick={onClose}
-                      className="ui-search-tile"
+                      className="ui-search-tile border-b-0"
                     >
                       <div className="mt-1 text-muted" aria-hidden="true">
                         {item.icon}

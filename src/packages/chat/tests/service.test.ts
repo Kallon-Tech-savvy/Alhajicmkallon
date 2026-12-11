@@ -283,3 +283,31 @@ test('every visible starter succeeds without an AI provider or paid quota reserv
   assert.equal(reservations.length, CHAT_STARTER_QUESTIONS.length);
   assert.ok(reservations.every((key) => key.includes(':ip:')));
 });
+
+test('booking requests attach tailored routing without replacing detailed AI scoping', async () => {
+  const f = fixture();
+  const buildCall = await f.service(
+    call({
+      message:
+        'I would like to book a call next week to build a web application for our clinic in Freetown.',
+    }),
+  );
+  assert.equal(buildCall.status, 200);
+  assert.equal(f.completed.length, 1);
+  assert.equal(buildCall.body.booking?.topic, 'Design and build a product');
+  assert.equal(buildCall.body.booking?.email, 'dev@alhajikallon.com');
+  assert.match(buildCall.body.booking?.summary ?? '', /clinic in Freetown/);
+
+  const improveCall = await f.service(
+    call({ message: 'Can we schedule a meeting to audit and improve our existing website?' }),
+  );
+  assert.equal(improveCall.status, 200);
+  assert.equal(improveCall.body.booking?.topic, 'Improve a product');
+  assert.equal(improveCall.body.booking?.email, 'dev@alhajikallon.com');
+
+  const ideaCall = await f.service(call({ message: 'How do I book a project call?' }));
+  assert.equal(ideaCall.status, 200);
+  assert.equal(ideaCall.body.booking?.topic, 'Clarify an idea');
+  assert.equal(ideaCall.body.booking?.email, 'info@alhajikallon.com');
+  assert.equal(ideaCall.body.booking?.summary, '');
+});
