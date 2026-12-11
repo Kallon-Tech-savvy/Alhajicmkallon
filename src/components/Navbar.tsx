@@ -15,9 +15,9 @@ export function Navbar() {
           <Image
             src="/assets/brand/portrait-logo.png"
             alt=""
-            width={40}
-            height={40}
-            sizes="40px"
+            width={36}
+            height={36}
+            sizes="36px"
             className="brand-logo"
           />
           <span className="brand-name">
@@ -25,10 +25,10 @@ export function Navbar() {
           </span>
         </Link>
         <div className="flex items-center gap-3">
+          <NavbarInteractions />
           <div className="hidden lg:block">
             <ThemeSelect />
           </div>
-          <NavbarInteractions />
         </div>
       </div>
     </nav>

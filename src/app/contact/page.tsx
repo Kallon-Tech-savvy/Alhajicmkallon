@@ -36,9 +36,9 @@ export default function ContactPage() {
       <section className="page-intro site-gutter relative overflow-hidden">
         <div className="max-w-[var(--layout-max)] mx-auto relative z-10">
           <Reveal variant="up" className="max-w-3xl">
-            <p className="font-display text-xs tracking-normal text-accent mb-5">Contact</p>
-            <h1 className="page-title font-display tracking-[-0.03em] mb-4">
-              Tell me what <span className="text-ivory/80">needs to change.</span>
+            <p className="editorial-kicker text-accent mb-6">Contact</p>
+            <h1 className="page-title mb-5">
+              Tell me what <span>needs to change.</span>
             </h1>
             <p className="text-base md:text-lg text-muted max-w-2xl leading-relaxed">
               An early idea, a difficult process or a product that needs work: start with what you
@@ -49,12 +49,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="site-gutter" aria-labelledby="after-enquiry-heading">
+      <section className="site-gutter pt-10" aria-labelledby="after-enquiry-heading">
         <div className="mx-auto max-w-[var(--layout-max)]">
-          <details className="rounded-lg border border-border bg-surface p-5">
+          <details className="border border-border bg-surface p-6">
             <summary
               id="after-enquiry-heading"
-              className="cursor-pointer py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="cursor-pointer py-1 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               What happens after I send a message?
             </summary>
@@ -67,36 +67,34 @@ export default function ContactPage() {
         </div>
       </section>
       <section className="section-space site-gutter">
-        <div className="max-w-[var(--layout-max)] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12">
+        <div className="max-w-[var(--layout-max)] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* The primary enquiry form comes first in the reading and tab order. */}
           <ContactForm />
 
           {/* Other ways to contact me */}
-          <Reveal variant="up" delay={60} className="lg:col-span-5 space-y-12">
+          <Reveal variant="up" delay={60} className="lg:col-span-5 space-y-10">
             <div>
-              <h2 className="font-display text-accent text-xs font-semibold tracking-normal mb-6">
-                Email me directly
-              </h2>
-              <div className="p-6 glass-frost-light rounded-xl flex items-center gap-4 group">
-                <div className="p-3 bg-accent/10 text-accent rounded-xl group-hover:bg-accent group-hover:text-midnight transition-colors duration-300">
+              <h2 className="editorial-kicker text-accent mb-5">Email me directly</h2>
+              <div className="p-6 ui-panel flex items-start gap-4 group">
+                <div className="p-3 border border-border bg-midnight text-accent transition-colors">
                   <Mail size={20} />
                 </div>
                 <div>
-                  <div className="text-xs font-display font-medium text-muted mb-1">
+                  <div className="text-xs font-medium text-muted mb-1">
                     New projects and general enquiries
                   </div>
                   <a
                     href="mailto:info@alhajikallon.com"
-                    className="text-lg font-display font-bold hover:text-accent transition-colors duration-300 underline-grow"
+                    className="text-lg font-medium hover:text-accent transition-colors underline-grow"
                   >
                     info@alhajikallon.com
                   </a>
-                  <div className="mt-4 text-xs font-display font-medium text-muted mb-1">
+                  <div className="mt-4 text-xs font-medium text-muted mb-1">
                     Technical and development questions
                   </div>
                   <a
                     href="mailto:dev@alhajikallon.com"
-                    className="text-lg font-display font-bold hover:text-accent transition-colors duration-300 underline-grow"
+                    className="text-lg font-medium hover:text-accent transition-colors underline-grow"
                   >
                     dev@alhajikallon.com
                   </a>
@@ -105,10 +103,8 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h2 className="mb-6 text-xs font-semibold text-accent">
-                Other places to find my work
-              </h2>
-              <div className="grid grid-cols-1 gap-3">
+              <h2 className="editorial-kicker mb-5 text-accent">Other places to find my work</h2>
+              <div className="grid grid-cols-1 divide-y divide-border border border-border">
                 {[
                   {
                     name: 'LinkedIn',
@@ -141,29 +137,27 @@ export default function ContactPage() {
                     desc: 'Community updates',
                   },
                 ].map((social, i) => (
-                  <Reveal key={social.name} variant="up" delay={i * 50}>
+                  <Reveal key={social.name} variant="up" delay={i * 40}>
                     <a
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-5 glass-frost-light hover:border-accent/20 transition-colors duration-300 rounded-xl group"
+                      className="flex items-center justify-between p-5 bg-surface hover:bg-[var(--ui-field-hover)] transition-colors group"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="text-muted group-hover:text-accent transition-colors duration-300">
+                        <div className="text-muted group-hover:text-accent transition-colors">
                           {social.icon}
                         </div>
                         <div>
-                          <div className="font-display font-bold text-sm text-ivory group-hover:text-accent transition-colors duration-300">
+                          <div className="font-medium text-sm text-ivory group-hover:text-accent transition-colors">
                             {social.name}
                           </div>
-                          <div className="text-xs text-muted tracking-wide mt-0.5">
-                            {social.desc}
-                          </div>
+                          <div className="text-xs text-muted mt-0.5">{social.desc}</div>
                         </div>
                       </div>
                       <ArrowRight
                         size={16}
-                        className="text-muted group-hover:text-accent group-hover:translate-x-1 transition-all duration-300"
+                        className="text-muted group-hover:text-accent group-hover:translate-x-1 transition-all"
                       />
                     </a>
                   </Reveal>

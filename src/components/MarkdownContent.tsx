@@ -14,7 +14,10 @@ function renderInline(source: string): InlinePart[] {
     else if (token.startsWith('*')) parts.push(<em key={match.index}>{token.slice(1, -1)}</em>);
     else if (token.startsWith('`'))
       parts.push(
-        <code key={match.index} className="rounded bg-navy px-1.5 py-0.5 text-[0.9em]">
+        <code
+          key={match.index}
+          className="border border-border bg-surface px-1.5 py-0.5 text-[0.875em]"
+        >
           {token.slice(1, -1)}
         </code>,
       );
@@ -81,17 +84,17 @@ export function MarkdownContent({ source }: { source: string }) {
           return (
             <figure
               key={index}
-              className="code-example min-w-0 max-w-full rounded-xl border border-border bg-surface"
+              className="code-example min-w-0 max-w-full border border-border bg-surface"
             >
               <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 text-xs text-muted">
-                <span className="font-semibold text-ivory">{label}</span>
+                <span className="font-medium text-ivory">{label}</span>
                 <span>Long lines scroll horizontally</span>
               </figcaption>
               <pre
                 tabIndex={0}
                 role="region"
                 aria-label={`${label} example ${index + 1}, horizontally scrollable`}
-                className="max-w-full overflow-x-auto rounded-b-xl p-4 text-sm leading-relaxed md:p-5"
+                className="max-w-full overflow-x-auto p-4 text-sm leading-relaxed md:p-5"
               >
                 <code>{code}</code>
               </pre>
@@ -103,7 +106,7 @@ export function MarkdownContent({ source }: { source: string }) {
         if (heading) {
           const level = heading[1].length;
           const className =
-            'font-display font-bold tracking-tight text-ivory ' +
+            'font-medium tracking-tight text-ivory ' +
             (level <= 2 ? 'text-2xl md:text-3xl' : level === 3 ? 'text-xl' : 'text-lg');
           if (level <= 2)
             return (
@@ -153,7 +156,7 @@ export function MarkdownContent({ source }: { source: string }) {
             </blockquote>
           );
         return (
-          <p key={index} className="leading-relaxed text-ivory/90">
+          <p key={index} className="leading-relaxed text-ivory">
             {lines.map((line, i) => (
               <React.Fragment key={i}>
                 {i > 0 && <br />}

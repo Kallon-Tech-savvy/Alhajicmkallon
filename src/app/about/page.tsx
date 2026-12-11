@@ -109,7 +109,7 @@ export default function AboutPage() {
         }}
       />
       <Navbar />
-      <header className="page-intro site-gutter border-b border-border">
+      <header className="page-intro site-gutter">
         <div className="mx-auto max-w-[var(--layout-max)]">
           <p className="editorial-kicker mb-6 text-accent">About / Freetown, Sierra Leone</p>
           <h1 className="page-title">
@@ -166,7 +166,7 @@ export default function AboutPage() {
           </figure>
           <div className="max-w-2xl space-y-6 text-lg leading-relaxed md:col-span-7 md:col-start-6">
             <p className="editorial-kicker text-accent">The perspective behind my work</p>
-            <h2 className="text-3xl font-semibold leading-tight tracking-tight">
+            <h2 className="text-3xl font-medium leading-tight tracking-tight">
               A good implementation
               <br />
               starts before the code.
@@ -200,12 +200,12 @@ export default function AboutPage() {
                 key={value.num}
                 className="grid gap-3 border-b border-border py-6 first:pt-0 sm:grid-cols-[3rem_1fr]"
               >
-                <span className="font-mono text-xs text-muted">{value.num}</span>
+                <span className="font-mono text-xs tabular-nums text-accent">{value.num}</span>
                 <div>
-                  <h3 className="text-xl font-semibold">{value.title}</h3>
+                  <h3 className="text-xl font-medium tracking-tight">{value.title}</h3>
                   <p className="mt-2 max-w-2xl leading-relaxed text-muted">{value.desc}</p>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-                    <strong className="text-ivory font-medium">For you:</strong> {value.forYou}
+                    <strong className="font-medium text-ivory">For you:</strong> {value.forYou}
                   </p>
                 </div>
               </article>
@@ -217,7 +217,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[var(--layout-max)] gap-8 md:grid-cols-12">
           <div className="md:col-span-3">
             <p className="editorial-kicker text-accent">Background</p>
-            <h2 className="mt-3 text-3xl font-medium">At a glance.</h2>
+            <h2 className="mt-3 text-3xl font-medium tracking-tight">At a glance.</h2>
           </div>
           <dl className="md:col-span-9">
             {BACKGROUND.map(([label, detail]) => (
@@ -225,7 +225,7 @@ export default function AboutPage() {
                 key={label}
                 className="grid gap-2 border-b border-border py-5 first:pt-0 sm:grid-cols-[8rem_1fr]"
               >
-                <dt className="text-sm font-semibold">{label}</dt>
+                <dt className="text-sm font-medium">{label}</dt>
                 <dd className="text-muted">{detail}</dd>
               </div>
             ))}

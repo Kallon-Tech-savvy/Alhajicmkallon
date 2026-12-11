@@ -361,11 +361,11 @@ export function ContactForm() {
             as="div"
             className="py-16 flex flex-col items-center text-center space-y-6"
           >
-            <div className="w-16 h-16 bg-pride-blue/15 text-accent rounded-md flex items-center justify-center shadow-lg">
-              <CheckCircle2 size={32} />
+            <div className="w-14 h-14 border border-border bg-midnight text-accent flex items-center justify-center">
+              <CheckCircle2 size={28} />
             </div>
             <div>
-              <h3 className="font-display text-2xl font-normal text-ivory">Enquiry submitted</h3>
+              <h3 className="text-2xl font-normal text-ivory">Enquiry submitted</h3>
               <p className="text-muted font-body text-sm mt-2 max-w-xs leading-relaxed">
                 {statusMessage ||
                   'Your enquiry has been submitted for delivery. I’ll respond when I can.'}

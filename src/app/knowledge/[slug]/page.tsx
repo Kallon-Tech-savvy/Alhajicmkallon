@@ -81,20 +81,18 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
         }}
       />
       <Navbar />
-      <section className="page-intro site-gutter border-b border-border">
+      <section className="page-intro site-gutter">
         <div className="max-w-4xl mx-auto">
           <Link
             href={lessonIndex >= 0 ? '/knowledge/protocols' : '/knowledge'}
-            className="inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-widest mb-10"
+            className="editorial-kicker inline-flex items-center gap-2 text-accent mb-10"
           >
             <ArrowLeft size={14} />{' '}
             {lessonIndex >= 0 ? 'Back to protocol course' : 'Back to Knowledge Hub'}
           </Link>
           <Reveal variant="up">
-            <p className="text-accent text-xs uppercase tracking-widest mb-5">{entry.category}</p>
-            <h1 className="page-title font-display font-bold tracking-tight leading-tight mb-7">
-              {entry.title}
-            </h1>
+            <p className="editorial-kicker text-accent mb-5">{entry.category}</p>
+            <h1 className="page-title mb-7">{entry.title}</h1>
             <p className="text-muted text-lg leading-relaxed">{entry.excerpt}</p>
           </Reveal>
         </div>
@@ -153,7 +151,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
       {lessonIndex === 0 && <ProtocolInfographics />}
       {lessonIndex > 0 && <ProtocolLessonVisual lessonIndex={lessonIndex} />}
       <section className="section-space site-gutter">
-        <article className="max-w-3xl mx-auto font-body text-base md:text-lg">
+        <article className="editorial-story max-w-3xl mx-auto">
           <MarkdownContent source={entry.content} />
         </article>
       </section>
@@ -184,7 +182,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
                 <Link
                   prefetch={false}
                   href={`/knowledge/${previous.slug}`}
-                  className="rounded-lg border border-border p-4 text-sm leading-relaxed hover:bg-surface"
+                  className="border border-border p-5 text-sm leading-relaxed transition-colors hover:bg-surface"
                 >
                   ← Previous: {previous.title}
                 </Link>
@@ -193,7 +191,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
                 <Link
                   prefetch={false}
                   href={`/knowledge/${next.slug}`}
-                  className="rounded-lg border border-border p-4 text-sm leading-relaxed hover:bg-surface"
+                  className="border border-border p-5 text-sm leading-relaxed transition-colors hover:bg-surface"
                 >
                   Next: {next.title} →
                 </Link>

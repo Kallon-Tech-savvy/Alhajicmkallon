@@ -18,7 +18,7 @@ export function ProtocolCourseNav({ currentSlug }: { currentSlug: string }) {
         <p className="text-sm font-medium">
           Lesson {index + 1} of {PROTOCOL_LESSONS.length} · {stages[Math.floor(index / 3)]}
         </p>
-        <details className="mt-3 rounded-lg border border-border bg-surface">
+        <details className="mt-3 border border-border bg-surface">
           <summary className="cursor-pointer px-5 py-4 font-medium text-accent">
             Choose a lesson
           </summary>
@@ -40,7 +40,7 @@ export function ProtocolCourseNav({ currentSlug }: { currentSlug: string }) {
                             prefetch={false}
                             href={`/knowledge/${lesson.slug}`}
                             aria-current={current ? 'page' : undefined}
-                            className={`flex min-h-12 gap-3 rounded-md border px-3 py-3 text-sm leading-relaxed ${current ? 'border-accent font-semibold text-ivory' : 'border-transparent text-accent hover:border-border hover:bg-midnight'}`}
+                            className={`flex min-h-12 gap-3 border px-3 py-3 text-sm leading-relaxed transition-colors ${current ? 'border-accent font-medium text-ivory' : 'border-transparent text-accent hover:border-border hover:bg-midnight'}`}
                           >
                             <span className="shrink-0 font-mono">
                               {String(group * 3 + offset + 1).padStart(2, '0')}

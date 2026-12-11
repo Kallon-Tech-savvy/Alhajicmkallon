@@ -55,7 +55,7 @@ export default function WorkPage() {
       <FeaturedWork variant="work" />
       <section className="site-gutter border-t border-border py-12">
         <div className="mx-auto flex max-w-[var(--layout-max)] flex-wrap items-center justify-between gap-6">
-          <h2 className="text-2xl font-semibold">Want help with a project?</h2>
+          <h2 className="text-2xl font-medium tracking-tight">Want help with a project?</h2>
           <Link prefetch={false} href="/contact" className="editorial-link">
             Describe your project
           </Link>

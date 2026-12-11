@@ -192,13 +192,13 @@ export default function FAQPage() {
 
       <section className="page-intro site-gutter">
         <div className="mx-auto max-w-[var(--layout-max)]">
-          <p className="mb-6 font-display text-xs uppercase tracking-[0.16em] text-accent">
+          <p className="editorial-kicker mb-6 text-accent">
             About my work · Answers to common questions
           </p>
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <h1 className="page-title font-display tracking-tight">
-                Frequently asked <span className="block text-accent">questions.</span>
+              <h1 className="page-title">
+                Frequently asked <span>questions.</span>
               </h1>
             </div>
             <p className="max-w-xl text-base leading-relaxed text-muted lg:col-span-4">
@@ -209,9 +209,9 @@ export default function FAQPage() {
         </div>
       </section>
 
-      <section className="section-space site-gutter pb-28">
+      <section className="section-space site-gutter pb-24">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-10 border-y border-border py-5">
+          <div className="mb-12 border-y border-border py-5">
             <p className="max-w-3xl text-sm leading-relaxed text-muted">
               I’m Alhaji C.M. Kallon, a design engineer based in Freetown, Sierra Leone. I help
               founders, businesses and organisations turn unclear ideas into useful digital products
@@ -226,19 +226,16 @@ export default function FAQPage() {
               className="mb-14"
             >
               <div className="mb-5 flex items-center gap-4">
-                <span className="font-display text-xs text-accent">
+                <span className="editorial-kicker text-accent">
                   {String(groupIndex + 1).padStart(2, '0')}
                 </span>
-                <h2
-                  id={`faq-group-${groupIndex}`}
-                  className="font-display text-sm font-bold uppercase tracking-[0.2em] text-ivory"
-                >
+                <h2 id={`faq-group-${groupIndex}`} className="editorial-kicker text-ivory">
                   {group.category}
                 </h2>
-                <span className="h-px flex-1 bg-navy" />
+                <span className="h-px flex-1 bg-border" />
               </div>
 
-              <div className="divide-y divide-white/10 border-y border-border">
+              <div className="divide-y divide-border border-y border-border">
                 {group.items.map((item, itemIndex) => (
                   <details
                     key={item.question}
@@ -251,7 +248,7 @@ export default function FAQPage() {
                       </h3>
                       <span
                         aria-hidden="true"
-                        className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center border border-border font-display text-sm text-accent transition-transform group-open:rotate-45"
+                        className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center border border-border font-mono text-sm text-accent transition-transform duration-200 group-open:rotate-45"
                       >
                         +
                       </span>
@@ -264,7 +261,7 @@ export default function FAQPage() {
                             <Link
                               key={link.href}
                               href={link.href}
-                              className="text-sm font-medium text-accent underline decoration-pride-blue/40 underline-offset-4 hover:decoration-pride-blue"
+                              className="text-sm font-medium text-accent underline underline-offset-4 hover:text-ivory"
                               target={link.href.startsWith('http') ? '_blank' : undefined}
                               rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                             >
@@ -281,24 +278,16 @@ export default function FAQPage() {
           ))}
 
           <div className="mt-16 border border-border bg-surface p-7 md:p-10">
-            <p className="mb-3 font-display text-xs uppercase tracking-[0.16em] text-accent">
-              Have a project in mind?
-            </p>
-            <h2 className="mb-4 font-display text-2xl font-bold tracking-tight md:text-3xl">
+            <p className="editorial-kicker mb-3 text-accent">Have a project in mind?</p>
+            <h2 className="mb-4 text-2xl font-medium tracking-tight md:text-3xl">
               Start with the problem.
             </h2>
             <p className="mb-7 max-w-2xl text-sm leading-relaxed text-muted">
               You do not need a finished brief. Tell me what you are trying to achieve, what you
               know so far and where you need help.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center border border-pride-blue/50 bg-pride-blue/10 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-pride-blue/20"
-            >
-              Discuss a project{' '}
-              <span aria-hidden="true" className="ml-3">
-                ↗
-              </span>
+            <Link href="/contact" className="ui-primary">
+              Discuss a project <span aria-hidden="true">↗</span>
             </Link>
           </div>
 

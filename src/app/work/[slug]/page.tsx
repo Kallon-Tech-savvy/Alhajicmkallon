@@ -78,18 +78,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         }}
       />
       <Navbar />
-      <section className="page-intro site-gutter border-b border-border">
+      <section className="page-intro site-gutter">
         <div className="max-w-4xl mx-auto">
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-widest mb-10"
-          >
+          <Link href="/work" className="editorial-kicker inline-flex items-center gap-2 text-accent mb-10">
             <ArrowLeft size={14} /> Back to selected work
           </Link>
           <Reveal variant="up">
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <p className="text-accent text-xs uppercase tracking-widest">{project.role}</p>
-              <span className="text-xs uppercase tracking-widest text-muted border border-border px-2 py-1">
+              <p className="editorial-kicker text-accent">{project.role}</p>
+              <span className="editorial-kicker text-muted border border-border px-2.5 py-1">
                 {project.links?.live
                   ? 'Live website'
                   : project.role.toLowerCase().includes('in progress')
@@ -97,9 +94,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     : 'Case study'}
               </span>
             </div>
-            <h1 className="page-title font-display font-bold tracking-tight leading-tight mb-7">
-              {project.title}
-            </h1>
+            <h1 className="page-title mb-7">{project.title}</h1>
             <p className="text-muted text-lg md:text-xl leading-relaxed">{project.summary}</p>
             {(project.links?.live || project.links?.source) && (
               <div className="flex flex-wrap gap-5 mt-8">
@@ -108,7 +103,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     href={project.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-accent text-midnight px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-ivory transition-colors"
+                    className="ui-primary"
                   >
                     Visit live project <ArrowUpRight size={14} />
                   </a>
@@ -118,7 +113,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     href={project.links.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-border px-5 py-3 text-xs font-bold uppercase tracking-widest text-ivory hover:border-accent hover:text-accent transition-colors"
+                    className="inline-flex items-center gap-2 border border-border px-5 py-3 text-xs font-medium uppercase tracking-[0.06em] text-ivory hover:bg-surface transition-colors"
                   >
                     View source code <ArrowUpRight size={14} />
                   </a>
@@ -130,7 +125,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {project.technologies.map((technology) => (
                   <li
                     key={technology}
-                    className="border border-border rounded-full px-3 py-1 text-xs text-muted"
+                    className="border border-border bg-surface px-3 py-1 text-xs text-muted"
                   >
                     {technology}
                   </li>
@@ -141,7 +136,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
       </section>
       <section className="section-space site-gutter">
-        <article className="max-w-3xl mx-auto font-body text-base md:text-lg">
+        <article className="editorial-story max-w-3xl mx-auto">
           <MarkdownContent source={project.body ?? project.description} />
         </article>
       </section>

@@ -92,25 +92,21 @@ export default async function ArticleTemplate({ params }: PageProps) {
         }}
       />
       <Navbar />
-      <section className="page-intro site-gutter border-b border-border">
+      <section className="page-intro site-gutter">
         <div className="max-w-4xl mx-auto">
           <Link
             href="/writing"
-            className="inline-flex items-center gap-2 text-accent font-display font-black text-xs uppercase tracking-widest mb-12 hover:text-ivory transition-colors"
+            className="editorial-kicker inline-flex items-center gap-2 text-accent mb-10 hover:text-ivory transition-colors"
           >
             <ArrowLeft size={14} /> Back to Writing
           </Link>
           <Reveal variant="up">
-            <div className="text-accent font-display text-xs font-bold uppercase tracking-widest mb-5">
-              {article.category}
-            </div>
-            <h1 className="page-title font-display font-bold tracking-tight mb-8 leading-tight">
-              {article.title}
-            </h1>
+            <div className="editorial-kicker text-accent mb-5">{article.category}</div>
+            <h1 className="page-title mb-8">{article.title}</h1>
             <p className="text-muted text-lg md:text-xl font-body leading-relaxed border-l-2 border-accent pl-6">
               {article.excerpt}
             </p>
-            <div className="mt-6 text-muted font-display text-xs uppercase tracking-widest">
+            <div className="editorial-kicker mt-6 text-muted">
               By{' '}
               <Link href="/about" className="hover:underline">
                 Alhaji C.M. Kallon
@@ -130,13 +126,13 @@ export default async function ArticleTemplate({ params }: PageProps) {
               width={article.cover.width}
               height={article.cover.height}
               sizes="(max-width: 640px) calc(100vw - 2.5rem), 576px"
-              className="h-auto w-full rounded-xl"
+              className="h-auto w-full border border-border"
             />
           </figure>
         </section>
       )}
       <section className="section-space site-gutter">
-        <article className="max-w-3xl mx-auto font-body text-base md:text-lg">
+        <article className="editorial-story max-w-3xl mx-auto">
           <MarkdownContent source={article.content} />
         </article>
       </section>

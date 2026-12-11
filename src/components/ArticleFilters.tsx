@@ -60,23 +60,25 @@ export function ArticleFilters({ entries }: { entries: readonly WritingListItem[
         </div>
       )}
       {filtered.length ? (
-        <div className="space-y-4">
+        <div className="divide-y divide-border border border-border">
           {filtered.map((entry) => (
             <Link
               key={entry.slug}
               href={`/writing/${entry.slug}`}
-              className="block border border-border p-6 hover:border-accent/40 transition-colors"
+              className="group block bg-midnight p-6 transition-colors hover:bg-surface"
             >
-              <p className="text-accent text-xs uppercase tracking-widest mb-3">
+              <p className="editorial-kicker text-accent mb-3">
                 {entry.category} · {entry.date}
               </p>
-              <h2 className="font-display text-2xl font-bold mb-3">{entry.title}</h2>
+              <h2 className="text-2xl font-medium tracking-tight mb-3 group-hover:text-accent transition-colors">
+                {entry.title}
+              </h2>
               <p className="text-muted leading-relaxed">{entry.excerpt}</p>
             </Link>
           ))}
         </div>
       ) : (
-        <p className="border border-border p-6 text-muted" role="status">
+        <p className="border border-border bg-surface p-6 text-muted" role="status">
           {entries.length
             ? 'No writing matches those filters. Try another search or topic.'
             : 'Nothing published here yet. My first notes are on their way. For now, read my essays on Substack below.'}

@@ -221,13 +221,13 @@ export function NavbarInteractions() {
           >
             <div className="mx-auto w-full max-w-lg">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <p className="text-sm font-medium text-[var(--color-muted)]">Navigation</p>
+                <p className="editorial-kicker text-[var(--color-muted)]">Navigation</p>
                 <ThemeSelect />
               </div>
-              <h2 className="mb-6 mt-2 text-3xl font-bold tracking-tight text-[var(--color-ivory)]">
+              <h2 className="mb-6 mt-2 text-2xl font-normal tracking-tight text-[var(--color-ivory)]">
                 Where would you like to go?
               </h2>
-              <div className="mobile-primary-links">
+              <div className="mobile-primary-links border-t border-[var(--color-border)]">
                 {LINKS.map(({ name, href, description }) => {
                   const current = isActivePath(pathname, href);
                   return (
@@ -238,20 +238,25 @@ export function NavbarInteractions() {
                       aria-current={current ? 'page' : undefined}
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={
-                        'flex min-h-14 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xl font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] ' +
+                        'flex min-h-14 items-center justify-between gap-3 border-b px-4 py-3.5 text-lg font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] ' +
                         (current
                           ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-midnight'
-                          : 'border-[var(--color-border)] bg-surface text-[var(--color-ivory)] hover:border-[var(--color-accent)] hover:bg-[var(--color-navy)]')
+                          : 'border-[var(--color-border)] bg-surface text-[var(--color-ivory)] hover:bg-[var(--color-navy)]')
                       }
                     >
                       <span>
                         <span className="block">{name}</span>
-                        <span className="mt-1 block text-sm font-normal leading-relaxed">
+                        <span
+                          className={
+                            'mt-1 block text-sm font-normal leading-relaxed ' +
+                            (current ? 'text-midnight/85' : 'text-[var(--color-muted)]')
+                          }
+                        >
                           {description}
                         </span>
                       </span>
                       {current ? (
-                        <span className="shrink-0 text-xs font-medium">You are here</span>
+                        <span className="editorial-kicker shrink-0">Current</span>
                       ) : (
                         <span aria-hidden="true" className="text-[var(--color-muted)]">
                           →
@@ -275,9 +280,9 @@ export function NavbarInteractions() {
                           : undefined
                     }
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="mb-3 block rounded-lg border border-border bg-surface px-3 py-4 text-accent hover:bg-midnight"
+                    className="mb-3 block border border-border bg-surface px-4 py-3.5 text-accent transition-colors hover:bg-midnight"
                   >
-                    <span className="block text-base font-semibold">Protocol course</span>
+                    <span className="block text-base font-medium">Protocol course</span>
                     <span className="mt-1 block text-sm text-muted">
                       12 practical lessons · Free to read
                     </span>
@@ -286,9 +291,9 @@ export function NavbarInteractions() {
                     prefetch={false}
                     href="/knowledge/essential-glossary"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="mb-3 block rounded-lg border border-border bg-surface px-3 py-4 text-accent hover:bg-midnight"
+                    className="mb-3 block border border-border bg-surface px-4 py-3.5 text-accent transition-colors hover:bg-midnight"
                   >
-                    <span className="block text-base font-semibold">Essential glossary</span>
+                    <span className="block text-base font-medium">Essential glossary</span>
                     <span className="mt-1 block text-sm text-muted">
                       Look up design engineering, AI and API terms
                     </span>
@@ -304,7 +309,7 @@ export function NavbarInteractions() {
                         key={id}
                         href={'/knowledge#' + id}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="block min-h-12 rounded-lg px-2 py-3 text-base font-semibold text-[var(--color-accent)] hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+                        className="block min-h-12 px-2 py-3 text-sm font-medium text-[var(--color-accent)] transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
                       >
                         {title} →
                       </Link>

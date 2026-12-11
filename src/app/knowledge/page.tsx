@@ -85,35 +85,36 @@ export default function KnowledgePage() {
           }),
         }}
       />
-      <section className="page-intro site-gutter border-b border-border">
+      <section className="page-intro site-gutter">
         <div className="mx-auto max-w-[var(--layout-max)]">
-          <p className="mb-5 text-xs font-semibold tracking-normal text-[var(--color-accent)]">
+          <p className="editorial-kicker mb-6 text-accent">
             Learn · Guides, quick reference and a free course
           </p>
-          <h1 className="page-title max-w-4xl font-bold leading-tight tracking-tight">
-            A clearer next step in learning to build.
+          <h1 className="page-title max-w-4xl">
+            A clearer next step <span>in learning to build.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-muted)]">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             Choose a guide to practise a skill, or look up an unfamiliar term in the glossary. The
             guides include practical exercises, common mistakes and primary sources to explore.
           </p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--color-muted)]">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
             Experience levels overlap: a junior developer can still need a beginner explanation.
             Start with the skill you want to practise.
           </p>
-          <nav aria-label="Choose a learning path" className="mt-9 grid gap-4 md:grid-cols-3">
+          <nav
+            aria-label="Choose a learning path"
+            className="mt-10 grid gap-px border border-border bg-border md:grid-cols-3"
+          >
             {paths.map((path, i) => (
               <a
                 key={path.id}
                 href={`#${path.id}`}
-                className="rounded-xl border border-border bg-surface p-6 transition-colors hover:border-[var(--color-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+                className="group bg-surface p-6 transition-colors hover:bg-[var(--ui-field-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                <span className="text-xs text-[var(--color-accent)]">0{i + 1}</span>
-                <h2 className="mt-3 text-xl font-semibold">{path.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
-                  {path.outcome}
-                </p>
-                <span className="mt-4 inline-block text-sm text-[var(--color-accent)]">
+                <span className="editorial-kicker text-accent">0{i + 1}</span>
+                <h2 className="mt-3 text-xl font-medium tracking-tight">{path.title}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{path.outcome}</p>
+                <span className="mt-4 inline-block text-sm font-medium text-accent">
                   See the guides ↓
                 </span>
               </a>
@@ -122,7 +123,7 @@ export default function KnowledgePage() {
         </div>
       </section>
       <section className="site-container py-12" aria-labelledby="protocol-course-title">
-        <div className="grid gap-7 rounded-lg border border-border bg-surface p-6 md:grid-cols-12 md:p-8">
+        <div className="grid gap-7 border border-border bg-surface p-6 md:grid-cols-12 md:p-8">
           <div className="md:col-span-8">
             <p className="editorial-kicker text-muted">A complete learning path · 12 lessons</p>
             <h2 id="protocol-course-title" className="mt-3 text-3xl font-medium tracking-tight">
@@ -153,7 +154,7 @@ export default function KnowledgePage() {
         </div>
       </section>
       <section className="site-container pb-12" aria-labelledby="glossary-title">
-        <div className="rounded-lg border border-border bg-surface p-6 md:p-8">
+        <div className="border border-border bg-surface p-6 md:p-8">
           <p className="editorial-kicker text-muted">Quick reference · 65 terms</p>
           <h2 id="glossary-title" className="mt-3 text-3xl font-medium tracking-tight">
             Make sense of the terminology.
@@ -175,7 +176,7 @@ export default function KnowledgePage() {
         <div className="grid gap-5 border border-border bg-surface p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-8">
           <div>
             <p className="editorial-kicker text-accent">Research · Essays · Technical writing</p>
-            <h2 id="research-library-title" className="mt-3 text-2xl font-medium">
+            <h2 id="research-library-title" className="mt-3 text-2xl font-medium tracking-tight">
               Investigate an idea using real sources.
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
@@ -195,10 +196,8 @@ export default function KnowledgePage() {
             key={path.id}
             className="scroll-mt-28 border-b border-border py-10 first:pt-0"
           >
-            <h2 className="text-3xl font-semibold tracking-tight">{path.title}</h2>
-            <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[var(--color-muted)]">
-              {path.description}
-            </p>
+            <h2 className="text-3xl font-medium tracking-tight">{path.title}</h2>
+            <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-muted">{path.description}</p>
             <ol className="grid gap-4 md:grid-cols-2">
               {KNOWLEDGE_ENTRIES.filter(
                 (entry) =>
@@ -210,18 +209,16 @@ export default function KnowledgePage() {
                   <Link
                     prefetch={false}
                     href={`/knowledge/${entry.slug}`}
-                    className="group block h-full rounded-xl border border-border p-6 transition-colors hover:border-[var(--color-accent)]"
+                    className="group block h-full border border-border bg-midnight p-6 transition-colors hover:bg-surface"
                   >
-                    <p className="text-xs tracking-normal text-[var(--color-accent)]">
+                    <p className="editorial-kicker text-accent">
                       Step {i + 1} · {entry.category}
                     </p>
-                    <h3 className="mt-3 text-xl font-semibold group-hover:text-[var(--color-accent)]">
+                    <h3 className="mt-3 text-xl font-medium tracking-tight group-hover:text-accent transition-colors">
                       {entry.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
-                      {entry.excerpt}
-                    </p>
-                    <p className="mt-5 text-xs text-[var(--color-muted)]">
+                    <p className="mt-3 text-sm leading-relaxed text-muted">{entry.excerpt}</p>
+                    <p className="mt-5 text-xs text-muted">
                       Read: {entry.readTime?.replace(/\s+with\s+practice$/i, '') ?? 'time varies'} ·
                       Includes practice · Published{' '}
                       <time dateTime={entry.date}>
@@ -233,7 +230,7 @@ export default function KnowledgePage() {
                         }).format(new Date(entry.date + 'T12:00:00Z'))}
                       </time>
                     </p>
-                    <span className="mt-4 inline-block text-sm text-[var(--color-accent)]">
+                    <span className="mt-4 inline-block text-sm font-medium text-accent">
                       Read and practise →
                     </span>
                   </Link>

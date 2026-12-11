@@ -40,7 +40,7 @@ export function ProtocolInfographics() {
           </figcaption>
           <ol className="mt-6 grid gap-3 sm:grid-cols-2">
             {stages.map(([number, title, layer, question]) => (
-              <li key={number} className="rounded-lg border border-border bg-surface p-5">
+              <li key={number} className="border border-border bg-surface p-5">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-sm text-accent">{number}</span>
                   <span className="text-xs text-muted">{layer}</span>
@@ -60,7 +60,7 @@ export function ProtocolInfographics() {
           <figcaption>
             <h2 className="text-2xl font-medium">Locate the failure before choosing the fix.</h2>
           </figcaption>
-          <div className="mt-5 overflow-x-auto rounded-lg border border-border">
+          <div className="mt-5 overflow-x-auto border border-border">
             <table className="w-full text-left text-sm">
               <thead className="bg-surface">
                 <tr>
@@ -120,7 +120,7 @@ export function ProtocolInfographics() {
             </table>
           </div>
         </figure>
-        <aside className="rounded-lg border border-border bg-surface p-6">
+        <aside className="border border-border bg-surface p-6">
           <p className="editorial-kicker text-muted">Try before revealing</p>
           <h2 className="mt-2 text-2xl font-medium">“My gallery will not open.”</h2>
           <p className="mt-4 leading-relaxed">

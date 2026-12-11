@@ -58,7 +58,7 @@ export default function ProtocolCourse() {
           }),
         }}
       />
-      <header className="page-intro site-gutter border-b border-border">
+      <header className="page-intro site-gutter">
         <div className="mx-auto max-w-[var(--layout-max)]">
           <Link
             prefetch={false}
@@ -73,7 +73,7 @@ export default function ProtocolCourse() {
           <h1 className="page-title max-w-4xl">
             Understand what happens
             <br />
-            between systems.
+            <span>between systems.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             Study how systems communicate, what their protocols guarantee and where those guarantees
@@ -182,9 +182,9 @@ export default function ProtocolCourse() {
                 <Link
                   prefetch={false}
                   href={`/knowledge/${lesson.slug}`}
-                  className="block h-full rounded-lg border border-border p-6 hover:bg-surface"
+                  className="group block h-full border border-border bg-midnight p-6 transition-colors hover:bg-surface"
                 >
-                  <p className="text-sm text-muted">
+                  <p className="editorial-kicker text-muted">
                     Lesson {String(i + 1).padStart(2, '0')} ·{' '}
                     {i < 3
                       ? 'Foundations'
@@ -194,9 +194,11 @@ export default function ProtocolCourse() {
                           ? 'Trust and reliability'
                           : 'Integration and review'}
                   </p>
-                  <h3 className="mt-3 text-xl font-medium">{lesson.title}</h3>
+                  <h3 className="mt-3 text-xl font-medium tracking-tight group-hover:text-accent transition-colors">
+                    {lesson.title}
+                  </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{lesson.summary}</p>
-                  <span className="mt-5 inline-block text-sm text-accent underline underline-offset-4">
+                  <span className="mt-5 inline-block text-sm font-medium text-accent">
                     Read and practise →
                   </span>
                 </Link>
@@ -225,7 +227,7 @@ export default function ProtocolCourse() {
               certification or a guarantee of production readiness.
             </p>
           </div>
-          <aside className="rounded-lg border border-border bg-surface p-6">
+          <aside className="border border-border bg-surface p-6">
             <h2 className="text-2xl font-medium">When you get stuck</h2>
             <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed text-muted">
               <li>Write what you expected and what you actually observed.</li>

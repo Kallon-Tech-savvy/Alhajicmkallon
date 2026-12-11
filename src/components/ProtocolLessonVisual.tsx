@@ -20,7 +20,7 @@ export function ProtocolLessonVisual({ lessonIndex }: { lessonIndex: number }) {
           <ol className="mt-6 space-y-0">
             {visual.steps.map((step, index) => (
               <li key={step.label}>
-                <div className="grid grid-cols-[2rem_1fr] gap-4 rounded-lg border border-border bg-surface p-5">
+                <div className="grid grid-cols-[2rem_1fr] gap-4 border border-border bg-surface p-5">
                   <span className="font-mono text-sm text-accent">
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -42,7 +42,7 @@ export function ProtocolLessonVisual({ lessonIndex }: { lessonIndex: number }) {
             guarantee.
           </p>
         </figure>
-        <aside className="rounded-lg border border-border p-6">
+        <aside className="border border-border p-6">
           <p className="editorial-kicker text-muted">Apply the mechanism</p>
           <h2 className="mt-2 text-xl font-medium">{visual.exercise}</h2>
           <p className="mt-4 leading-relaxed">{visual.prompt}</p>

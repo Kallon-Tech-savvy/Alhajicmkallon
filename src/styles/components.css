@@ -16,18 +16,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-09);
-  min-height: 3rem;
-  padding: var(--spacing-05);
+  gap: var(--spacing-07);
+  min-height: 2.875rem;
+  padding: 0.75rem 1.125rem;
   border: 1px solid transparent;
   border-radius: 0;
   font-size: 0.875rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.25;
   text-align: left;
   transition:
-    background-color var(--motion-fast) linear,
-    color var(--motion-fast) linear;
+    background-color var(--motion-fast) var(--ease-premium),
+    color var(--motion-fast) var(--ease-premium),
+    border-color var(--motion-fast) var(--ease-premium);
 }
 .ui-primary {
   background: var(--ui-action);
@@ -69,13 +70,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 3rem;
-  min-height: 3rem;
-  padding: 0.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
   color: var(--ui-text);
   border: 0;
   border-radius: 0;
   background: transparent;
+  transition:
+    background-color var(--motion-fast) var(--ease-premium),
+    color var(--motion-fast) var(--ease-premium);
 }
 .ui-icon-button:hover {
   background: var(--ui-field-hover);
@@ -91,7 +95,7 @@
   display: block;
   font-size: 0.75rem;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: 0.02em;
   color: var(--ui-muted);
 }
@@ -108,7 +112,9 @@
   font-family: inherit;
   font-size: 0.875rem;
   line-height: 1.5;
-  transition: background-color var(--motion-fast) linear;
+  transition:
+    background-color var(--motion-fast) var(--ease-premium),
+    border-color var(--motion-fast) var(--ease-premium);
 }
 .ui-field:hover,
 .ui-select:hover {
@@ -116,7 +122,7 @@
 }
 .ui-field::placeholder {
   color: var(--ui-muted);
-  opacity: 1;
+  opacity: 0.85;
 }
 .ui-field:focus-visible,
 .ui-select:focus-visible {
@@ -147,7 +153,10 @@
   color: var(--ui-text);
   text-align: left;
   font-size: 0.875rem;
-  line-height: 1.3;
+  line-height: 1.35;
+  transition:
+    background-color var(--motion-fast) var(--ease-premium),
+    box-shadow var(--motion-fast) var(--ease-premium);
 }
 .ui-choice:hover {
   background: var(--ui-field-hover);
@@ -160,39 +169,40 @@
 .ui-form-panel {
   --ui-field: var(--ui-field-on-layer);
   --ui-field-hover: var(--ui-field-on-layer-hover);
-  border: 0;
+  border: 1px solid var(--ui-border-subtle);
   background: var(--ui-surface);
   padding: var(--spacing-07);
 }
 .ui-form-heading {
   border-bottom: 1px solid var(--ui-border-subtle);
-  padding-bottom: var(--spacing-07);
+  padding-bottom: var(--spacing-06);
   margin-bottom: 0;
 }
 .ui-form-heading h2 {
-  font-size: 1.75rem;
+  font-size: 1.625rem;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.25;
   margin-top: var(--spacing-03);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 .ui-form-heading p {
-  margin-top: var(--spacing-04);
+  margin-top: var(--spacing-03);
   font-size: 0.875rem;
+  line-height: 1.6;
   color: var(--ui-muted);
 }
 .ui-form-panel fieldset {
   min-width: 0;
 }
 .ui-form-panel legend {
-  margin-bottom: var(--spacing-05);
+  margin-bottom: var(--spacing-04);
 }
 .ui-notice {
-  border-left: 3px solid var(--ui-action);
+  border-left: 2px solid var(--ui-action);
   background: var(--ui-field);
   padding: var(--spacing-05);
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .ui-notice-error {
   border-left-color: var(--ui-danger);
@@ -207,7 +217,7 @@
   background: var(--ui-surface);
   border: 1px solid var(--ui-border-subtle);
   border-radius: 0;
-  box-shadow: 0 2px 6px #00000033;
+  box-shadow: var(--shadow-menu);
 }
 #mobile-navigation {
   box-shadow: none;
@@ -215,11 +225,15 @@
 .ui-shell-link {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
-  padding: 0 1rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
   font-size: 0.875rem;
   color: var(--ui-muted);
-  border-bottom: 3px solid transparent;
+  border-bottom: 2px solid transparent;
+  transition:
+    background-color var(--motion-fast) var(--ease-premium),
+    color var(--motion-fast) var(--ease-premium),
+    border-color var(--motion-fast) var(--ease-premium);
 }
 .ui-shell-link:hover {
   background: var(--ui-field-hover);
@@ -237,13 +251,14 @@
 .ui-overlay-backdrop {
   position: fixed;
   inset: 0;
-  background: #16161699;
+  background: rgba(10, 14, 18, 0.52);
+  backdrop-filter: blur(4px);
 }
 .ui-search-dialog {
   background: var(--ui-surface);
-  border: 0;
-  border-top: 3px solid var(--ui-action);
-  box-shadow: 0 8px 24px #00000033;
+  border: 1px solid var(--ui-border-subtle);
+  border-top: 2px solid var(--ui-action);
+  box-shadow: var(--shadow-panel);
 }
 .ui-search-input {
   min-width: 0;
@@ -253,7 +268,7 @@
   background: transparent;
   border: 0;
   font-family: inherit;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.5;
   color: var(--ui-text);
@@ -275,6 +290,7 @@
   background: var(--ui-background);
   border-bottom: 1px solid var(--ui-border-subtle);
   font-size: 0.875rem;
+  transition: background-color var(--motion-fast) var(--ease-premium);
 }
 .ui-search-tile:hover,
 .ui-search-result:hover {
@@ -289,22 +305,22 @@
 }
 .ui-chat-panel {
   border: 1px solid var(--ui-border-subtle);
-  box-shadow: 0 8px 24px #00000033;
+  box-shadow: var(--shadow-panel);
   background: var(--ui-background);
 }
 .ui-chat-panel > header {
   background: var(--ui-surface);
-  border-top: 3px solid var(--ui-action);
+  border-top: 2px solid var(--ui-action);
   border-bottom: 1px solid var(--ui-border-subtle);
   padding: 1rem;
 }
 .ui-chat-panel > header h2 {
-  font-size: 1.25rem;
-  font-weight: 400;
+  font-size: 1.125rem;
+  font-weight: 500;
   line-height: 1.4;
 }
 .ui-chat-panel .ui-field {
-  min-height: 4rem;
+  min-height: 3.75rem;
 }
 .ui-chat-toolbar {
   display: flex;
@@ -321,6 +337,7 @@
 }
 .ui-chat-toolbar a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .ui-chat-suggestion {
   display: flex;

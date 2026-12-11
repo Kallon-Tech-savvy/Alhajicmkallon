@@ -116,7 +116,7 @@ export function AEEMCaseStudy({ source, liveUrl }: { source: string; liveUrl?: s
         <div className="mx-auto grid max-w-[var(--layout-max)] gap-6 md:grid-cols-12">
           <p className="editorial-kicker text-accent md:col-span-3">A useful next step</p>
           <div className="md:col-span-9">
-            <h2 className="text-3xl font-semibold tracking-tight">
+            <h2 className="text-3xl font-medium tracking-tight">
               Does your organisation face a similar problem?
             </h2>
             <p className="mt-4 max-w-xl leading-relaxed text-muted">

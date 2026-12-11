@@ -93,7 +93,7 @@ export default function Home() {
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                   <details className="mt-4 max-w-2xl">
-                    <summary className="cursor-pointer py-2 text-sm font-semibold text-[var(--brand-paper)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                    <summary className="inline-block cursor-pointer py-1.5 text-sm font-medium text-[var(--shell-accent)] underline decoration-[color-mix(in_srgb,currentColor_42%,transparent)] underline-offset-4 transition-colors hover:text-[var(--brand-paper)] hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
                       {step.disclosure}
                     </summary>
                     <p className="mt-3">{step.detail}</p>

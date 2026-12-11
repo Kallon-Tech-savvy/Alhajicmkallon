@@ -29,7 +29,7 @@ async function RecentSubstackPosts() {
             {recent.map((post) => (
               <article key={post.href} className="ui-panel flex flex-col p-6">
                 {post.date && (
-                  <time dateTime={post.date} className="mb-3 text-xs text-muted">
+                  <time dateTime={post.date} className="editorial-kicker mb-3 text-muted">
                     {new Intl.DateTimeFormat('en-GB', {
                       day: 'numeric',
                       month: 'short',
@@ -38,17 +38,17 @@ async function RecentSubstackPosts() {
                     }).format(new Date(post.date))}
                   </time>
                 )}
-                <h4 className="text-xl font-semibold">
-                  <a href={post.href} className="text-ivory hover:text-accent">
+                <h4 className="text-xl font-medium tracking-tight">
+                  <a href={post.href} className="text-ivory transition-colors hover:text-accent">
                     {post.title}
                   </a>
                 </h4>
                 {post.excerpt && (
-                  <p className="mt-4 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{post.excerpt}</p>
                 )}
                 <a
                   href={post.href}
-                  className="mt-auto pt-6 text-sm font-semibold text-accent"
+                  className="editorial-link mt-auto self-start pt-6"
                   aria-label={`Read ${post.title} on Substack`}
                 >
                   Read on Substack ↗
@@ -75,15 +75,13 @@ export function SubstackWriting() {
       className="section-space site-gutter border-t border-border"
     >
       <div className="mx-auto max-w-[var(--layout-max)]">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-          From my Substack
-        </p>
+        <p className="editorial-kicker mb-4 text-accent">From my Substack</p>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-2xl">
-            <h2 id="substack-heading" className="section-title font-bold">
+            <h2 id="substack-heading" className="section-title">
               Technology, society and the questions between.
             </h2>
-            <p className="mt-4 text-muted">
+            <p className="mt-4 text-muted leading-relaxed">
               Essays on technology and society, published on Substack. Read them there, or subscribe
               to get new ones by email.
             </p>
@@ -93,17 +91,17 @@ export function SubstackWriting() {
           </a>
         </div>
         <div aria-label="Recommended Substack reading">
-          <h3 className="mb-4 text-lg font-medium">Start here</h3>
+          <h3 className="mb-4 text-lg font-medium tracking-tight">Start here</h3>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {RECOMMENDED.map((post) => (
               <article key={post.href} className="ui-panel flex flex-col p-6">
-                <h4 className="text-xl font-semibold">
-                  <a href={post.href} className="text-ivory hover:text-accent">
+                <h4 className="text-xl font-medium tracking-tight">
+                  <a href={post.href} className="text-ivory transition-colors hover:text-accent">
                     {post.title}
                   </a>
                 </h4>
-                <p className="mt-4 text-sm leading-relaxed text-muted">{post.summary}</p>
-                <a href={post.href} className="mt-auto pt-6 text-sm font-semibold text-accent">
+                <p className="mt-3 text-sm leading-relaxed text-muted">{post.summary}</p>
+                <a href={post.href} className="editorial-link mt-auto self-start pt-6">
                   Read the essay on Substack ↗
                 </a>
               </article>

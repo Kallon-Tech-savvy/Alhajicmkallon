@@ -6,17 +6,18 @@
 :root {
   --ui-background: #fffaf5;
   --ui-surface: #f5eee7;
-  --ui-elevated: #e0e0e0;
+  --ui-elevated: #ebe4dc;
   --ui-text: #042333;
-  --ui-muted: #525252;
+  --ui-muted: #55504a;
   --ui-accent: #914000;
   --ui-action: #ff8500;
-  --ui-border: #8d8d8d;
+  --ui-border: #8a8278;
   --ui-on-action: #042333;
   --ui-success: #0e6027;
   --ui-danger: #b81921;
   --ui-warning: #8a3800;
   --brand-blue: #042333;
+  --brand-blue-hover: #072e42;
   --brand-orange: #ff8500;
   --brand-paper: #fffaf5;
   --brand-ink: #042333;
@@ -27,18 +28,20 @@
   --color-muted: var(--ui-muted);
   --color-accent: var(--ui-accent);
   --color-pride-blue: var(--ui-action);
-  --color-border: var(--ui-border);
-  --layout-max: 82rem;
-  --page-gutter: 2rem;
-  --section-space: var(--spacing-12);
+  --color-border: var(--ui-border-subtle);
+  --layout-max: 80rem;
+  --page-gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --section-space: clamp(4.5rem, 7vw, 6.5rem);
   --panel-radius: 0;
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-panel: 0 12px 32px rgba(4, 35, 51, 0.12), 0 2px 6px rgba(4, 35, 51, 0.06);
+  --shadow-menu: 0 8px 24px rgba(4, 35, 51, 0.14);
   color-scheme: light;
-  --ui-field-on-layer: #ffffff;
-  --ui-field-on-layer-hover: #e8e8e8;
-  --ui-field: #f4f4f4;
-  --ui-field-hover: #e8e8e8;
-  --ui-border-subtle: #e0e0e0;
+  --ui-field-on-layer: #fffdf9;
+  --ui-field-on-layer-hover: #f0e9e0;
+  --ui-field: #f3ede6;
+  --ui-field-hover: #eae2d8;
+  --ui-border-subtle: #e5ddd3;
   --ui-action-hover: #e87500;
   --ui-action-active: #cc6500;
   --ui-focus: #914000;
@@ -48,11 +51,11 @@
   --ui-disabled-text: #525252;
   --shell-background: #042333;
   --shell-text: #fffaf5;
-  --shell-muted: #d0dce0;
+  --shell-muted: #c8d6dc;
   --shell-accent: #ffac4d;
-  --shell-field: #103344;
-  --shell-field-hover: #1b4556;
-  --shell-border: #525252;
+  --shell-field: #0e3041;
+  --shell-field-hover: #174054;
+  --shell-border: #1b3d4f;
   --spacing-01: 0.125rem;
   --spacing-02: 0.25rem;
   --spacing-03: 0.5rem;
@@ -65,29 +68,31 @@
   --spacing-10: 4rem;
   --spacing-11: 5rem;
   --spacing-12: 6rem;
-  --motion-fast: 110ms;
-  --motion-moderate: 240ms;
+  --motion-fast: 160ms;
+  --motion-moderate: 260ms;
 }
 
 :root[data-theme='dark'] {
-  --ui-background: #161616;
-  --ui-surface: #262626;
-  --ui-elevated: #393939;
+  --ui-background: #141414;
+  --ui-surface: #1d1d1d;
+  --ui-elevated: #292929;
   --ui-text: #f4f4f4;
-  --ui-muted: #c6c6c6;
+  --ui-muted: #b8b8b8;
   --ui-accent: #ffac4d;
   --ui-action: #ff8500;
   --ui-on-action: #042333;
-  --ui-border: #8d8d8d;
+  --ui-border: #6f6f6f;
   --ui-success: #42be65;
   --ui-danger: #ff8389;
   --ui-warning: #ffb784;
+  --shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-menu: 0 12px 28px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
-  --ui-field-on-layer: #393939;
-  --ui-field-on-layer-hover: #474747;
-  --ui-field: #262626;
-  --ui-field-hover: #333333;
-  --ui-border-subtle: #525252;
+  --ui-field-on-layer: #262626;
+  --ui-field-on-layer-hover: #303030;
+  --ui-field: #1d1d1d;
+  --ui-field-hover: #262626;
+  --ui-border-subtle: #2b2b2b;
   --ui-focus: #ffffff;
   --ui-selected: #704000;
   --ui-on-selected: #edf5ff;
@@ -104,7 +109,7 @@
   --color-muted: var(--ui-muted);
   --color-accent: var(--ui-accent);
   --color-pride-blue: var(--ui-action);
-  --color-border: var(--ui-border);
+  --color-border: var(--ui-border-subtle);
   --color-gold: var(--ui-accent);
   --color-green: var(--ui-success);
   --color-magenta: var(--ui-danger);
@@ -134,16 +139,21 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background: var(--ui-background);
     color: var(--ui-text);
     font-family: var(--font-plex-sans), Arial, Helvetica, sans-serif;
     font-size: 16px;
-    line-height: 1.5;
-    letter-spacing: 0;
+    line-height: 1.55;
+    letter-spacing: -0.004em;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
     text-rendering: optimizeLegibility;
     font-variant-emoji: text;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   a {
     color: inherit;
@@ -179,7 +189,7 @@
   outline-offset: 2px;
 }
 :where(section[id], h2[id], h3[id]) {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 6.5rem;
 }
 :where(a, button, summary) {
   -webkit-tap-highlight-color: transparent;
@@ -189,9 +199,9 @@
 }
 
 .page-intro {
-  padding-top: clamp(9rem, 13vw, 12rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
-  border-bottom: 1px solid var(--ui-border);
+  padding-top: clamp(7.5rem, 11vw, 10rem);
+  padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--ui-border-subtle);
 }
 .page-intro > div {
   position: relative;
@@ -200,81 +210,88 @@
   color: var(--ui-accent);
 }
 .page-title {
-  font-size: clamp(3rem, 5.5vw, 5.25rem);
+  font-size: clamp(2.625rem, 5.2vw, 4.75rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.035em;
 }
 .section-title {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
   font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
 }
 .editorial-page {
   color: var(--ui-text);
   background: var(--ui-background);
 }
 .editorial-hero {
-  padding-top: clamp(9rem, 13vw, 12rem);
+  padding-top: clamp(7.5rem, 11vw, 10rem);
 }
 .editorial-kicker {
   font-size: 0.75rem;
-  line-height: 1.6;
+  line-height: 1.5;
   font-weight: 400;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-plex-mono), monospace;
 }
 .editorial-headline {
-  font-size: clamp(3rem, 6.5vw, 6.5rem);
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.01;
   letter-spacing: -0.04em;
 }
 .editorial-case-title {
-  font-size: clamp(3rem, 6vw, 6rem);
+  font-size: clamp(2.625rem, 5.5vw, 5rem);
 }
 .editorial-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.625rem;
   min-height: 2.75rem;
   padding-block: 0.5rem;
   font-size: 0.875rem;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ui-accent);
-  border-bottom: 1px solid currentColor;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  transition:
+    color var(--motion-fast) var(--ease-premium),
+    border-color var(--motion-fast) var(--ease-premium);
 }
 .editorial-link:hover {
   color: var(--ui-text);
+  border-bottom-color: currentColor;
 }
 .editorial-project-image {
   overflow: hidden;
   background: var(--ui-surface);
-  padding: clamp(0.75rem, 2vw, 2rem);
-  border: 1px solid var(--ui-border);
+  padding: clamp(0.75rem, 2vw, 1.75rem);
+  border: 1px solid var(--ui-border-subtle);
 }
 .editorial-story {
   font-size: 1.0625rem;
-  line-height: 1.85;
+  line-height: 1.8;
 }
 .editorial-story h2 {
-  padding-top: 2rem;
-  border-top: 1px solid var(--ui-border);
-  margin-top: 3rem;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--ui-border-subtle);
+  margin-top: 3.25rem;
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
   font-weight: 500;
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 .editorial-story h2:first-child {
   margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 .editorial-story p,
 .editorial-story li {
   color: var(--ui-text);
-  line-height: 1.85;
+  line-height: 1.8;
 }
 
 .text-gradient {
@@ -285,7 +302,7 @@
   text-underline-offset: 4px;
 }
 .tap-scale:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 .gallery-grid {
@@ -308,14 +325,14 @@
 .reveal-up,
 .reveal-fade,
 .reveal-scale {
-  transition: transform 0.6s var(--ease-premium);
+  transition: transform 0.55s var(--ease-premium);
   transition-delay: var(--d, 0ms);
 }
 .reveal-up:not(.is-visible) {
-  transform: translateY(12px);
+  transform: translateY(10px);
 }
 .reveal-scale:not(.is-visible) {
-  transform: scale(0.985);
+  transform: scale(0.99);
 }
 
 .reading-content {
@@ -391,10 +408,10 @@
 
 @media (max-width: 671px) {
   .page-title {
-    font-size: clamp(2.625rem, 10vw, 3rem);
+    font-size: clamp(2.25rem, 9.5vw, 2.875rem);
   }
   :root {
-    --page-gutter: 1rem;
-    --section-space: var(--spacing-10);
+    --page-gutter: 1.25rem;
+    --section-space: 3.75rem;
   }
 }

@@ -188,8 +188,8 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
           {query.trim() === '' ? (
             <div className="space-y-8">
               <div>
-                <h3 className="text-sm font-medium text-muted mb-4 px-2">Browse directly</h3>
-                <div className="grid grid-cols-1 gap-px bg-navy sm:grid-cols-2">
+                <h3 className="editorial-kicker text-muted mb-4 px-1">Browse directly</h3>
+                <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
                   {[
                     {
                       icon: <Code size={18} />,
@@ -295,17 +295,15 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                 )}
               {filteredProjects.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-display font-bold uppercase tracking-[0.16em] text-muted mb-4 px-2">
-                    Projects
-                  </h3>
-                  <div className="space-y-2">
+                  <h3 className="editorial-kicker text-muted mb-3 px-1">Projects</h3>
+                  <div className="divide-y divide-border border border-border">
                     {filteredProjects.map((p) => (
                       <Link
                         key={p.id}
                         href={p.href}
                         prefetch={false}
                         onClick={onClose}
-                        className="ui-search-result group"
+                        className="ui-search-result group border-b-0"
                       >
                         <div className="text-base font-medium leading-relaxed text-ivory group-hover:text-accent">
                           {p.title}
@@ -319,15 +317,15 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
 
               {filteredArticles.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-medium text-muted mb-4 px-2">Writing and guides</h3>
-                  <div className="space-y-2">
+                  <h3 className="editorial-kicker text-muted mb-3 px-1">Writing and guides</h3>
+                  <div className="divide-y divide-border border border-border">
                     {filteredArticles.map((a) => (
                       <Link
                         key={a.slug}
                         href={a.href}
                         prefetch={false}
                         onClick={onClose}
-                        className="ui-search-result group"
+                        className="ui-search-result group border-b-0"
                       >
                         <div className="text-base font-medium leading-relaxed text-ivory group-hover:text-accent">
                           {a.title}
@@ -364,7 +362,8 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
         <div className="shrink-0 p-4 bg-surface border-t border-border flex justify-between items-center px-6">
           <div className="font-mono text-xs text-muted">
             <span>
-              <kbd className="bg-navy px-2 py-1 rounded text-ivory">ESC</kbd> to close
+              <kbd className="border border-border bg-navy px-2 py-0.5 text-ivory">ESC</kbd> to
+              close
             </span>
           </div>
           <span className="ui-label">Published content only</span>

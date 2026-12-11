@@ -6,7 +6,7 @@ export const NewsletterCTA = ({ latestNoteHref }: { latestNoteHref?: string }) =
     <div className="mx-auto grid max-w-[var(--layout-max)] gap-6 md:grid-cols-12">
       <p className="editorial-kicker text-accent md:col-span-3">Stay in touch</p>
       <div className="md:col-span-9">
-        <h2 className="section-title font-semibold">Think clearly. Build usefully.</h2>
+        <h2 className="section-title">Think clearly. Build usefully.</h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted">
           Notes on product decisions, technology and building digital products, with the reasoning
           left visible.

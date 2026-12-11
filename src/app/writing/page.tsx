@@ -41,10 +41,8 @@ export default function WritingPage() {
       <Navbar />
       <section className="page-intro site-gutter relative overflow-hidden">
         <div className="max-w-[var(--layout-max)] mx-auto relative z-10">
-          <span className="font-display text-accent text-xs font-bold tracking-normal mb-6 block">
-            Writing
-          </span>
-          <h1 className="page-title font-display mb-6">
+          <p className="editorial-kicker text-accent mb-6">Writing</p>
+          <h1 className="page-title mb-6">
             Notes and
             <br />
             <span>essays.</span>
@@ -65,7 +63,7 @@ export default function WritingPage() {
       </section>
       <section className="section-space site-gutter pb-16">
         <div className="max-w-[var(--layout-max)] mx-auto">
-          <h2 className="mb-6 text-2xl font-medium">Published here</h2>
+          <h2 className="mb-6 text-2xl font-medium tracking-tight">Published here</h2>
           <ArticleFilters
             entries={JOURNAL_ENTRIES.map(({ slug, title, excerpt, category, date, topics }) => ({
               slug,

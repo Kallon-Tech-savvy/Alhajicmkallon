@@ -81,7 +81,7 @@ export function CourseProgress({
       aria-labelledby="course-progress-heading"
       className="site-gutter border-b border-border py-8"
     >
-      <div className="mx-auto max-w-4xl rounded-lg border border-border bg-surface p-6">
+      <div className="mx-auto max-w-4xl border border-border bg-surface p-6">
         <h2 id="course-progress-heading" className="text-xl font-medium">
           {currentSlug ? 'Record your practice' : 'Continue your learning'}
         </h2>
@@ -118,7 +118,7 @@ export function CourseProgress({
                     ),
                   )
                 }
-                className="mt-4 min-h-11 rounded border border-border bg-midnight px-4 py-2 text-sm font-medium hover:bg-navy"
+                className="mt-4 min-h-11 border border-border bg-midnight px-4 py-2 text-sm font-medium transition-colors hover:bg-navy"
               >
                 {progress.practised.includes(currentSlug)
                   ? 'Marked practised — undo'
@@ -153,7 +153,7 @@ export function CourseProgress({
               </summary>
               <ol className="mt-3 grid gap-2 sm:grid-cols-2">
                 {lessons.map((lesson, index) => (
-                  <li key={lesson.slug} className="rounded border border-border bg-midnight p-3">
+                  <li key={lesson.slug} className="border border-border bg-midnight p-3">
                     <Link
                       prefetch={false}
                       href={`/knowledge/${lesson.slug}`}
