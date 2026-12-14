@@ -62,7 +62,7 @@ export default function ProtocolCourse() {
         <div className="mx-auto max-w-[var(--layout-max)]">
           <Link
             prefetch={false}
-            href="/knowledge"
+            href="/learn"
             className="editorial-kicker inline-flex items-center gap-2 text-accent transition-colors hover:text-ivory"
           >
             ← Learning hub
