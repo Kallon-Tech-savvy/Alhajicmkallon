@@ -55,3 +55,5 @@ jobs:
           git add package-lock.json
           git commit -m "fix: resolve audited dependency vulnerabilities"
           git push origin HEAD:chore/dependency-security-remediation
+
+# Re-run trigger: execute the validated lockfile update pipeline.
