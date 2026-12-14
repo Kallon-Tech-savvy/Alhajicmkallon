@@ -1,0 +1,60 @@
+name: Dependency security remediation trial
+
+on:
+  push:
+    branches: [chore/dependency-security-remediation]
+    paths:
+      - '.github/workflows/dependency-security-remediation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-security-remediation
+  cancel-in-progress: true
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Apply non-forced compatible security updates
+        run: npm audit fix
+      - name: Confirm high and critical advisories are cleared
+        run: npm audit --audit-level=high
+      - name: Run typecheck
+        run: npm run typecheck
+      - name: Run lint
+        run: npm run lint
+      - name: Run content and learning tests
+        run: npm run test:content
+      - name: Verify module boundaries
+        run: npm run lint:boundaries
+      - name: Build Cloudflare Worker
+        run: npm run build:vinext
+      - name: Build production application
+        run: npm run build
+      - name: Capture proposed dependency changes
+        if: always()
+        run: |
+          mkdir -p security-remediation
+          cp package-lock.json security-remediation/package-lock.json
+          npm audit --json > security-remediation/npm-audit.json || true
+          git diff -- package.json package-lock.json > security-remediation/dependency-diff.patch || true
+      - name: Upload proposed lockfile and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-security-trial
+          path: security-remediation/
+          retention-days: 7

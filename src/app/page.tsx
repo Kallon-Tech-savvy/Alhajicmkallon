@@ -4,30 +4,59 @@ import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { FeaturedWork } from '@/components/FeaturedWork';
 import { Footer } from '@/components/Footer';
+import { SERVICES } from '@/lib/services';
+
+const PROBLEMS = [
+  {
+    title: 'The problem is not yet clear.',
+    description:
+      'Everyone involved describes it differently, so it is hard to decide what to build first.',
+  },
+  {
+    title: 'Decisions are made too late.',
+    description:
+      'Structure, technology and scope get settled by default, and they are costly to change.',
+  },
+  {
+    title: 'The experience asks too much.',
+    description: 'Even a sound idea loses people when they cannot tell what to do next.',
+  },
+  {
+    title: 'The build is not dependable.',
+    description:
+      'Software that works in a demo can still fail on real data, real devices and real connections.',
+  },
+];
 
 const PRACTICE = [
   {
-    title: 'Understand what needs to change.',
-    disclosure: 'How we examine the problem',
+    title: 'Understand the problem.',
+    disclosure: 'How I examine the problem',
     description:
       'Start with the people affected, the task they need to complete and what is getting in their way.',
     detail:
-      'We examine the current process, what is known and what still needs checking. The aim is to agree which problem deserves attention and how we will recognise improvement.',
+      'I look at the current process, what is known and what still needs checking. The aim is to agree which problem deserves attention and how you will recognise improvement.',
   },
   {
-    title: 'Make the next action clear.',
-    disclosure: 'How we check the experience',
-    description: 'Give people the information they need to choose, act and understand the result.',
+    title: 'Decide what to do first.',
+    disclosure: 'How I reach a decision',
+    description: 'Choose the smallest useful step, and be able to explain why.',
     detail:
-      'We work through the journey, labels, content and interface before adding detail. Early designs help us check whether people can complete the task and recover when something goes wrong.',
+      'I set out the options, the trade-offs and what each one assumes, so the decision can be explained and revisited when new evidence arrives.',
   },
   {
-    title: 'Build, check and improve.',
-    disclosure: 'What we check before and after release',
+    title: 'Design it, then build it carefully.',
+    disclosure: 'What I check along the way',
     description:
-      'Turn the agreed approach into working software and check it against the task it needs to support.',
+      'Turn the agreed approach into a clear experience and working software that supports the task.',
     detail:
-      'We consider access, data, errors, performance and the conditions people use the product in. What we observe after release informs what to improve next.',
+      'I work through the journey, labels, content and interface before adding detail. Early designs show whether people can complete the task and recover when something goes wrong. In the build I consider access, data, errors, performance and the conditions people use the product in.',
+  },
+  {
+    title: 'Learn from use and improve.',
+    disclosure: 'What happens after release',
+    description: 'Check the result against the task it was meant to support.',
+    detail: 'What I observe after release shows what to improve next, and what to leave alone.',
   },
 ];
 
@@ -36,22 +65,86 @@ export default function Home() {
     <main className="editorial-page min-h-screen">
       <Navbar />
       <Hero />
-      <div className="discipline-strip site-gutter" aria-label="My disciplines">
-        <div className="mx-auto max-w-[var(--layout-max)]">
-          <span>Product thinking</span>
-          <span aria-hidden="true">
-            <Asterisk />
-          </span>
-          <span>Experience design</span>
-          <span aria-hidden="true">
-            <Asterisk />
-          </span>
-          <span>Web engineering</span>
-          <span aria-hidden="true">
-            <Arrow />
-          </span>
+      <section
+        className="swiss-problem site-gutter section-space"
+        aria-labelledby="problem-heading"
+      >
+        <div className="mx-auto grid max-w-[var(--layout-max)] gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="swiss-meta section-index">The gap</p>
+            <h2 id="problem-heading" className="section-title mt-4">
+              Good ideas need more than good intentions.
+            </h2>
+            <p className="mt-6 max-w-md leading-relaxed text-muted">
+              Most ideas do not stall because they were bad. They stall in the space between the
+              idea and something people can use.
+            </p>
+          </div>
+          <div className="md:col-span-7">
+            <ul className="divide-y divide-border border-y border-border">
+              {PROBLEMS.map((problem) => (
+                <li key={problem.title} className="py-5">
+                  <h3 className="text-lg font-medium leading-snug">{problem.title}</h3>
+                  <p className="mt-2 max-w-xl leading-relaxed text-muted">{problem.description}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-xl leading-relaxed">
+              Closing that gap takes structured thinking, sound decisions, thoughtful design and
+              careful engineering. That is the work I do.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section
+        className="swiss-services site-gutter section-space"
+        aria-labelledby="services-heading"
+      >
+        <div className="mx-auto max-w-[var(--layout-max)]">
+          <div className="swiss-section-heading">
+            <div>
+              <p className="swiss-meta section-index">Services</p>
+              <h2 id="services-heading">
+                Three ways
+                <br />I can help.
+              </h2>
+            </div>
+            <p className="max-w-sm text-muted">
+              Each stands on its own, and they work well in sequence.{' '}
+              <Link prefetch={false} href="/services" className="swiss-text-link">
+                Compare all services <Arrow />
+              </Link>
+            </p>
+          </div>
+          <ul className="mt-10 grid gap-px border border-border bg-border md:grid-cols-3">
+            {SERVICES.map((service, index) => (
+              <li key={service.slug} className="flex flex-col bg-midnight p-6">
+                <span className="swiss-meta">0{index + 1}</span>
+                <h3 className="mt-4 text-2xl font-medium leading-snug">
+                  <Link
+                    prefetch={false}
+                    href={`/services/${service.slug}`}
+                    className="hover:text-accent"
+                  >
+                    {service.name}
+                  </Link>
+                </h3>
+                <p className="mt-3 flex-1 leading-relaxed text-muted">{service.summary}</p>
+                <Link
+                  prefetch={false}
+                  href={`/services/${service.slug}`}
+                  className="swiss-text-link mt-6"
+                  aria-label={`${service.name}: read more`}
+                >
+                  Read more <Arrow />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <FeaturedWork />
 
       <section className="swiss-perspective site-gutter" aria-labelledby="perspective-heading">

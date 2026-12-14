@@ -9,8 +9,8 @@ const SOCIAL_LINKS = [
   { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100072626448471' },
 ];
 const NAV_LINKS = [
+  { name: 'Services', href: '/services' },
   { name: 'Work', href: '/work' },
-  { name: 'About', href: '/about' },
   { name: 'Writing', href: '/writing' },
   { name: 'Learn', href: '/learn' },
   { name: 'Library', href: '/library' },

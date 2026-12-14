@@ -17,20 +17,19 @@ const GlobalSearch = dynamic(loadSearch, { ssr: false, loading: InteractionLoadi
 
 const LINKS = [
   { name: 'Home', href: '/', description: 'What I do and where to start' },
+  {
+    name: 'Services',
+    href: '/services',
+    description: 'Product design, consulting and development',
+  },
   { name: 'Work', href: '/work', description: 'Case studies, decisions and project evidence' },
-  { name: 'About', href: '/about', description: 'My background and how I work' },
   { name: 'Writing', href: '/writing', description: 'Essays on life, technology and society' },
   {
     name: 'Learn',
     href: '/learn',
     description: 'Practical guides, a glossary and a free course',
   },
-  {
-    name: 'Library',
-    href: '/library',
-    description: 'Research sources for articles, study and technical writing',
-  },
-  { name: 'FAQ', href: '/faq', description: 'Answers about my work and approach' },
+  { name: 'About', href: '/about', description: 'My background and how I work' },
   {
     name: 'Contact',
     href: '/contact',
@@ -38,7 +37,7 @@ const LINKS = [
   },
 ] as const;
 
-const PRIMARY_LINKS = LINKS.filter(({ href }) => !['/', '/faq', '/contact'].includes(href));
+const PRIMARY_LINKS = LINKS.filter(({ href }) => !['/', '/contact'].includes(href));
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || (href !== '/' && pathname.startsWith(href + '/'));

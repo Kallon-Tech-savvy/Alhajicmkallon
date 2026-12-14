@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { SERVICES } from '@/lib/services';
 import { ARTICLES, KNOWLEDGE_ENTRIES, PROJECTS } from '@/packages/content/server';
 import { PROTOCOL_LESSONS, PROTOCOL_SLUGS } from '@/lib/protocol-course';
 
@@ -7,6 +8,7 @@ const siteUrl = 'https://alhajikallon.com';
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
+    '/services',
     '/about',
     '/work',
     '/writing',
@@ -21,6 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteUrl}${route}`,
     changeFrequency: route === '' ? ('weekly' as const) : ('monthly' as const),
     priority: route === '' ? 1 : route === '/faq' ? 0.8 : 0.7,
+  }));
+  const servicePages = SERVICES.map((service) => ({
+    url: `${siteUrl}/services/${service.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
   }));
   const projectPages = PROJECTS.map((project) => ({
     url: `${siteUrl}/work/${project.slug}`,
