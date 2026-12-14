@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { searchPublishedContent } from '@/packages/content/server';
+import { PROTOCOL_SLUGS } from '@/lib/protocol-course';
 
 // Return a strictly limited public projection. Do not send full Markdown
 // bodies or the generated catalogue to the browser.
@@ -44,7 +45,11 @@ export function GET(request: NextRequest) {
         slug: article.slug,
         title: article.title,
         excerpt: snippet(article.excerpt),
-        href: `${article.kind === 'knowledge' ? '/knowledge' : '/writing'}/${article.slug}`,
+        href: article.kind === 'knowledge'
+          ? PROTOCOL_SLUGS.has(article.slug)
+            ? `/learn/courses/software-protocols/${article.slug}`
+            : `/learn/${article.slug}`
+          : `/writing/${article.slug}`,
       })),
     },
     { headers: { 'Cache-Control': 'no-store' } },
