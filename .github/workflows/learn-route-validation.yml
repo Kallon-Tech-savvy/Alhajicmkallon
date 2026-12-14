@@ -1,0 +1,55 @@
+name: Learning route migration checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/app/learn/**'
+      - 'src/app/knowledge/**'
+      - 'src/app/api/search/**'
+      - 'src/app/sitemap.ts'
+      - 'src/components/CourseProgress.tsx'
+      - 'src/components/ProtocolCourseNav.tsx'
+      - 'src/components/GlobalSearch.tsx'
+      - 'src/components/NavbarInteractions.tsx'
+      - 'src/lib/protocol-course.ts'
+      - 'next.config.ts'
+      - '.github/workflows/learn-route-validation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learn-route-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Verify generated content catalogue
+        run: |
+          node scripts/build-content-index.mjs
+          git diff --exit-code -- src/packages/content/lib/generated-content.ts
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Test content and learning behaviour
+        run: npm run test:content
+      - name: Verify module boundaries
+        run: npm run lint:boundaries
+      - name: Build Cloudflare Worker
+        run: npm run build:vinext
+      - name: Build production application
+        run: npm run build

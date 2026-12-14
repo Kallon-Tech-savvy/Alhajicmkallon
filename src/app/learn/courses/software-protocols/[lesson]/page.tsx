@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default async function ProtocolLessonPage({ params }: PageProps) {
-  const { slug } = await params;
+  const { lesson: slug } = await params;
   const entry = getArticleBySlug(slug);
   if (!entry || entry.kind !== 'knowledge') notFound();
   const isGlossary = entry.slug === 'essential-glossary';

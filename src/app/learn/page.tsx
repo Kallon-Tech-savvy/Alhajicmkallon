@@ -78,7 +78,9 @@ export default function LearnPage() {
                   '@type': 'ListItem',
                   position: i + 2,
                   name: entry.title,
-                  url: `https://alhajikallon.com/learn/${entry.slug}`,
+                  url: PROTOCOL_SLUGS.has(entry.slug)
+                    ? `https://alhajikallon.com/learn/courses/software-protocols/${entry.slug}`
+                    : `https://alhajikallon.com/learn/${entry.slug}`,
                 })),
               ],
             },
