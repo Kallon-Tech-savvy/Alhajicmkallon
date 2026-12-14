@@ -53,3 +53,19 @@ jobs:
         run: npm run build:vinext
       - name: Build production application
         run: npm run build
+      - name: Start production server for route smoke tests
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/learn-route-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3000/learn > /dev/null; then
+              echo "Production server is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/learn-route-server.log
+          exit 1
+      - name: Verify canonical learning routes and legacy redirects
+        env:
+          LEARN_SMOKE_BASE_URL: http://127.0.0.1:3000
+        run: node --test scripts/learn-route-smoke.test.mjs
