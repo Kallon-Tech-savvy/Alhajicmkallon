@@ -204,12 +204,12 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                     {
                       icon: <BookOpen size={18} />,
                       label: 'Knowledge',
-                      href: '/knowledge',
+                      href: '/learn',
                     },
                     {
                       icon: <BookOpen size={18} />,
                       label: 'Protocol course',
-                      href: '/knowledge/protocols',
+                      href: '/learn/courses/software-protocols',
                     },
                     {
                       icon: <ArrowRight size={18} />,
@@ -274,7 +274,7 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                   Writing
                 </Link>
                 <Link
-                  href="/knowledge"
+                  href="/learn"
                   prefetch={false}
                   onClick={onClose}
                   className="text-[var(--color-accent)] underline underline-offset-4"
@@ -346,7 +346,7 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                       Try a shorter topic, such as HTTP, CSS or AEEM, or browse the learning hub.
                     </p>
                     <Link
-                      href="/knowledge"
+                      href="/learn"
                       prefetch={false}
                       onClick={onClose}
                       className="editorial-link mt-5"
