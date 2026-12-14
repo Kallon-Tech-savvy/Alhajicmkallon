@@ -52,7 +52,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
             '@type': 'LearningResource',
             name: entry.title,
             description: entry.excerpt,
-            url: `https://alhajikallon.com/knowledge/${entry.slug}`,
+            url: `https://alhajikallon.com/learn/courses/software-protocols/${entry.slug}`,
             creator: { '@id': 'https://alhajikallon.com/#person' },
             learningResourceType: isGlossary
               ? 'Glossary'
@@ -84,7 +84,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
       <section className="page-intro site-gutter">
         <div className="max-w-4xl mx-auto">
           <Link
-            href={lessonIndex >= 0 ? '/learn/courses/software-protocols' : '/knowledge'}
+            href={lessonIndex >= 0 ? '/learn/courses/software-protocols' : '/learn'}
             className="editorial-kicker inline-flex items-center gap-2 text-accent mb-10"
           >
             <ArrowLeft size={14} />{' '}
