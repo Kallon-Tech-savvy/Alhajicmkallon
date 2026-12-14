@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default async function KnowledgeEntryPage({ params }: PageProps) {
+export default async function LearningGuidePage({ params }: PageProps) {
   const { slug } = await params;
   const entry = getArticleBySlug(slug);
   if (!entry || entry.kind !== 'knowledge') notFound();
@@ -88,7 +88,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
             className="editorial-kicker inline-flex items-center gap-2 text-accent mb-10"
           >
             <ArrowLeft size={14} />{' '}
-            {lessonIndex >= 0 ? 'Back to protocol course' : 'Back to Knowledge Hub'}
+            {lessonIndex >= 0 ? 'Back to protocol course' : 'Back to Learning Hub'}
           </Link>
           <Reveal variant="up">
             <p className="editorial-kicker text-accent mb-5">{entry.category}</p>
