@@ -234,7 +234,7 @@ export default function Home() {
                 Browse essays <Arrow />
               </span>
             </Link>
-            <Link prefetch={false} href="/knowledge" className="explore-card explore-card-blue">
+            <Link prefetch={false} href="/learn" className="explore-card explore-card-blue">
               <span className="swiss-meta">Learn / Learn by building</span>
               <span className="explore-symbol" aria-hidden="true">
                 &#123; &#125;

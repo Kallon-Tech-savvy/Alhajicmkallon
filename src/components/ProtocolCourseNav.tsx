@@ -38,7 +38,7 @@ export function ProtocolCourseNav({ currentSlug }: { currentSlug: string }) {
                         <li key={lesson.slug}>
                           <Link
                             prefetch={false}
-                            href={`/knowledge/${lesson.slug}`}
+                            href={`/learn/courses/software-protocols/${lesson.slug}`}
                             aria-current={current ? 'page' : undefined}
                             className={`flex min-h-12 gap-3 border px-3 py-3 text-sm leading-relaxed transition-colors ${current ? 'border-accent font-medium text-ivory' : 'border-transparent text-accent hover:border-border hover:bg-midnight'}`}
                           >
@@ -64,14 +64,14 @@ export function ProtocolCourseNav({ currentSlug }: { currentSlug: string }) {
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-5 text-sm">
               <Link
                 prefetch={false}
-                href="/knowledge/protocols"
+                href="/learn/courses/software-protocols"
                 className="text-accent underline underline-offset-4"
               >
                 Course overview and glossary
               </Link>
               <Link
                 prefetch={false}
-                href="/knowledge/protocols#offline-course-title"
+                href="/learn/courses/software-protocols#offline-course-title"
                 className="text-accent underline underline-offset-4"
               >
                 Offline guide and notebook

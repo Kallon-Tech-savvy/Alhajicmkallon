@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SERVICES } from '@/lib/services';
 import { ARTICLES, KNOWLEDGE_ENTRIES, PROJECTS } from '@/packages/content/server';
+import { PROTOCOL_LESSONS, PROTOCOL_SLUGS } from '@/lib/protocol-course';
 
 const siteUrl = 'https://alhajikallon.com';
 
@@ -11,8 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/work',
     '/writing',
-    '/knowledge',
-    '/knowledge/protocols',
+    '/learn',
+    '/learn/courses/software-protocols',
     '/library',
     '/faq',
     '/contact',
@@ -38,10 +39,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }));
-  const knowledgePages = KNOWLEDGE_ENTRIES.map((entry) => ({
-    url: `${siteUrl}/knowledge/${entry.slug}`,
+  const learningPages = KNOWLEDGE_ENTRIES.filter((entry) => !PROTOCOL_SLUGS.has(entry.slug)).map((entry) => ({
+    url: `${siteUrl}/learn/${entry.slug}`,
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }));
-  return [...staticPages, ...servicePages, ...projectPages, ...writingPages, ...knowledgePages];
+  const protocolPages = PROTOCOL_LESSONS.map((lesson) => ({
+    url: `${siteUrl}/learn/courses/software-protocols/${lesson.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+  return [...staticPages, ...projectPages, ...writingPages, ...learningPages, ...protocolPages];
 }
