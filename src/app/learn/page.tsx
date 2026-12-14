@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'Practical guides, glossary and software protocol course | Alhaji C.M. Kallon',
     description:
       'Practical development guides, a plain-language glossary of design engineering, AI and APIs, and a free 12-part software protocol course.',
-    url: 'https://alhajikallon.com/knowledge',
+    url: 'https://alhajikallon.com/learn',
     type: 'website',
     images: [{ url: '/assets/brand/alhaji-kallon-identity.jpg', width: 1280, height: 640 }],
   },
@@ -63,7 +63,7 @@ export default function LearnPage() {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
             name: 'Development and software protocols learning hub',
-            url: 'https://alhajikallon.com/knowledge',
+            url: 'https://alhajikallon.com/learn',
             description: metadata.description,
             mainEntity: {
               '@type': 'ItemList',
