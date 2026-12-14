@@ -10,7 +10,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { Reveal } from '@/components/Reveal';
-import { getArticleBySlug, KNOWLEDGE_ENTRIES } from '@/packages/content/server';
+import { getArticleBySlug } from '@/packages/content/server';
 import { MarkdownContent } from '@/components/MarkdownContent';
 import { serializeJsonLd } from '@/lib/serialize-json-ld';
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default async function KnowledgeEntryPage({ params }: PageProps) {
+export default async function ProtocolLessonPage({ params }: PageProps) {
   const { slug } = await params;
   const entry = getArticleBySlug(slug);
   if (!entry || entry.kind !== 'knowledge') notFound();
