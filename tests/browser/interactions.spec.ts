@@ -173,7 +173,16 @@ for (const { width, scheme } of [
   test(`shared layouts fit ${width}px in ${scheme} mode`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: scheme });
-    for (const route of ['/', '/work', '/about', '/knowledge', '/writing', '/contact']) {
+    for (const route of [
+      '/',
+      '/services',
+      '/services/software-development',
+      '/work',
+      '/about',
+      '/knowledge',
+      '/writing',
+      '/contact',
+    ]) {
       await page.goto(route);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       const overflow = await page.evaluate(
@@ -343,7 +352,7 @@ test('Home retains its selected work heading and clear contact invitation', asyn
     page.getByRole('link', { name: 'See project case studies', exact: true }),
   ).toHaveAttribute('href', '#work');
   await expect(page.getByRole('link', { name: 'Browse all projects' })).toBeVisible();
-  await expect(page.locator('.practice-steps details')).toHaveCount(3);
+  await expect(page.locator('.practice-steps details')).toHaveCount(4);
   await expect(
     page.getByRole('link', { name: 'Describe your project', exact: true }),
   ).toHaveAttribute('href', '/contact');
@@ -451,4 +460,29 @@ test('contact acceptance clears the submitted draft and permits a fresh enquiry'
   await expect(page.getByRole('textbox', { name: 'What are you trying to achieve?' })).toHaveValue(
     '',
   );
+});
+
+test('Services overview and detail pages are connected and offer a clear next step', async ({
+  page,
+}) => {
+  const slugs = ['digital-product-design', 'software-consulting', 'software-development'];
+  await page.goto('/');
+  const navigation = page.getByRole('navigation', { name: 'Primary navigation', exact: true });
+  await expect(navigation.getByRole('link', { name: 'Services', exact: true })).toHaveAttribute(
+    'href',
+    '/services',
+  );
+  await page.goto('/services');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  for (const slug of slugs) {
+    await expect(page.locator(`main a[href="/services/${slug}"]`).first()).toBeVisible();
+  }
+  for (const slug of slugs) {
+    await page.goto(`/services/${slug}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('main details')).toHaveCount(4);
+    await expect(
+      page.getByRole('link', { name: 'Discuss a project', exact: true }).first(),
+    ).toHaveAttribute('href', '/contact');
+  }
 });
