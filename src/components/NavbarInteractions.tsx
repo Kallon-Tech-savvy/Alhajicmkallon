@@ -22,7 +22,7 @@ const LINKS = [
   { name: 'Writing', href: '/writing', description: 'Essays on life, technology and society' },
   {
     name: 'Learn',
-    href: '/knowledge',
+    href: '/learn',
     description: 'Practical guides, a glossary and a free course',
   },
   {
@@ -271,11 +271,11 @@ export function NavbarInteractions() {
                 <div className="pt-4">
                   <Link
                     prefetch={false}
-                    href="/knowledge/protocols"
+                    href="/learn/courses/software-protocols"
                     aria-current={
-                      pathname === '/knowledge/protocols'
+                      pathname === '/learn/courses/software-protocols'
                         ? 'page'
-                        : pathname.startsWith('/knowledge/protocols-')
+                        : pathname.startsWith('/learn/courses/software-protocols/')
                           ? 'location'
                           : undefined
                     }
@@ -289,7 +289,7 @@ export function NavbarInteractions() {
                   </Link>
                   <Link
                     prefetch={false}
-                    href="/knowledge/essential-glossary"
+                    href="/learn/essential-glossary"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="mb-3 block border border-border bg-surface px-4 py-3.5 text-accent transition-colors hover:bg-midnight"
                   >
@@ -307,7 +307,7 @@ export function NavbarInteractions() {
                       <Link
                         prefetch={false}
                         key={id}
-                        href={'/knowledge#' + id}
+                        href={'/learn#' + id}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className="block min-h-12 px-2 py-3 text-sm font-medium text-[var(--color-accent)] transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
                       >
