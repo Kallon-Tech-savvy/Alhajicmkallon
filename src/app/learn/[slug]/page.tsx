@@ -3,7 +3,7 @@ import { ProtocolCourseNav } from '@/components/ProtocolCourseNav';
 import React from 'react';
 import { ProtocolLessonVisual } from '@/components/ProtocolLessonVisual';
 import { ProtocolInfographics } from '@/components/ProtocolInfographics';
-import { PROTOCOL_LESSONS } from '@/lib/protocol-course';
+import { PROTOCOL_LESSONS, PROTOCOL_SLUGS } from '@/lib/protocol-course';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
@@ -52,7 +52,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
             '@type': 'LearningResource',
             name: entry.title,
             description: entry.excerpt,
-            url: `https://alhajikallon.com/knowledge/${entry.slug}`,
+            url: `https://alhajikallon.com/learn/${entry.slug}`,
             creator: { '@id': 'https://alhajikallon.com/#person' },
             learningResourceType: isGlossary
               ? 'Glossary'
@@ -181,7 +181,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
               {previous && (
                 <Link
                   prefetch={false}
-                  href={`/knowledge/${previous.slug}`}
+                  href={`/learn/courses/software-protocols/${previous.slug}`}
                   className="border border-border p-5 text-sm leading-relaxed transition-colors hover:bg-surface"
                 >
                   ← Previous: {previous.title}
@@ -190,7 +190,7 @@ export default async function KnowledgeEntryPage({ params }: PageProps) {
               {next && (
                 <Link
                   prefetch={false}
-                  href={`/knowledge/${next.slug}`}
+                  href={`/learn/courses/software-protocols/${next.slug}`}
                   className="border border-border p-5 text-sm leading-relaxed transition-colors hover:bg-surface"
                 >
                   Next: {next.title} →
