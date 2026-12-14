@@ -1,9 +1,4 @@
-import { CourseProgress } from '@/components/CourseProgress';
-import { ProtocolCourseNav } from '@/components/ProtocolCourseNav';
-import React from 'react';
-import { ProtocolLessonVisual } from '@/components/ProtocolLessonVisual';
-import { ProtocolInfographics } from '@/components/ProtocolInfographics';
-import { PROTOCOL_LESSONS, PROTOCOL_SLUGS } from '@/lib/protocol-course';
+import { PROTOCOL_SLUGS } from '@/lib/protocol-course';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
@@ -39,9 +34,6 @@ export default async function LearningGuidePage({ params }: PageProps) {
   const entry = getArticleBySlug(slug);
   if (!entry || entry.kind !== 'knowledge') notFound();
   const isGlossary = entry.slug === 'essential-glossary';
-  const lessonIndex = PROTOCOL_LESSONS.findIndex((lesson) => lesson.slug === slug);
-  const previous = PROTOCOL_LESSONS[lessonIndex - 1];
-  const next = PROTOCOL_LESSONS[lessonIndex + 1];
   return (
     <main className="min-h-screen bg-midnight text-ivory selection:bg-accent/30">
       <script
@@ -54,11 +46,7 @@ export default async function LearningGuidePage({ params }: PageProps) {
             description: entry.excerpt,
             url: `https://alhajikallon.com/learn/${entry.slug}`,
             creator: { '@id': 'https://alhajikallon.com/#person' },
-            learningResourceType: isGlossary
-              ? 'Glossary'
-              : lessonIndex >= 0
-                ? 'Course lesson'
-                : 'Practical guide',
+            learningResourceType: isGlossary ? 'Glossary' : 'Practical guide',
             educationalLevel: entry.level,
             teaches: entry.objectives,
             citation: entry.sources,
@@ -71,12 +59,7 @@ export default async function LearningGuidePage({ params }: PageProps) {
             },
             keywords: entry.topics,
             inLanguage: 'en',
-            isPartOf: {
-              '@id':
-                lessonIndex >= 0
-                  ? 'https://alhajikallon.com/learn/courses/software-protocols#course'
-                  : 'https://alhajikallon.com/#website',
-            },
+            isPartOf: { '@id': 'https://alhajikallon.com/#website' },
           }),
         }}
       />
@@ -84,11 +67,11 @@ export default async function LearningGuidePage({ params }: PageProps) {
       <section className="page-intro site-gutter">
         <div className="max-w-4xl mx-auto">
           <Link
-            href={lessonIndex >= 0 ? '/learn/courses/software-protocols' : '/learn'}
+            href="/learn"
             className="editorial-kicker inline-flex items-center gap-2 text-accent mb-10"
           >
             <ArrowLeft size={14} />{' '}
-            {lessonIndex >= 0 ? 'Back to protocol course' : 'Back to Learning Hub'}
+            Back to Learning Hub
           </Link>
           <Reveal variant="up">
             <p className="editorial-kicker text-accent mb-5">{entry.category}</p>
@@ -97,7 +80,6 @@ export default async function LearningGuidePage({ params }: PageProps) {
           </Reveal>
         </div>
       </section>
-      {lessonIndex >= 0 && <ProtocolCourseNav currentSlug={slug} />}
       <section className="section-space site-gutter border-b border-border">
         <div className="mx-auto max-w-4xl grid gap-7 md:grid-cols-2">
           <div>
@@ -148,63 +130,11 @@ export default async function LearningGuidePage({ params }: PageProps) {
           </nav>
         </div>
       </section>
-      {lessonIndex === 0 && <ProtocolInfographics />}
-      {lessonIndex > 0 && <ProtocolLessonVisual lessonIndex={lessonIndex} />}
       <section className="section-space site-gutter">
         <article className="editorial-story max-w-3xl mx-auto">
           <MarkdownContent source={entry.content} />
         </article>
       </section>
-      {lessonIndex >= 0 && (
-        <CourseProgress
-          lessons={PROTOCOL_LESSONS.map(({ slug, title }) => ({ slug, title }))}
-          currentSlug={slug}
-        />
-      )}
-      {lessonIndex >= 0 && (
-        <nav
-          aria-label="Protocol course navigation"
-          className="site-gutter border-t border-border py-10"
-        >
-          <div className="mx-auto max-w-3xl">
-            <p className="text-sm text-muted">
-              Lesson {lessonIndex + 1} of {PROTOCOL_LESSONS.length}
-            </p>
-            <Link
-              prefetch={false}
-              href="/learn/courses/software-protocols"
-              className="mt-3 inline-block text-sm text-accent underline underline-offset-4"
-            >
-              Course overview and glossary
-            </Link>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              {previous && (
-                <Link
-                  prefetch={false}
-                  href={`/learn/courses/software-protocols/${previous.slug}`}
-                  className="border border-border p-5 text-sm leading-relaxed transition-colors hover:bg-surface"
-                >
-                  ← Previous: {previous.title}
-                </Link>
-              )}
-              {next && (
-                <Link
-                  prefetch={false}
-                  href={`/learn/courses/software-protocols/${next.slug}`}
-                  className="border border-border p-5 text-sm leading-relaxed transition-colors hover:bg-surface"
-                >
-                  Next: {next.title} →
-                </Link>
-              )}
-              {!next && (
-                <Link prefetch={false} href="/learn/courses/software-protocols" className="editorial-link">
-                  Return to the course →
-                </Link>
-              )}
-            </div>
-          </div>
-        </nav>
-      )}
       <Footer />
     </main>
   );
