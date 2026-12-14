@@ -9,10 +9,11 @@ const SOCIAL_LINKS = [
   { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100072626448471' },
 ];
 const NAV_LINKS = [
+  { name: 'Services', href: '/services' },
   { name: 'Work', href: '/work' },
-  { name: 'About', href: '/about' },
   { name: 'Writing', href: '/writing' },
   { name: 'Learn', href: '/knowledge' },
+  { name: 'About', href: '/about' },
   { name: 'Library', href: '/library' },
   { name: 'FAQ', href: '/faq' },
   { name: 'Privacy', href: '/privacy' },
