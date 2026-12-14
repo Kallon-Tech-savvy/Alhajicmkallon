@@ -203,7 +203,7 @@ export const GlobalSearch = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                     },
                     {
                       icon: <BookOpen size={18} />,
-                      label: 'Knowledge',
+                      label: 'Learning',
                       href: '/learn',
                     },
                     {
