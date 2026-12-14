@@ -130,7 +130,7 @@ export function CourseProgress({
                 {last && (
                   <Link
                     prefetch={false}
-                    href={`/knowledge/${last.slug}`}
+                    href={`/learn/courses/software-protocols/${last.slug}`}
                     className="editorial-link"
                   >
                     Resume: {last.title} →
@@ -139,7 +139,7 @@ export function CourseProgress({
                 {next && next.slug !== last?.slug && (
                   <Link
                     prefetch={false}
-                    href={`/knowledge/${next.slug}`}
+                    href={`/learn/courses/software-protocols/${next.slug}`}
                     className="editorial-link"
                   >
                     Next unmarked lesson →
@@ -156,7 +156,7 @@ export function CourseProgress({
                   <li key={lesson.slug} className="border border-border bg-midnight p-3">
                     <Link
                       prefetch={false}
-                      href={`/knowledge/${lesson.slug}`}
+                      href={`/learn/courses/software-protocols/${lesson.slug}`}
                       aria-current={lesson.slug === currentSlug ? 'page' : undefined}
                       className="text-sm underline underline-offset-4"
                     >
