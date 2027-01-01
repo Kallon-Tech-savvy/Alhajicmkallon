@@ -162,7 +162,7 @@ export function NavbarInteractions() {
           aria-current={pathname === '/contact' ? 'page' : undefined}
           className="dp-nav-contact ml-3"
         >
-          Contact me
+          Contact
         </Link>
       </div>
 
