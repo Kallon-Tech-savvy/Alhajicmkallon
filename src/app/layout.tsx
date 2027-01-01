@@ -1,21 +1,28 @@
 import { THEME_BOOTSTRAP } from '@/lib/theme.mjs';
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import { ChatWidgetLoader } from '@/components/ChatWidgetLoader';
 import { WebVitalsReporter } from '@/components/WebVitalsReporter';
 import { serializeJsonLd } from '@/lib/serialize-json-ld';
 
-const plexMono = IBM_Plex_Mono({
-  weight: '400',
+const geistSans = Geist({
   subsets: ['latin'],
-  variable: '--font-plex-mono',
+  variable: '--font-geist-sans',
   display: 'swap',
 });
 
-const plexSans = IBM_Plex_Sans({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-plex-sans',
+  variable: '--font-geist-mono',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  weight: '400',
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  variable: '--font-instrument-serif',
   display: 'swap',
 });
 
@@ -134,7 +141,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plexMono.variable} ${plexSans.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
