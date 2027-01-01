@@ -58,8 +58,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     );
   }
 
+  const status = project.links?.live
+    ? 'Live website'
+    : project.role.toLowerCase().includes('in progress')
+      ? 'In development'
+      : 'Case study';
+
   return (
-    <main className="min-h-screen bg-midnight text-ivory selection:bg-accent/30">
+    <main className="dp-project-detail min-h-screen selection:bg-accent/30">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -78,67 +84,49 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         }}
       />
       <Navbar />
-      <section className="page-intro site-gutter">
-        <div className="max-w-4xl mx-auto">
-          <Link href="/work" className="editorial-kicker inline-flex items-center gap-2 text-accent mb-10">
-            <ArrowLeft size={14} /> Back to selected work
-          </Link>
-          <Reveal variant="up">
-            <div className="flex flex-wrap items-center gap-3 mb-5">
-              <p className="editorial-kicker text-accent">{project.role}</p>
-              <span className="editorial-kicker text-muted border border-border px-2.5 py-1">
-                {project.links?.live
-                  ? 'Live website'
-                  : project.role.toLowerCase().includes('in progress')
-                    ? 'In progress'
-                    : 'Case study'}
-              </span>
+      <header className="dp-case-intro dp-shell">
+        <Link href="/work" className="dp-case-back dp-meta">
+          <ArrowLeft size={14} aria-hidden="true" /> Back to selected work
+        </Link>
+        <Reveal variant="up">
+          <div className="dp-case-meta dp-meta">
+            <span>{project.role}</span>
+            <span className="dp-case-status">{status}</span>
+          </div>
+          <h1 className="dp-display-lg dp-case-title">{project.title}</h1>
+          <p className="dp-case-summary">{project.summary}</p>
+          {(project.links?.live || project.links?.source) && (
+            <div className="dp-case-actions">
+              {project.links?.live && (
+                <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="dp-link">
+                  Visit live project <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+              {project.links?.source && (
+                <a href={project.links.source} target="_blank" rel="noopener noreferrer" className="dp-link">
+                  View source code <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
-            <h1 className="page-title mb-7">{project.title}</h1>
-            <p className="text-muted text-lg md:text-xl leading-relaxed">{project.summary}</p>
-            {(project.links?.live || project.links?.source) && (
-              <div className="flex flex-wrap gap-5 mt-8">
-                {project.links?.live && (
-                  <a
-                    href={project.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ui-primary"
-                  >
-                    Visit live project <ArrowUpRight size={14} />
-                  </a>
-                )}
-                {project.links?.source && (
-                  <a
-                    href={project.links.source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ui-secondary"
-                  >
-                    View source code <ArrowUpRight size={14} />
-                  </a>
-                )}
-              </div>
-            )}
-            {project.technologies.length > 0 && (
-              <ul className="flex flex-wrap gap-2 mt-7" aria-label="Technologies">
-                {project.technologies.map((technology) => (
-                  <li
-                    key={technology}
-                    className="border border-border bg-surface px-3 py-1 text-xs text-muted"
-                  >
-                    {technology}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Reveal>
-        </div>
-      </section>
-      <section className="section-space site-gutter">
-        <article className="editorial-story max-w-3xl mx-auto">
+          )}
+          {project.technologies.length > 0 && (
+            <ul className="dp-case-technologies" aria-label="Technologies">
+              {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+            </ul>
+          )}
+        </Reveal>
+      </header>
+      <section className="dp-case-body dp-shell">
+        <div className="dp-case-body-label dp-meta">PROJECT NOTES / {project.slug}</div>
+        <article className="editorial-story dp-case-story">
           <MarkdownContent source={project.body ?? project.description} />
         </article>
+      </section>
+      <section className="dp-case-end dp-shell">
+        <p className="dp-meta">CONTINUE EXPLORING</p>
+        <Link href="/work" className="dp-case-end-link">
+          Selected work <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
       </section>
       <Footer />
     </main>
