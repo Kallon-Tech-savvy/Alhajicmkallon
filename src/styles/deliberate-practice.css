@@ -312,3 +312,71 @@
 @media (max-width: 1023px) {
   .nav-inner { min-height: 68px; }
 }
+
+
+/* Footer — quiet editorial close */
+.dp-footer {
+  padding-block: clamp(4rem, 8vw, 7rem) 1.5rem;
+  background: var(--color-obsidian);
+  color: var(--color-paper);
+}
+.dp-footer-invitation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 3rem;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  border-bottom: 1px solid rgb(244 242 236 / 20%);
+}
+.dp-footer-invitation h2 {
+  max-width: 14ch;
+  margin-top: 1.25rem;
+  font-size: clamp(2.75rem, 5.5vw, 5.5rem);
+  line-height: .98;
+  font-weight: 400;
+  letter-spacing: -.065em;
+}
+.dp-footer-invitation > div > p:last-child {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  color: var(--color-mist);
+  line-height: 1.7;
+}
+.dp-footer .dp-meta { color: var(--color-mist); }
+.dp-footer-contact {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-mist);
+  white-space: nowrap;
+}
+.dp-footer-contact:hover { color: #d2a18a; border-color: currentColor; }
+.dp-footer-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(120px, .7fr) minmax(120px, .7fr);
+  gap: 2rem;
+  padding-block: 3rem;
+}
+.dp-footer-name { font-size: 1.125rem; font-weight: 500; }
+.dp-footer-details .dp-meta { margin-top: .55rem; font-size: .625rem; }
+.dp-footer-principle { margin-top: 1.25rem; font-family: var(--font-instrument-serif), Georgia, serif; font-size: 1.5rem; font-style: italic; }
+.dp-footer-details a:not(.dp-footer-name) { display: inline-flex; align-items: center; gap: .5rem; margin-top: .5rem; font-size: .875rem; color: var(--color-mist); }
+.dp-footer-details a:hover { color: var(--color-paper); }
+.dp-footer-details ul { margin-top: .8rem; }
+.dp-footer-details li + li { margin-top: .35rem; }
+.dp-footer-colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(244 242 236 / 20%);
+  font-size: .625rem;
+}
+@media (max-width: 700px) {
+  .dp-footer-invitation { grid-template-columns: 1fr; align-items: start; gap: 2rem; }
+  .dp-footer-invitation h2 { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .dp-footer-details { grid-template-columns: 1fr 1fr; }
+  .dp-footer-details > div:first-child { grid-column: 1 / -1; }
+  .dp-footer-colophon { flex-direction: column; }
+}
