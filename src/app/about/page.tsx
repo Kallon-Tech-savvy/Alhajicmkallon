@@ -87,7 +87,7 @@ const BACKGROUND = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-midnight text-ivory">
+    <main className="dp-interior-page min-h-screen bg-midnight text-ivory">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -112,15 +112,9 @@ export default function AboutPage() {
       <header className="page-intro site-gutter">
         <div className="mx-auto max-w-[var(--layout-max)]">
           <p className="editorial-kicker mb-6 text-accent">About / Freetown, Sierra Leone</p>
-          <h1 className="page-title">
-            Alhaji C.M. Kallon.
-            <br />
-            <span>Design engineer.</span>
-          </h1>
+          <h1 className="page-title">Independent by practice. Connected by perspective.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            I help founders, businesses and organisations turn unclear ideas into useful digital
-            products. My work connects problem discovery, product thinking, experience design and
-            software engineering.
+            I'm Alhaji C.M. Kallon, an independent design engineer working across design, technology and creative development. I work with founders, businesses and institutions to explore possibilities, make considered decisions and build things that serve a real purpose.
           </p>
         </div>
       </header>
