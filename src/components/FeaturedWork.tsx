@@ -19,7 +19,7 @@ export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }
         {!isWorkPage && (
           <div className="swiss-section-heading">
             <div>
-              <p className="swiss-meta section-index">01 / Selected work</p>
+              <p className="swiss-meta section-index">03 / Selected work</p>
               <h2 id="work-heading">
                 See the problem.
                 <br />
@@ -27,7 +27,7 @@ export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }
               </h2>
             </div>
             <Link prefetch={false} href="/work" className="swiss-text-link">
-              Browse all projects{' '}
+              Explore the work{' '}
               <span aria-hidden="true">
                 <Arrow />
               </span>
