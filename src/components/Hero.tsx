@@ -1,6 +1,8 @@
+'use client';
+
 import { Arrow } from './SwissMarks';
 import Link from 'next/link';
-import type { CSSProperties, PointerEvent } from 'react';
+import type { PointerEvent } from 'react';
 
 export const Hero = () => {
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
