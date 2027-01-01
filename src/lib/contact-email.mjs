@@ -57,9 +57,9 @@ export function isValidContactEmail(value) {
 
 export function parseContactInput(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
-  const { name, email, message, intent = '', website = '', turnstileToken } = input;
+  const { name, email, organization = '', message, intent = '', website = '', turnstileToken } = input;
   if (
-    [name, email, message, intent, website, turnstileToken].some(
+    [name, email, organization, message, intent, website, turnstileToken].some(
       (value) => typeof value !== 'string',
     )
   )
@@ -67,6 +67,7 @@ export function parseContactInput(input) {
   const cleaned = {
     name: name.trim(),
     email: email.trim(),
+    organization: organization.trim(),
     message: message.trim(),
     intent,
     website: website.trim(),
@@ -76,6 +77,8 @@ export function parseContactInput(input) {
     cleaned.name.length < 2 ||
     cleaned.name.length > 120 ||
     /[\r\n\x00-\x1f]/.test(cleaned.name) ||
+    cleaned.organization.length > 120 ||
+    /[\r\n\x00-\x1f]/.test(cleaned.organization) ||
     !isValidContactEmail(cleaned.email) ||
     cleaned.message.length < 10 ||
     cleaned.message.length > 5000 ||
@@ -170,6 +173,7 @@ export function buildNotification(enquiry) {
       rows: [
         ['Name', enquiry.name],
         ['Email', enquiry.email],
+        ...(enquiry.organization ? [['Organisation', enquiry.organization]] : []),
         ['Topic', purpose],
         ['Message', enquiry.message],
       ],
