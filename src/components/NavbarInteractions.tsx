@@ -251,57 +251,6 @@ export function NavbarInteractions() {
                   );
                 })}
               </div>
-              <details className="mobile-learning">
-                <summary>Course, glossary and learning paths</summary>
-                <div className="pt-4">
-                  <Link
-                    prefetch={false}
-                    href="/knowledge/protocols"
-                    aria-current={
-                      pathname === '/knowledge/protocols'
-                        ? 'page'
-                        : pathname.startsWith('/knowledge/protocols-')
-                          ? 'location'
-                          : undefined
-                    }
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="mb-3 block border border-border bg-surface px-4 py-3.5 text-accent transition-colors hover:bg-midnight"
-                  >
-                    <span className="block text-base font-medium">Protocol course</span>
-                    <span className="mt-1 block text-sm text-muted">
-                      12 practical lessons · Free to read
-                    </span>
-                  </Link>
-                  <Link
-                    prefetch={false}
-                    href="/knowledge/essential-glossary"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="mb-3 block border border-border bg-surface px-4 py-3.5 text-accent transition-colors hover:bg-midnight"
-                  >
-                    <span className="block text-base font-medium">Essential glossary</span>
-                    <span className="mt-1 block text-sm text-muted">
-                      Look up design engineering, AI and API terms
-                    </span>
-                  </Link>
-                  <div className="space-y-1">
-                    {[
-                      ['New to development', 'beginner'],
-                      ['Beyond the basics', 'intermediate'],
-                      ['Working as a junior', 'junior'],
-                    ].map(([title, id]) => (
-                      <Link
-                        prefetch={false}
-                        key={id}
-                        href={'/knowledge#' + id}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="block min-h-12 px-2 py-3 text-sm font-medium text-[var(--color-accent)] transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
-                      >
-                        {title} →
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </details>
               <div className="mt-7 border-t border-[var(--color-border)] pt-6">
                 <div className="flex flex-wrap gap-6 text-sm font-medium text-[var(--color-accent)] underline underline-offset-4">
                   <a href="https://x.com/alhajikallon" target="_blank" rel="noopener noreferrer">
