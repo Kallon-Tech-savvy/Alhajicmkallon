@@ -41,6 +41,7 @@ export function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    organization: '',
     message: '',
   });
 
@@ -186,7 +187,7 @@ export function ContactForm() {
         setStatusMessage(
           'Thank you. Your enquiry has been submitted for delivery. I’ll review it and respond when I can.',
         );
-        setFormData({ name: '', email: '', message: '' });
+        setFormData({ name: '', email: '', organization: '', message: '' });
         setSelectedIntent('');
         setHoneypot('');
         setCaptchaToken('');
@@ -310,6 +311,25 @@ export function ContactForm() {
               </div>
             </div>
 
+            <div className="dp-contact-field-group dp-contact-organization-group">
+              <label htmlFor="contact-organization" className="ui-label">
+                <span>Organisation</span>
+                <span className="dp-contact-required">Optional</span>
+              </label>
+              <input
+                id="contact-organization"
+                disabled={status === 'loading'}
+                name="organization"
+                autoComplete="organization"
+                type="text"
+                maxLength={120}
+                value={formData.organization}
+                onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                className="ui-field"
+                placeholder="Organisation or business name"
+              />
+            </div>
+
             <div className="dp-contact-field-group">
               <label htmlFor="contact-message" className="ui-label">
                 <span>Tell me what you're working towards.</span>
@@ -397,7 +417,11 @@ export function ContactForm() {
                 aria-live="polite"
                 className={`ui-notice dp-contact-status ${status === 'error' ? 'ui-notice-error' : ''}`}
               >
-                <p className={`font-body text-sm leading-relaxed ${status === 'error' ? 'text-danger' : 'text-warning'}`}>
+                <p
+                  className={`font-body text-sm leading-relaxed ${
+                    status === 'error' ? 'text-danger' : 'text-warning'
+                  }`}
+                >
                   {statusMessage ||
                     'Your message has not been confirmed. Please retry or open an email draft.'}
                 </p>
