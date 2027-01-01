@@ -75,8 +75,8 @@ export default function PrivacyPage() {
                 If you voluntarily contact me, I use the details you provide to respond to your
                 enquiry. Contact form submissions use Cloudflare Turnstile for abuse checks and Resend
                 to send email to a configured inbox. Submitted details include your name, email,
-                enquiry topic and message. The form does not store submissions in a separate site
-                database, but the email service and recipient mailbox may retain copies under their
+                enquiry topic, message and, optionally, organisation. The form does not store
+                submissions in a separate site database, but the email service and recipient mailbox may retain copies under their
                 own policies. Optional acknowledgement emails are sent only when enabled. For
                 questions about website privacy or your communication, email{' '}
                 <a
