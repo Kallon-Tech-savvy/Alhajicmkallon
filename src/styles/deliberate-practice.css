@@ -1313,6 +1313,7 @@
   outline-offset: 3px;
 }
 .dp-contact-topic:disabled { opacity: .55; cursor: not-allowed; }
+.dp-contact-organization-group { max-width: 38rem; }
 .dp-contact-field-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
