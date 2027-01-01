@@ -9,7 +9,7 @@ import { JOURNAL_ENTRIES } from '@/packages/content/server';
 import { SUBSTACK_URL } from '@/lib/public-channels';
 
 const description =
-  'Notes and essays by design engineer Alhaji C.M. Kallon on design, technology, society and the search for meaning.';
+  'Essays and notes by design engineer Alhaji C.M. Kallon on design, engineering, technology, creativity and the decisions shaping what we make.';
 
 export const metadata: Metadata = {
   title: 'Writing: notes and essays',
@@ -45,8 +45,8 @@ export default function WritingPage() {
           <h1 className="page-title mb-6">Thinking is part of the work.</h1>
           <p className="max-w-2xl text-muted text-lg font-body leading-relaxed">
             {hasNotes
-              ? 'Essays and notes that examine ideas, question familiar approaches and make sense of things worth understanding.'
-              : 'I write to examine ideas, question familiar approaches and make sense of things worth understanding. Some thoughts need an argument; others begin as observations, questions or discoveries along the way.'}
+              ? 'I write to examine ideas, question familiar approaches and make sense of things worth understanding. Some thoughts require an argument. Others begin as observations, questions or discoveries along the way. Both have a place here.'
+              : 'I write to examine ideas, question familiar approaches and make sense of things worth understanding. Some thoughts require an argument. Others begin as observations, questions or discoveries along the way. Both have a place here.'}
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
             Read published work here, explore further essays on Substack, or use the{' '}
@@ -59,7 +59,7 @@ export default function WritingPage() {
       </section>
       <section className="section-space site-gutter pb-16">
         <div className="max-w-[var(--layout-max)] mx-auto">
-          <h2 className="mb-6 text-2xl font-medium tracking-tight">Published here</h2>
+          <h2 className="mb-6 text-2xl font-medium tracking-tight">Essays and notes</h2>
           <ArticleFilters
             entries={JOURNAL_ENTRIES.map(({ slug, title, excerpt, category, date, topics }) => ({
               slug,
