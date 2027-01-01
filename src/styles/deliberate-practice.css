@@ -1234,7 +1234,6 @@
 .dp-contact-main {
   padding-top: clamp(3rem, 6vw, 5.5rem);
   padding-bottom: clamp(5rem, 9vw, 8rem);
-  border-top: 1px solid var(--ui-border-subtle);
 }
 .dp-contact-grid {
   display: grid;
@@ -1493,12 +1492,6 @@
 .dp-contact-social-copy > span { color: var(--ui-text); font-size: .8rem; }
 .dp-contact-social-copy small { color: var(--ui-muted); font-size: .68rem; }
 .dp-contact-social-list a > svg { flex: 0 0 auto; }
-.dp-contact-privacy {
-  margin-top: 1.25rem;
-  color: var(--ui-muted);
-  font-size: .72rem;
-  line-height: 1.65;
-}
 @media (max-width: 850px) {
   .dp-contact-grid { grid-template-columns: minmax(0, 1fr); gap: 4rem; }
   .dp-contact-aside {
@@ -1508,7 +1501,6 @@
   }
   .dp-contact-aside-section:first-child { padding-top: 1.5rem; border-top: 1px solid var(--ui-border-subtle); }
   .dp-contact-aside-section:last-of-type { grid-column: 1 / -1; }
-  .dp-contact-privacy { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .dp-contact-intro { padding-top: 7.5rem; }
@@ -1516,7 +1508,6 @@
   .dp-contact-field-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .dp-contact-aside { grid-template-columns: 1fr; }
   .dp-contact-aside-section:last-of-type,
-  .dp-contact-privacy { grid-column: auto; }
   .dp-contact-submit-row { align-items: stretch; flex-direction: column; }
   .dp-contact-submit { width: 100%; }
   .dp-contact-email-draft { justify-content: center; }
