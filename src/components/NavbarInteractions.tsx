@@ -16,28 +16,14 @@ const preloadSearch = () => {
 const GlobalSearch = dynamic(loadSearch, { ssr: false, loading: InteractionLoading });
 
 const LINKS = [
-  { name: 'Home', href: '/', description: 'What I do and where to start' },
-  {
-    name: 'Services',
-    href: '/services',
-    description: 'Product design, consulting and development',
-  },
-  { name: 'Work', href: '/work', description: 'Case studies, decisions and project evidence' },
-  { name: 'Writing', href: '/writing', description: 'Essays on life, technology and society' },
-  {
-    name: 'Learn',
-    href: '/knowledge',
-    description: 'Practical guides, a glossary and a free course',
-  },
-  { name: 'About', href: '/about', description: 'My background and how I work' },
-  {
-    name: 'Contact',
-    href: '/contact',
-    description: 'Describe a project, ask a question or send feedback',
-  },
+  { name: 'Work', href: '/work', description: 'Selected projects and explorations' },
+  { name: 'Practice', href: '/#practice', description: 'How I think, design and make' },
+  { name: 'Writing', href: '/writing', description: 'Essays, notes and observations' },
+  { name: 'About', href: '/about', description: 'Background and working philosophy' },
+  { name: 'Contact', href: '/contact', description: 'Start a considered conversation' },
 ] as const;
 
-const PRIMARY_LINKS = LINKS.filter(({ href }) => !['/', '/contact'].includes(href));
+const PRIMARY_LINKS = LINKS.filter(({ href }) => href !== '/contact');
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || (href !== '/' && pathname.startsWith(href + '/'));
@@ -174,7 +160,7 @@ export function NavbarInteractions() {
           prefetch={false}
           href="/contact"
           aria-current={pathname === '/contact' ? 'page' : undefined}
-          className="ui-primary ml-3"
+          className="dp-nav-contact ml-3"
         >
           Contact me
         </Link>
