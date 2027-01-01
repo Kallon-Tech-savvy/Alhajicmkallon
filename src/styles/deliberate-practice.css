@@ -979,3 +979,80 @@
 @media (prefers-reduced-motion: reduce) {
   .dp-aeem-outline a { transition: none; }
 }
+
+
+/* Interior pages — shared editorial frame, without changing their content workflows. */
+.dp-interior-page {
+  min-height: 100vh;
+  background: var(--ui-background);
+  color: var(--ui-text);
+}
+.dp-interior-page .page-intro {
+  padding-top: clamp(8rem, 13vw, 11rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--ui-border-subtle);
+}
+.dp-interior-page .page-title {
+  max-width: 14ch;
+  font-size: clamp(3rem, 7.2vw, 6.75rem);
+  line-height: .99;
+  letter-spacing: -.065em;
+  font-weight: 400;
+}
+.dp-interior-page .page-title span {
+  color: var(--ui-accent);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.035em;
+}
+.dp-interior-page .section-space {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+.dp-interior-page .section-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  font-weight: 400;
+}
+.dp-interior-page .editorial-kicker {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: .65rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dp-interior-page .editorial-link {
+  text-decoration-color: var(--ui-accent);
+  text-underline-offset: .25em;
+}
+.dp-interior-page .editorial-link:hover { color: var(--ui-accent); }
+.dp-interior-page .ui-form-panel {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--ui-surface);
+  border-color: var(--ui-border-subtle);
+}
+.dp-interior-page .ui-form-heading h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -.04em;
+}
+.dp-interior-page .ui-field,
+.dp-interior-page .ui-select { background: var(--ui-elevated); }
+.dp-interior-page .ui-field:focus-visible,
+.dp-interior-page .ui-select:focus-visible {
+  outline-color: var(--ui-focus);
+}
+.dp-interior-page details {
+  background: var(--ui-surface);
+  border-color: var(--ui-border-subtle);
+}
+@media (max-width: 640px) {
+  .dp-interior-page .page-intro {
+    padding-top: 7.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .dp-interior-page .page-title {
+    font-size: clamp(2.7rem, 13vw, 4.5rem);
+    max-width: 12ch;
+  }
+}
