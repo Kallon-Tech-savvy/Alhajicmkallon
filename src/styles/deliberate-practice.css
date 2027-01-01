@@ -1056,3 +1056,154 @@
     max-width: 12ch;
   }
 }
+
+
+/* About page — personal context within the same editorial grid. */
+.dp-about-page { padding-top: 5rem; }
+.dp-about-intro {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+.dp-about-intro > .dp-meta { color: var(--ui-accent); }
+.dp-about-title {
+  max-width: 15ch;
+  margin-top: 2rem;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+.dp-about-title .dp-editorial-accent { font-family: var(--font-editorial); font-weight: 400; letter-spacing: -.045em; }
+.dp-about-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  max-width: 58rem;
+  margin: 3rem 0 0 auto;
+  color: var(--ui-muted);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.8;
+}
+.dp-about-deck p:first-child { color: var(--ui-text); }
+.dp-about-origin,
+.dp-about-perspective,
+.dp-about-principles,
+.dp-about-background {
+  display: grid;
+  grid-template-columns: minmax(0, .42fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--ui-border-subtle);
+}
+.dp-about-section-label > .dp-meta,
+.dp-about-perspective-copy > .dp-meta { color: var(--ui-accent); }
+.dp-about-origin-copy { max-width: 48rem; }
+.dp-about-origin-copy h2,
+.dp-about-perspective-copy h2,
+.dp-about-principles-content h2,
+.dp-about-section-label h2 {
+  max-width: 17ch;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  font-weight: 400;
+}
+.dp-about-origin-copy p,
+.dp-about-perspective-copy p {
+  max-width: 43rem;
+  margin-top: 1.5rem;
+  color: var(--ui-muted);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+.dp-about-perspective {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+}
+.dp-about-portrait { max-width: 36rem; }
+.dp-about-portrait img {
+  display: block;
+  border: 1px solid var(--ui-border-subtle);
+}
+.dp-about-portrait figcaption {
+  margin-top: .8rem;
+  color: var(--ui-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: .65rem;
+}
+.dp-about-perspective-copy { max-width: 43rem; }
+.dp-about-perspective-copy h2 { margin-top: 1.5rem; }
+.dp-about-perspective-copy .dp-link { margin-top: 2rem; }
+.dp-about-principles-content h2 { margin-bottom: 1.5rem; }
+.dp-about-principles-intro {
+  max-width: 42rem;
+  color: var(--ui-muted);
+  line-height: 1.8;
+}
+.dp-about-principles-content ol {
+  margin-top: 3rem;
+  border-top: 1px solid var(--ui-border-subtle);
+}
+.dp-about-principles-content li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--ui-border-subtle);
+}
+.dp-about-principles-content li > .dp-meta {
+  padding-top: .35rem;
+  color: var(--ui-accent);
+}
+.dp-about-principles-content h3 {
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.dp-about-principles-content li p {
+  max-width: 42rem;
+  margin-top: .5rem;
+  color: var(--ui-muted);
+  line-height: 1.7;
+}
+.dp-about-background .dp-about-section-label h2 { margin-top: 1.5rem; }
+.dp-about-background dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, .35fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--ui-border-subtle);
+}
+.dp-about-background dl > div:first-child { padding-top: 0; }
+.dp-about-background dt { font-weight: 500; }
+.dp-about-background dd { color: var(--ui-muted); line-height: 1.7; }
+.dp-about-end {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--ui-border-subtle);
+}
+.dp-about-end .dp-meta { color: var(--ui-accent); }
+.dp-about-end h2 {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  font-weight: 400;
+}
+.dp-about-end .dp-link { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .dp-about-page { padding-top: 4rem; }
+  .dp-about-deck,
+  .dp-about-origin,
+  .dp-about-perspective,
+  .dp-about-principles,
+  .dp-about-background { grid-template-columns: 1fr; }
+  .dp-about-deck { gap: 1rem; margin-top: 2rem; }
+  .dp-about-perspective { gap: 2.5rem; }
+  .dp-about-portrait { max-width: none; }
+  .dp-about-end { align-items: flex-start; flex-direction: column; }
+}
