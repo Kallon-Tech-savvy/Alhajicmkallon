@@ -30,20 +30,16 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-midnight text-ivory">
+    <main className="dp-interior-page min-h-screen bg-midnight text-ivory">
       <Navbar />
 
       <section className="page-intro site-gutter relative overflow-hidden">
         <div className="max-w-[var(--layout-max)] mx-auto relative z-10">
           <Reveal variant="up" className="max-w-3xl">
             <p className="editorial-kicker text-accent mb-6">Contact</p>
-            <h1 className="page-title mb-5">
-              Tell me what <span>needs to change.</span>
-            </h1>
+            <h1 className="page-title mb-5">Let's give the right idea a real chance.</h1>
             <p className="text-base md:text-lg text-muted max-w-2xl leading-relaxed">
-              An early idea, a difficult process or a product that needs work: start with what you
-              know. Tell me who it affects and what you want to improve; you do not need a finished
-              brief or technical language.
+              Whether you're developing something new, reconsidering what already exists or working through a difficult problem, I'd like to understand what you're trying to achieve. Tell me what you're working towards, what isn't working or what you're still trying to figure out.
             </p>
           </Reveal>
         </div>
