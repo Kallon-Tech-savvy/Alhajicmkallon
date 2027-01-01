@@ -213,8 +213,8 @@ export function ContactForm() {
   };
 
   return (
-    <Reveal variant="up" delay={120} className="lg:col-span-7">
-      <div className="ui-form-panel">
+    <Reveal variant="up" delay={80} className="dp-contact-form">
+      <div className="dp-contact-form-inner">
         {turnstileSiteKey && (
           <Script
             src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -222,21 +222,22 @@ export function ContactForm() {
             onReady={() => setScriptReady(true)}
           />
         )}
+
         {status !== 'success' ? (
-          <form onSubmit={handleSubmit} className="space-y-8">
-            <div className="ui-form-heading">
-              <span className="ui-label">Project enquiry or feedback</span>
-              <h2>Describe the situation in your own words.</h2>
+          <form onSubmit={handleSubmit} className="dp-contact-form-fields">
+            <div className="dp-contact-form-heading">
+              <p className="dp-meta">01 / YOUR ENQUIRY</p>
+              <h2>Start with what you know.</h2>
               <p>
-                Your name, email and message are required. Choose a topic if it helps; it is fine to
-                be unsure.
+                There is no need for a finished brief. A clear first thought is enough.
               </p>
             </div>
+
             {draftLoadedFromChat && (
-              <div role="status" className="ui-notice flex items-start justify-between gap-3">
+              <div role="status" className="ui-notice dp-contact-chat-notice">
                 <p>
-                  Brief prepared from your chat notes. Review the topic and message, add your name
-                  and email, and send when ready.
+                  A brief has been prepared from your chat notes. Review the topic and message,
+                  add your name and email, and send when ready.
                 </p>
                 <button
                   type="button"
@@ -247,17 +248,20 @@ export function ContactForm() {
                 </button>
               </div>
             )}
-            <fieldset>
-              <legend className="ui-label">What do you need help with? (optional)</legend>
-              <div className="flex flex-wrap gap-2">
+
+            <fieldset className="dp-contact-topic-fieldset">
+              <legend className="ui-label">
+                What are you exploring? <span>Optional</span>
+              </legend>
+              <div className="dp-contact-topic-list">
                 {CONTACT_INTENTS.map((option) => (
                   <button
                     key={option}
                     type="button"
-                    onClick={() => setSelectedIntent(option)}
+                    onClick={() => setSelectedIntent(selectedIntent === option ? '' : option)}
                     disabled={status === 'loading'}
                     aria-pressed={selectedIntent === option}
-                    className="ui-choice"
+                    className="dp-contact-topic"
                   >
                     {option}
                   </button>
@@ -265,10 +269,10 @@ export function ContactForm() {
               </div>
             </fieldset>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-2">
+            <div className="dp-contact-field-grid">
+              <div className="dp-contact-field-group">
                 <label htmlFor="contact-name" className="ui-label">
-                  Your name (required)
+                  <span>Name</span><span className="dp-contact-required">Required</span>
                 </label>
                 <input
                   id="contact-name"
@@ -276,6 +280,7 @@ export function ContactForm() {
                   name="name"
                   autoComplete="name"
                   type="text"
+                  minLength={2}
                   maxLength={120}
                   required
                   value={formData.name}
@@ -284,9 +289,10 @@ export function ContactForm() {
                   placeholder="Your name"
                 />
               </div>
-              <div className="space-y-2">
+
+              <div className="dp-contact-field-group">
                 <label htmlFor="contact-email" className="ui-label">
-                  Your email (required)
+                  <span>Email</span><span className="dp-contact-required">Required</span>
                 </label>
                 <input
                   id="contact-email"
@@ -299,37 +305,33 @@ export function ContactForm() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className="ui-field"
-                  placeholder="you@company.com"
-                  aria-describedby="contact-email-help"
+                  placeholder="you@example.com"
                 />
-                <p id="contact-email-help" className="text-xs text-muted">
-                  I’ll use this address to reply to you, and to acknowledge your enquiry if
-                  confirmations are enabled.
-                </p>
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="dp-contact-field-group">
               <label htmlFor="contact-message" className="ui-label">
-                What are you trying to achieve? (required)
+                <span>Tell me what you're working towards.</span>
+                <span className="dp-contact-required">Required</span>
               </label>
               <textarea
                 required
+                minLength={10}
                 id="contact-message"
                 disabled={status === 'loading'}
                 name="message"
-                rows={5}
+                rows={6}
                 maxLength={5000}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="ui-field"
-                placeholder="Write your message here"
+                className="ui-field dp-contact-message"
+                placeholder="What are you trying to make possible?"
                 aria-describedby="contact-message-help"
               />
-              <p id="contact-message-help" className="text-xs text-muted">
-                What is happening now? Who does it affect? What would you like to be different? A
-                few sentences are enough to start; include any timing or budget limits you already
-                know.
+              <p id="contact-message-help" className="dp-contact-help">
+                What is happening now? What isn't working? What would you like to be different?
+                A few sentences are enough to begin.
               </p>
             </div>
 
@@ -345,55 +347,57 @@ export function ContactForm() {
               />
             </div>
 
-            {turnstileSiteKey ? (
-              <div>
-                <div ref={captchaElement} aria-label="Spam protection verification" />
-                <p className="mt-2 text-xs text-muted">
-                  Verification helps protect this form from spam.
-                </p>
-              </div>
-            ) : (
-              <p className="text-sm text-muted">
-                Direct submission is not configured yet. You can still prepare an email draft below.
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="ui-primary w-full transition-colors"
-            >
-              {status === 'loading' ? (
-                'Sending…'
-              ) : (
+            <div className="dp-contact-verification">
+              {turnstileSiteKey ? (
                 <>
-                  {turnstileSiteKey ? 'Send enquiry' : 'Open email draft'} <Send size={14} />
+                  <div ref={captchaElement} aria-label="Spam protection verification" />
+                  <p>Verification helps protect this form from spam.</p>
                 </>
+              ) : (
+                <p>
+                  Direct submission is not configured yet. You can still prepare an email draft
+                  below.
+                </p>
               )}
-            </button>
-            <div className="mt-3 text-center">
+            </div>
+
+            <div className="dp-contact-submit-row">
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="ui-primary dp-contact-submit"
+              >
+                {status === 'loading' ? (
+                  'Sending…'
+                ) : (
+                  <>
+                    {turnstileSiteKey ? 'Send enquiry' : 'Open email draft'}
+                    <Send size={15} aria-hidden="true" />
+                  </>
+                )}
+              </button>
               <button
                 type="button"
                 onClick={openDraft}
-                className="ui-ghost inline-flex items-center justify-center"
+                className="ui-ghost dp-contact-email-draft"
                 disabled={status === 'loading'}
               >
-                Open email draft instead
+                Email me instead
               </button>
-              <p className="mt-2 text-xs leading-relaxed text-muted">
-                This opens your email app with your message. You will need to send it yourself.
-              </p>
             </div>
+
+            <p className="dp-contact-privacy-note">
+              Your details are used to respond to your enquiry.{' '}
+              <a href="/privacy">Read the privacy note</a>.
+            </p>
 
             {(status === 'error' || status === 'fallback') && (
               <div
                 role="status"
                 aria-live="polite"
-                className={`ui-notice ${status === 'error' ? 'ui-notice-error' : ''}`}
+                className={`ui-notice dp-contact-status ${status === 'error' ? 'ui-notice-error' : ''}`}
               >
-                <p
-                  className={`font-body text-sm leading-relaxed ${status === 'error' ? 'text-danger' : 'text-warning'}`}
-                >
+                <p className={`font-body text-sm leading-relaxed ${status === 'error' ? 'text-danger' : 'text-warning'}`}>
                   {statusMessage ||
                     'Your message has not been confirmed. Please retry or open an email draft.'}
                 </p>
@@ -401,17 +405,18 @@ export function ContactForm() {
             )}
           </form>
         ) : (
-          <Reveal
-            variant="scale"
-            as="div"
-            className="py-16 flex flex-col items-center text-center space-y-6"
+          <div
+            role="status"
+            aria-live="polite"
+            className="dp-contact-success"
           >
-            <div className="w-14 h-14 border border-border bg-midnight text-accent flex items-center justify-center">
-              <CheckCircle2 size={28} />
+            <div className="dp-contact-success-icon">
+              <CheckCircle2 size={28} aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-2xl font-normal text-ivory">Enquiry submitted</h3>
-              <p className="text-muted font-body text-sm mt-2 max-w-xs leading-relaxed">
+              <p className="dp-meta">MESSAGE RECEIVED</p>
+              <h2>Enquiry submitted.</h2>
+              <p>
                 {statusMessage ||
                   'Your enquiry has been submitted for delivery. I’ll respond when I can.'}
               </p>
@@ -425,7 +430,7 @@ export function ContactForm() {
             >
               Write another message
             </button>
-          </Reveal>
+          </div>
         )}
       </div>
     </Reveal>
