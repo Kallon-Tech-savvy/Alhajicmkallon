@@ -37,23 +37,19 @@ export default function WritingPage() {
   const newestNote = [...JOURNAL_ENTRIES].sort((a, b) => b.date.localeCompare(a.date))[0];
 
   return (
-    <main className="min-h-screen bg-midnight text-ivory selection:bg-accent/30">
+    <main className="dp-interior-page min-h-screen bg-midnight text-ivory selection:bg-accent/30">
       <Navbar />
       <section className="page-intro site-gutter relative overflow-hidden">
         <div className="max-w-[var(--layout-max)] mx-auto relative z-10">
           <p className="editorial-kicker text-accent mb-6">Writing</p>
-          <h1 className="page-title mb-6">
-            Notes and
-            <br />
-            <span>essays.</span>
-          </h1>
+          <h1 className="page-title mb-6">Thinking is part of the work.</h1>
           <p className="max-w-2xl text-muted text-lg font-body leading-relaxed">
             {hasNotes
-              ? 'Reflections on identity, society, design and technology, alongside notes from the work.'
-              : 'Short notes on product decisions, design and engineering, written with the reasoning left visible. The first ones are on their way.'}
+              ? 'Essays and notes that examine ideas, question familiar approaches and make sense of things worth understanding.'
+              : 'I write to examine ideas, question familiar approaches and make sense of things worth understanding. Some thoughts need an argument; others begin as observations, questions or discoveries along the way.'}
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            Read the writing here, explore more essays on Substack, or use the{' '}
+            Read published work here, explore further essays on Substack, or use the{' '}
             <a href="/library" className="text-accent underline underline-offset-4">
               research library
             </a>{' '}
