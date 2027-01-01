@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { Mail, Code, Users, ArrowRight, Book, Video } from 'lucide-react';
+import { Code, Users, ArrowRight, Book, Video } from 'lucide-react';
 import { SUBSTACK_URL } from '@/lib/public-channels';
 import { ContactForm } from '@/components/ContactForm';
 import { Reveal } from '@/components/Reveal';
