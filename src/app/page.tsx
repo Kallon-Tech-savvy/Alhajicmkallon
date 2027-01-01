@@ -147,7 +147,7 @@ export default function Home() {
 
       <FeaturedWork />
 
-      <section className="swiss-perspective site-gutter" aria-labelledby="perspective-heading">
+      <section id="practice" className="swiss-perspective site-gutter" aria-labelledby="perspective-heading">
         <div className="mx-auto max-w-[var(--layout-max)]">
           <div className="perspective-heading">
             <p className="swiss-meta">How I work</p>
