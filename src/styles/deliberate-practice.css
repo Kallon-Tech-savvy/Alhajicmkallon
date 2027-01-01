@@ -4,6 +4,10 @@
 
 :root {
   color-scheme: light;
+  --font-plex-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-plex-mono: var(--font-geist-mono), monospace;
+  --font-display: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-editorial: var(--font-instrument-serif), Georgia, serif;
   --color-obsidian: #101112;
   --color-charcoal: #191b1c;
   --color-slate: #252829;
