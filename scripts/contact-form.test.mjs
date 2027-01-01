@@ -54,3 +54,27 @@ test('encodes Unicode and punctuation without losing the original message', () =
 
   assert.equal(draft.searchParams.get('body'), `Name: José\nEmail: jose@example.com\n\n${message}`);
 });
+
+
+test('includes an optional organisation in an email draft without changing blank submissions', () => {
+  const withoutOrganisation = new URL(buildContactMailto({
+    name: 'Alhaji Kallon',
+    email: 'alhaji@example.com',
+    message: 'I would like to discuss a project.',
+  }));
+  assert.equal(
+    withoutOrganisation.searchParams.get('body'),
+    'Name: Alhaji Kallon\nEmail: alhaji@example.com\n\nI would like to discuss a project.',
+  );
+
+  const withOrganisation = new URL(buildContactMailto({
+    name: 'Alhaji Kallon',
+    email: 'alhaji@example.com',
+    organization: 'Northstar Studio',
+    message: 'I would like to discuss a project.',
+  }));
+  assert.equal(
+    withOrganisation.searchParams.get('body'),
+    'Name: Alhaji Kallon\nEmail: alhaji@example.com\nOrganisation: Northstar Studio\n\nI would like to discuss a project.',
+  );
+});
