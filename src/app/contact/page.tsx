@@ -132,10 +132,6 @@ export default function ContactPage() {
               </ul>
             </section>
 
-            <p className="dp-contact-privacy">
-              Your details are used to respond to your enquiry.{' '}
-              <a href="/privacy">Read the privacy note</a>.
-            </p>
           </aside>
         </div>
       </section>
