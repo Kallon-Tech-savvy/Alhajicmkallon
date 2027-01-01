@@ -35,20 +35,14 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <main className="min-h-screen bg-midnight text-ivory">
+    <main className="dp-interior-page min-h-screen bg-midnight text-ivory">
       <Navbar />
       <header className="page-intro site-gutter">
         <div className="mx-auto max-w-[var(--layout-max)]">
           <p className="editorial-kicker mb-6 text-accent">Selected work</p>
-          <h1 className="page-title">
-            From problem
-            <br />
-            <span>to product.</span>
-          </h1>
+          <h1 className="page-title">Ideas, put to work.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            Start with the AEEM case study to see a live website and the decisions behind it. The
-            projects below are still in development; their notes explain what is built, what has
-            been checked and what remains uncertain.
+            Explore selected projects through the decisions behind them, what has been made and what the available evidence can tell us. Completed work and active development are clearly distinguished.
           </p>
         </div>
       </header>
