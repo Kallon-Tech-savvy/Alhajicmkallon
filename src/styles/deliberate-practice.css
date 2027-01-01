@@ -1,0 +1,143 @@
+/* The Deliberate Practice — visual foundations.
+   Semantic tokens intentionally preserve the existing application contract:
+   legacy UI variables resolve to the new editorial palette. */
+
+:root {
+  color-scheme: light;
+  --color-obsidian: #101112;
+  --color-charcoal: #191b1c;
+  --color-slate: #252829;
+  --color-ivory: #eae8e1;
+  --color-paper: #f4f2ec;
+  --color-ash: #a5a49d;
+  --color-stone: #777971;
+  --color-mist: #b5b1a6;
+  --color-copper: #9a634c;
+
+  --ui-background: var(--color-paper);
+  --ui-surface: var(--color-ivory);
+  --ui-elevated: #ffffff;
+  --ui-text: var(--color-obsidian);
+  --ui-muted: #555650;
+  --ui-accent: var(--color-copper);
+  --ui-action: #80513e;
+  --ui-on-action: #ffffff;
+  --ui-border: #a5a49d;
+  --ui-border-subtle: #d6d3ca;
+  --ui-focus: #80513e;
+  --ui-selected: #e6d5ca;
+  --ui-on-selected: #101112;
+  --ui-field: #ffffff;
+  --ui-field-hover: #eae8e1;
+  --ui-field-on-layer: #ffffff;
+  --ui-field-on-layer-hover: #eae8e1;
+  --ui-action-hover: #704632;
+  --ui-action-active: #5d392b;
+  --ui-success: #28613e;
+  --ui-danger: #a52b32;
+  --ui-warning: #80513e;
+  --ui-disabled-background: #e0ded7;
+  --ui-disabled-text: #777971;
+
+  --brand-blue: #101112;
+  --brand-blue-hover: #252829;
+  --brand-orange: #9a634c;
+  --brand-paper: #f4f2ec;
+  --brand-ink: #101112;
+
+  --shell-background: #101112;
+  --shell-text: #f4f2ec;
+  --shell-muted: #b5b1a6;
+  --shell-accent: #b47b60;
+  --shell-field: #191b1c;
+  --shell-field-hover: #252829;
+  --shell-border: #303333;
+
+  --layout-max: 90rem;
+  --layout-reading: 45rem;
+  --page-gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --section-space: clamp(5rem, 10vw, 10rem);
+  --panel-radius: 0.125rem;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-premium: var(--ease-enter);
+  --motion-fast: 120ms;
+  --motion-normal: 220ms;
+  --motion-moderate: 400ms;
+  --motion-slow: 650ms;
+
+  --shadow-panel: 0 12px 32px rgb(16 17 18 / 8%), 0 2px 6px rgb(16 17 18 / 4%);
+  --shadow-menu: 0 12px 32px rgb(16 17 18 / 12%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ui-background: #101112;
+  --ui-surface: #191b1c;
+  --ui-elevated: #252829;
+  --ui-text: #f4f2ec;
+  --ui-muted: #b5b1a6;
+  --ui-accent: #b47b60;
+  --ui-action: #c18a70;
+  --ui-on-action: #101112;
+  --ui-border: #555957;
+  --ui-border-subtle: #303333;
+  --ui-focus: #eae8e1;
+  --ui-selected: #49352c;
+  --ui-on-selected: #f4f2ec;
+  --ui-field: #191b1c;
+  --ui-field-hover: #252829;
+  --ui-field-on-layer: #252829;
+  --ui-field-on-layer-hover: #303333;
+  --ui-action-hover: #d2a18a;
+  --ui-action-active: #e0b9a7;
+  --ui-success: #78b88a;
+  --ui-danger: #f08b90;
+  --ui-warning: #d2a18a;
+  --ui-disabled-background: #303333;
+  --ui-disabled-text: #92918b;
+  --brand-blue: #101112;
+  --brand-blue-hover: #252829;
+  --brand-orange: #b47b60;
+  --brand-paper: #f4f2ec;
+  --brand-ink: #101112;
+  --shell-background: #101112;
+  --shell-text: #f4f2ec;
+  --shell-muted: #b5b1a6;
+  --shell-accent: #b47b60;
+  --shell-field: #191b1c;
+  --shell-field-hover: #252829;
+  --shell-border: #303333;
+  --shadow-panel: 0 16px 40px rgb(0 0 0 / 35%), 0 2px 8px rgb(0 0 0 / 22%);
+  --shadow-menu: 0 12px 28px rgb(0 0 0 / 32%);
+}
+
+:root {
+  --spacing-01: 0.25rem;
+  --spacing-02: 0.5rem;
+  --spacing-03: 0.75rem;
+  --spacing-04: 1rem;
+  --spacing-05: 1.5rem;
+  --spacing-06: 2rem;
+  --spacing-07: 2.5rem;
+  --spacing-08: 3rem;
+  --spacing-09: 4rem;
+  --spacing-10: 5rem;
+  --spacing-11: 6rem;
+  --spacing-12: 8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 1ms;
+    --motion-normal: 1ms;
+    --motion-moderate: 1ms;
+    --motion-slow: 1ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
