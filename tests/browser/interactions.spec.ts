@@ -91,8 +91,7 @@ test('mobile navigation contains focus and closes after selecting a destination'
   await open.click();
   const menu = page.getByRole('region', { name: 'Mobile navigation' });
   await expect(menu).toBeVisible();
-  const home = menu.getByRole('link', { name: /^Home/ });
-  await expect(home).toBeFocused();
+  await expect(menu.getByRole('link', { name: /^Work/ })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(menu.getByRole('combobox', { name: 'Colour theme' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
@@ -145,12 +144,14 @@ test('contact email fallback preserves the draft and does not claim delivery', a
 
 function contrastRatio(first: string, second: string): number {
   const luminance = (colour: string) => {
+    // Browsers report either rgb(0-255) or color(srgb 0-1) values.
+    const scale = colour.startsWith('color(') ? 1 : 255;
     const values = colour
       .match(/[\d.]+/g)!
       .slice(0, 3)
       .map(Number)
       .map((value) => {
-        const channel = value / 255;
+        const channel = value / scale;
         return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
       });
     return values[0] * 0.2126 + values[1] * 0.7152 + values[2] * 0.0722;
@@ -207,7 +208,7 @@ test('reduced motion leaves display content visible without entrance animation',
   await expect(heading).toBeVisible();
   expect(await heading.evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
   await expect(
-    page.getByRole('link', { name: 'See project case studies', exact: false }),
+    page.getByRole('link', { name: 'Explore selected work', exact: false }),
   ).toBeVisible();
 });
 
@@ -286,37 +287,36 @@ for (const kind of ['search', 'chat'] as const) {
   });
 }
 
-test('desktop Learn navigates directly and mobile learning shortcuts remain keyboard accessible', async ({
+test('desktop navigation links directly and the mobile menu stays keyboard accessible', async ({
   page,
 }) => {
   await page.goto('/');
   const navigation = page.getByRole('navigation', { name: 'Primary navigation', exact: true });
-  await navigation.getByRole('link', { name: 'Learn', exact: true }).click();
-  await expect(page).toHaveURL(/\/knowledge$/);
-  await expect(navigation.getByRole('link', { name: 'Learn', exact: true })).toHaveAttribute(
+  await navigation.getByRole('link', { name: 'Work', exact: true }).click();
+  await expect(page).toHaveURL(/\/work$/);
+  await expect(navigation.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute(
     'aria-current',
     'page',
   );
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   const menu = page.getByRole('region', { name: 'Mobile navigation' });
-  await expect(menu.getByRole('link', { name: /Protocol course/ })).not.toBeVisible();
-  const paths = menu.locator('summary');
-  await paths.focus();
-  await paths.press('Tab');
-  await expect(menu.getByRole('link', { name: 'Twitter', exact: true })).toBeFocused();
+  await expect(menu).toBeVisible();
+  const work = menu.getByRole('link', { name: /^Work/ });
+  await expect(work).toBeFocused();
   await page.keyboard.press('Shift+Tab');
-  await expect(paths).toBeFocused();
-  await paths.press('Enter');
-  await expect(menu.getByRole('link', { name: /Protocol course/ })).toBeVisible();
-  await paths.press('Tab');
-  await expect(menu.getByRole('link', { name: /Protocol course/ })).toBeFocused();
+  await expect(menu.getByRole('combobox', { name: 'Colour theme' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Close navigation menu' })).toBeFocused();
+  // Focus is trapped: tabbing backwards from the first control wraps to the last link.
+  await page.keyboard.press('Shift+Tab');
+  await expect(menu.getByRole('link', { name: 'GitHub', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(menu).not.toBeVisible();
   await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeFocused();
 });
 
-test('Work page has its own social metadata, evidence, and only one invitation', async ({
+test('Work page has its own social metadata, case studies, and only one invitation', async ({
   page,
 }) => {
   await page.goto('/work');
@@ -329,11 +329,9 @@ test('Work page has its own social metadata, evidence, and only one invitation',
     'content',
     'Selected work | Alhaji C.M. Kallon',
   );
-  await expect(page.getByRole('heading', { name: 'From problem to product.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Ideas, put to work.' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Browse all projects' })).toHaveCount(0);
-  await expect(page.locator('.work-evidence')).toHaveCount(2);
-  await expect(page.getByText('My role:', { exact: false })).toHaveCount(2);
-  await expect(page.getByText('What the evidence says so far:', { exact: false })).toHaveCount(2);
+  await expect(page.locator('main a[href="/work/aeem-digital-presence"]').first()).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Describe your project', exact: true }),
   ).toBeVisible();
@@ -342,19 +340,27 @@ test('Work page has its own social metadata, evidence, and only one invitation',
 
 test('Home retains its selected work heading and clear contact invitation', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'A deliberate balance.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ideas, put to work.' })).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'See project case studies', exact: true }),
+    page.getByRole('link', { name: 'Explore selected work', exact: true }),
   ).toHaveAttribute('href', '#work');
-  await expect(page.getByRole('link', { name: 'Browse all projects' })).toBeVisible();
-  await expect(page.locator('.practice-steps details')).toHaveCount(4);
+  await expect(page.getByRole('link', { name: 'Explore the work', exact: true })).toHaveAttribute(
+    'href',
+    '/work',
+  );
   await expect(
-    page.getByRole('link', { name: 'Describe your project', exact: true }),
+    page.getByRole('link', { name: 'Start a conversation', exact: true }),
   ).toHaveAttribute('href', '/contact');
-  await expect(
-    page.getByRole('link', { name: 'Open the contact form', exact: true }),
-  ).toHaveAttribute('href', '/contact');
-  await expect(page.getByRole('link', { name: 'Learn', exact: true })).toHaveCount(2);
+  const navigation = page.getByRole('navigation', { name: 'Primary navigation', exact: true });
+  for (const [name, href] of [
+    ['Work', '/work'],
+    ['Practice', '/#practice'],
+    ['Writing', '/writing'],
+    ['About', '/about'],
+    ['Contact', '/contact'],
+  ]) {
+    await expect(navigation.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+  }
 });
 
 test('Writing page has verified Substack fallback and no self-linking CTA', async ({ page }) => {
@@ -455,12 +461,6 @@ test('Services overview and detail pages are connected and offer a clear next st
   page,
 }) => {
   const slugs = ['digital-product-design', 'software-consulting', 'software-development'];
-  await page.goto('/');
-  const navigation = page.getByRole('navigation', { name: 'Primary navigation', exact: true });
-  await expect(navigation.getByRole('link', { name: 'Services', exact: true })).toHaveAttribute(
-    'href',
-    '/services',
-  );
   await page.goto('/services');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   for (const slug of slugs) {
