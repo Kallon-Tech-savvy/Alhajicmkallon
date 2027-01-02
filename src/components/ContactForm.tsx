@@ -415,7 +415,10 @@ export function ContactForm() {
 
             <p className="dp-contact-privacy-note">
               Your details are used to respond to your enquiry.{' '}
-              <Link href="/privacy">Read the privacy note</Link>.
+              <Link prefetch={false} href="/privacy">
+                Read the privacy note
+              </Link>
+              .
             </p>
 
             {/* Always mounted so assistive tech registers the region before its content changes. */}

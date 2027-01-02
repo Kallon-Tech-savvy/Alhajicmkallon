@@ -28,10 +28,10 @@ export const Hero = () => {
               considered ideas into things that work.
             </p>
             <div className="dp-hero-actions">
-              <Link href="#work" className="dp-hero-primary">
+              <Link prefetch={false} href="#work" className="dp-hero-primary">
                 Explore selected work <Arrow direction="down-right" />
               </Link>
-              <Link href="/about" className="dp-hero-secondary">
+              <Link prefetch={false} href="/about" className="dp-hero-secondary">
                 About the practice <Arrow />
               </Link>
             </div>
