@@ -1,3 +1,4 @@
+import { SERVICES } from '@/lib/services';
 import { ARTICLES, PROJECTS } from '@/packages/content/server';
 
 const siteUrl = 'https://alhajikallon.com';
@@ -5,6 +6,11 @@ const siteUrl = 'https://alhajikallon.com';
 const staticPages = [
   ['Home', '/', 'Professional overview, working approach, and selected work.'],
   ['About', '/about', 'Background, skills, and professional context.'],
+  [
+    'Services',
+    '/services',
+    'Three ways to work together: digital product design, software consulting and software development.',
+  ],
   ['Selected work', '/work', 'Published project summaries and case studies.'],
   ['Writing', '/writing', 'Published essays and reflections.'],
   ['Knowledge hub', '/knowledge', 'Published learning notes and reference material.'],
@@ -28,6 +34,12 @@ const lines = [
   ...staticPages.flatMap(([title, path, description]) => [
     `- [${title}](${siteUrl}${path}): ${description}`,
   ]),
+  '',
+  '## Services',
+  ...SERVICES.map(
+    (service) =>
+      `- [${service.name}](${siteUrl}/services/${service.slug}): ${service.proposition} ${service.summary}`,
+  ),
   '',
   '## Published project case studies',
   ...(PROJECTS.length

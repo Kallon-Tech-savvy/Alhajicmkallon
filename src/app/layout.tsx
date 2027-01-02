@@ -1,3 +1,4 @@
+import { SERVICES } from '@/lib/services';
 import { THEME_BOOTSTRAP } from '@/lib/theme.mjs';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
@@ -120,6 +121,28 @@ const structuredData = {
         'https://substack.com/@alhajicmkallon',
         'https://www.facebook.com/profile.php?id=100072626448471',
       ],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteUrl}/#practice`,
+      name: 'Alhaji C.M. Kallon — independent design engineering practice',
+      url: `${siteUrl}/services`,
+      founder: { '@id': `${siteUrl}/#person` },
+      employee: { '@id': `${siteUrl}/#person` },
+      address: { '@type': 'PostalAddress', addressLocality: 'Freetown', addressCountry: 'SL' },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Services',
+        itemListElement: SERVICES.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            '@id': `${siteUrl}/services/${service.slug}#service`,
+            name: service.name,
+            url: `${siteUrl}/services/${service.slug}`,
+          },
+        })),
+      },
     },
     {
       '@type': 'WebSite',
