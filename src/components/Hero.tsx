@@ -1,83 +1,89 @@
+'use client';
+
 import { Arrow } from './SwissMarks';
-import Image from 'next/image';
 import Link from 'next/link';
+import type { PointerEvent } from 'react';
 
-/** The display composition stays server-rendered; motion is handled in CSS. */
-export const Hero = () => (
-  <section className="swiss-hero site-gutter" aria-labelledby="hero-title">
-    <div className="mx-auto max-w-[var(--layout-max)]">
-      <div className="swiss-meta hero-meta">
-        <span>
-          <span className="signal-dot" /> Independent design engineer
-        </span>
-        <span>
-          Freetown, Sierra Leone{' '}
-          <span aria-hidden="true">
-            <Arrow />
-          </span>
-        </span>
-      </div>
+export const Hero = () => {
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty('--pointer-x', String(x));
+    event.currentTarget.style.setProperty('--pointer-y', String(y));
+  };
 
-      <div className="hero-composition">
-        <div className="hero-heading">
-          <h1 id="hero-title" className="hero-title">
-            A deliberate
-            <br />
-            <span>balance.</span>
-          </h1>
-          <p className="hero-balance-line">
-            Understand the problem. Design the experience. Build what helps.
-          </p>
-        </div>
-        <div className="hero-identity">
-          <Image
-            src="/assets/brand/alhaji-kallon-identity.jpg"
-            alt="Alhaji C M Kallon — illustrated portrait, navy wordmark and orange emblem. A deliberate balance."
-            width={1280}
-            height={640}
-            sizes="(max-width: 767px) 100vw, 55vw"
-            className="identity-artwork"
-          />
-        </div>
-      </div>
+  const resetPointer = (event: PointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty('--pointer-x', '0');
+    event.currentTarget.style.setProperty('--pointer-y', '0');
+  };
 
-      <div className="hero-bottom">
-        <div className="hero-person">
-          <Image
-            src="/assets/kallon-avatar.webp"
-            alt="Portrait of Alhaji C.M. Kallon, design engineer based in Freetown"
-            width={56}
-            height={56}
-            loading="lazy"
-            sizes="56px"
-            className="hero-avatar"
-          />
-          <p>
-            <strong>Alhaji C.M. Kallon</strong>
-            <span>Design engineer, working from Freetown.</span>
-          </p>
+  return (
+    <section
+      className="dp-hero"
+      aria-labelledby="hero-title"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+    >
+      <div className="dp-hero-inner">
+        <div className="dp-hero-meta dp-meta">
+          <span>DESIGN ENGINEERING · CREATIVE DEVELOPMENT</span>
+          <span>INDEPENDENT PRACTICE / FREETOWN, SIERRA LEONE</span>
         </div>
-        <div className="hero-introduction">
-          <p>
-            I work with organisations and founders to understand what is getting in people’s way,
-            decide what is worth solving, and design and build the software to support it.
-          </p>
-          <div className="hero-actions">
-            <Link prefetch={false} href="#work" className="swiss-button">
-              See project case studies{' '}
-              <span aria-hidden="true">
-                <Arrow direction="down-right" />
-              </span>
-            </Link>
-            <Link prefetch={false} href="/contact" className="swiss-text-link">
-              Describe your project{' '}
-              <span aria-hidden="true">
-                <Arrow />
-              </span>
-            </Link>
+
+        <div className="dp-hero-stage">
+          <div className="dp-hero-copy">
+            <p className="dp-hero-author dp-meta">ALHAJI C.M. KALLON</p>
+            <h1 id="hero-title" className="dp-hero-title">
+              What matters
+              <br />
+              is what <em>we make.</em>
+            </h1>
+            <p className="dp-hero-intro">
+              Ideas are easy to imagine. Giving them the right form, making sound decisions and
+              bringing them into the world takes something more.
+            </p>
+            <p className="dp-hero-description">
+              I work across creative development, product design and software engineering to turn
+              considered ideas into things that work.
+            </p>
+            <div className="dp-hero-actions">
+              <Link href="#work" className="dp-hero-primary">
+                Explore selected work <Arrow direction="down-right" />
+              </Link>
+              <Link href="/about" className="dp-hero-secondary">
+                About the practice <Arrow />
+              </Link>
+            </div>
+          </div>
+
+          <div className="dp-geometry" aria-hidden="true">
+            <div className="dp-geometry-plane dp-geometry-plane-back" />
+            <div className="dp-geometry-plane dp-geometry-plane-front" />
+            <svg className="dp-geometry-drawing" viewBox="0 0 620 620" fill="none">
+              <circle cx="330" cy="292" r="214" />
+              <circle cx="330" cy="292" r="142" />
+              <circle cx="330" cy="292" r="70" />
+              <path d="M18 292H602M330 10V600" />
+              <path d="M95 95L565 565M565 95L95 565" />
+              <path d="M116 10V600M544 10V600" className="dp-geometry-fine" />
+              <path d="M18 78H602M18 506H602" className="dp-geometry-fine" />
+              <circle cx="330" cy="292" r="8" className="dp-geometry-point" />
+              <circle cx="116" cy="292" r="4" className="dp-geometry-point-muted" />
+              <circle cx="544" cy="292" r="4" className="dp-geometry-point-muted" />
+            </svg>
+            <span className="dp-geometry-index dp-meta">FIG. 01 / INTERSECTIONS</span>
           </div>
         </div>
+
+        <div className="dp-hero-foot">
+          <span className="dp-meta">A DELIBERATE BALANCE</span>
+          <span className="dp-hero-scroll dp-meta">
+            SCROLL TO EXPLORE <span aria-hidden="true">↓</span>
+          </span>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};

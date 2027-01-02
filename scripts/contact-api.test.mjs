@@ -195,3 +195,22 @@ test('Resend rejects send: endpoint reports failure rather than falsely claiming
   assert.equal(response.status, 502);
   assert.equal((await response.json()).ok, undefined);
 });
+
+
+test('accepts a bounded optional organisation and includes it in the notification', async () => {
+  const parsed = parseContactInput({ ...valid, organization: '  Northstar Studio  ' });
+  assert.equal(parsed?.organization, 'Northstar Studio');
+  assert.equal(parseContactInput({ ...valid, organization: 'x'.repeat(121) }), null);
+  assert.equal(parseContactInput({ ...valid, organization: 'Studio\nBcc: hidden@example.com' }), null);
+  for (const bad of ['\r', '\x00', '\x7f', '\x85', '\u2028', '\u2029']) {
+    assert.equal(parseContactInput({ ...valid, organization: `Studio${bad}X` }), null, `org ${JSON.stringify(bad)}`);
+    assert.equal(parseContactInput({ ...valid, name: `Ada${bad}X` }), null, `name ${JSON.stringify(bad)}`);
+  }
+
+  const api = fakeProvider();
+  const handler = createContactHandler({ getEnv: () => env, fetcher: api.fetcher });
+  const response = await handler(request({ ...valid, organization: 'Northstar Studio' }));
+  assert.equal(response.status, 200);
+  assert.ok(api.sends[0].text.includes('Organisation: Northstar Studio'));
+  assert.ok(api.sends[0].html.includes('Northstar Studio'));
+});

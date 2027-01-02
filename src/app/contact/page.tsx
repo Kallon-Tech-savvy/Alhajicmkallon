@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { Mail, Code, Users, ArrowRight, Book, Video } from 'lucide-react';
-import { Reveal } from '@/components/Reveal';
+import { Code, Users, ArrowRight, Book, Video } from 'lucide-react';
 import { SUBSTACK_URL } from '@/lib/public-channels';
 import { ContactForm } from '@/components/ContactForm';
+import { Reveal } from '@/components/Reveal';
 
 const description =
-  'Tell Alhaji C.M. Kallon about your idea, problem or product. No finished brief needed. Use the project enquiry form or email him directly.';
+  'Start a conversation with Alhaji C.M. Kallon about an idea, product or difficult problem. No finished brief is needed.';
 
 export const metadata: Metadata = {
   title: { absolute: 'Contact Alhaji C.M. Kallon | Design Engineer' },
@@ -28,143 +28,110 @@ export const metadata: Metadata = {
   },
 };
 
+const socialLinks = [
+  {
+    name: 'LinkedIn',
+    detail: 'Professional background and updates',
+    icon: <Users size={17} aria-hidden="true" />,
+    href: 'https://linkedin.com/in/alhaji-c-m-k-8b79a225b',
+  },
+  {
+    name: 'GitHub',
+    detail: 'Code, experiments and project work',
+    icon: <Code size={17} aria-hidden="true" />,
+    href: 'https://github.com/Kallon-Tech-savvy',
+  },
+  {
+    name: 'Substack',
+    detail: 'Essays and notes',
+    icon: <Book size={17} aria-hidden="true" />,
+    href: SUBSTACK_URL,
+  },
+  {
+    name: 'TikTok',
+    detail: 'Short videos and updates',
+    icon: <Video size={17} aria-hidden="true" />,
+    href: 'https://tiktok.com/Zs9jMKdFNCeJ7-ypwTZ',
+  },
+  {
+    name: 'Facebook',
+    detail: 'Community updates',
+    icon: <Users size={17} aria-hidden="true" />,
+    href: 'https://www.facebook.com/profile.php?id=100072626448471',
+  },
+];
+
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-midnight text-ivory">
+    <main className="dp-interior-page dp-contact-page min-h-screen">
       <Navbar />
 
-      <section className="page-intro site-gutter relative overflow-hidden">
-        <div className="max-w-[var(--layout-max)] mx-auto relative z-10">
-          <Reveal variant="up" className="max-w-3xl">
-            <p className="editorial-kicker text-accent mb-6">Contact</p>
-            <h1 className="page-title mb-5">
-              Tell me what <span>needs to change.</span>
-            </h1>
-            <p className="text-base md:text-lg text-muted max-w-2xl leading-relaxed">
-              An early idea, a difficult process or a product that needs work: start with what you
-              know. Tell me who it affects and what you want to improve; you do not need a finished
-              brief or technical language.
-            </p>
+      <header className="dp-contact-intro page-intro site-gutter">
+        <div className="mx-auto max-w-[var(--layout-max)]">
+          <Reveal variant="up" className="dp-contact-intro-content">
+            <p className="editorial-kicker text-accent">Contact · 07</p>
+            <h1 className="page-title">Let&apos;s give the right idea a real chance.</h1>
+            <div className="dp-contact-deck">
+              <p>
+                Whether you&apos;re developing something new, reconsidering what already exists or
+                working through a difficult problem, I&apos;d like to understand what you&apos;re
+                trying to achieve.
+              </p>
+              <p>
+                Tell me what you&apos;re working towards, what isn&apos;t working or what
+                you&apos;re still trying to figure out.
+              </p>
+            </div>
           </Reveal>
         </div>
-      </section>
+      </header>
 
-      <section className="site-gutter pt-10" aria-labelledby="after-enquiry-heading">
-        <div className="mx-auto max-w-[var(--layout-max)]">
-          <details className="border border-border bg-surface p-6">
-            <summary
-              id="after-enquiry-heading"
-              className="cursor-pointer py-1 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              What happens after I send a message?
-            </summary>
-            <p className="mt-3 leading-relaxed text-muted">
-              I’ll read what you send and reply by email when I can. We can clarify what needs
-              attention and whether I can help; scope, fees and timing would be discussed before any
-              work is agreed.
-            </p>
-          </details>
-        </div>
-      </section>
-      <section className="section-space site-gutter">
-        <div className="max-w-[var(--layout-max)] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* The primary enquiry form comes first in the reading and tab order. */}
+      <section className="dp-contact-main site-gutter" aria-label="Start a conversation">
+        <div className="dp-contact-grid mx-auto max-w-[var(--layout-max)]">
           <ContactForm />
 
-          {/* Other ways to contact me */}
-          <Reveal variant="up" delay={60} className="lg:col-span-5 space-y-10">
-            <div>
-              <h2 className="editorial-kicker text-accent mb-5">Email me directly</h2>
-              <div className="p-6 ui-panel flex items-start gap-4 group">
-                <div className="p-3 border border-border bg-midnight text-accent transition-colors">
-                  <Mail size={20} />
-                </div>
-                <div>
-                  <div className="text-xs font-medium text-muted mb-1">
-                    New projects and general enquiries
-                  </div>
-                  <a
-                    href="mailto:info@alhajikallon.com"
-                    className="text-lg font-medium hover:text-accent transition-colors underline-grow"
-                  >
-                    info@alhajikallon.com
-                  </a>
-                  <div className="mt-4 text-xs font-medium text-muted mb-1">
-                    Technical and development questions
-                  </div>
-                  <a
-                    href="mailto:dev@alhajikallon.com"
-                    className="text-lg font-medium hover:text-accent transition-colors underline-grow"
-                  >
-                    dev@alhajikallon.com
-                  </a>
-                </div>
-              </div>
-            </div>
+          <aside className="dp-contact-aside" aria-label="Other ways to connect">
+            <section className="dp-contact-aside-section">
+              <h2 className="editorial-kicker">Direct email</h2>
+              <ul className="dp-contact-email-list">
+                <li>
+                  <span>Projects and general enquiries</span>
+                  <a href="mailto:info@alhajikallon.com">info@alhajikallon.com</a>
+                </li>
+                <li>
+                  <span>Technical and development questions</span>
+                  <a href="mailto:dev@alhajikallon.com">dev@alhajikallon.com</a>
+                </li>
+              </ul>
+            </section>
 
-            <div>
-              <h2 className="editorial-kicker mb-5 text-accent">Other places to find my work</h2>
-              <div className="grid grid-cols-1 divide-y divide-border border border-border">
-                {[
-                  {
-                    name: 'LinkedIn',
-                    icon: <Users size={18} />,
-                    href: 'https://linkedin.com/in/alhaji-c-m-k-8b79a225b',
-                    desc: 'Professional background and updates',
-                  },
-                  {
-                    name: 'GitHub',
-                    icon: <Code size={18} />,
-                    href: 'https://github.com/Kallon-Tech-savvy',
-                    desc: 'Code, experiments and project work',
-                  },
-                  {
-                    name: 'Substack',
-                    icon: <Book size={18} />,
-                    href: SUBSTACK_URL,
-                    desc: 'Writing on technology and society',
-                  },
-                  {
-                    name: 'TikTok',
-                    icon: <Video size={18} />,
-                    href: 'https://tiktok.com/Zs9jMKdFNCeJ7-ypwTZ',
-                    desc: 'Short videos and updates',
-                  },
-                  {
-                    name: 'Facebook',
-                    icon: <Users size={18} />,
-                    href: 'https://www.facebook.com/profile.php?id=100072626448471',
-                    desc: 'Community updates',
-                  },
-                ].map((social, i) => (
-                  <Reveal key={social.name} variant="up" delay={i * 40}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between p-5 bg-surface hover:bg-[var(--ui-field-hover)] transition-colors group"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="text-muted group-hover:text-accent transition-colors">
-                          {social.icon}
-                        </div>
-                        <div>
-                          <div className="font-medium text-sm text-ivory group-hover:text-accent transition-colors">
-                            {social.name}
-                          </div>
-                          <div className="text-xs text-muted mt-0.5">{social.desc}</div>
-                        </div>
-                      </div>
-                      <ArrowRight
-                        size={16}
-                        className="text-muted group-hover:text-accent group-hover:translate-x-1 transition-all"
-                      />
+            <section className="dp-contact-aside-section">
+              <h2 className="editorial-kicker">What happens next</h2>
+              <p>
+                I’ll read your enquiry and reply by email when I can. We can clarify what needs
+                attention and whether I can help. Scope, fees and timing are discussed before any
+                work is agreed.
+              </p>
+            </section>
+
+            <section className="dp-contact-aside-section">
+              <h2 className="editorial-kicker">Elsewhere</h2>
+              <ul className="dp-contact-social-list">
+                {socialLinks.map((social) => (
+                  <li key={social.name}>
+                    <a href={social.href} target="_blank" rel="noopener noreferrer">
+                      <span className="dp-contact-social-icon">{social.icon}</span>
+                      <span className="dp-contact-social-copy">
+                        <span>{social.name}</span>
+                        <small>{social.detail}</small>
+                      </span>
+                      <ArrowRight size={15} aria-hidden="true" />
                     </a>
-                  </Reveal>
+                  </li>
                 ))}
-              </div>
-            </div>
-          </Reveal>
+              </ul>
+            </section>
+          </aside>
         </div>
       </section>
 

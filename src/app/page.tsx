@@ -1,62 +1,56 @@
-import { Arrow, Asterisk } from '@/components/SwissMarks';
+import { Arrow } from '@/components/SwissMarks';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { FeaturedWork } from '@/components/FeaturedWork';
 import { Footer } from '@/components/Footer';
-import { SERVICES } from '@/lib/services';
 
-const PROBLEMS = [
+const PRINCIPLES = [
   {
-    title: 'The problem is not yet clear.',
+    number: '01',
+    title: 'Question the obvious',
     description:
-      'Everyone involved describes it differently, so it is hard to decide what to build first.',
+      'Examine assumptions. Understand the real problem before committing to a solution.',
   },
   {
-    title: 'Decisions are made too late.',
+    number: '02',
+    title: 'Give form to possibility',
     description:
-      'Structure, technology and scope get settled by default, and they are costly to change.',
+      'Use imagination and design judgement to establish the right direction, structure and experience.',
   },
   {
-    title: 'The experience asks too much.',
-    description: 'Even a sound idea loses people when they cannot tell what to do next.',
-  },
-  {
-    title: 'The build is not dependable.',
+    number: '03',
+    title: 'Make the thinking work',
     description:
-      'Software that works in a demo can still fail on real data, real devices and real connections.',
+      'Bring technical understanding and engineering discipline to the decisions made along the way.',
   },
 ];
 
-const PRACTICE = [
+const CAPABILITIES = [
   {
-    title: 'Understand the problem.',
-    disclosure: 'How I examine the problem',
+    number: '01',
+    name: 'Define',
+    title: 'Find the right direction.',
     description:
-      'Start with the people affected, the task they need to complete and what is getting in their way.',
-    detail:
-      'I look at the current process, what is known and what still needs checking. The aim is to agree which problem deserves attention and how you will recognise improvement.',
+      'Turn early ideas, opportunities and complex requirements into clear product direction.',
+    disciplines: 'Product thinking · Discovery · Creative direction · Technical strategy',
   },
   {
-    title: 'Decide what to do first.',
-    disclosure: 'How I reach a decision',
-    description: 'Choose the smallest useful step, and be able to explain why.',
-    detail:
-      'I set out the options, the trade-offs and what each one assumes, so the decision can be explained and revisited when new evidence arrives.',
-  },
-  {
-    title: 'Design it, then build it carefully.',
-    disclosure: 'What I check along the way',
+    number: '02',
+    name: 'Design',
+    title: 'Give the experience its form.',
     description:
-      'Turn the agreed approach into a clear experience and working software that supports the task.',
-    detail:
-      'I work through the journey, labels, content and interface before adding detail. Early designs show whether people can complete the task and recover when something goes wrong. In the build I consider access, data, errors, performance and the conditions people use the product in.',
+      'Shape how a product looks, feels and behaves, bringing purpose and usability into alignment.',
+    disciplines: 'Product design · UX/UI · Interaction design · Design systems',
   },
   {
-    title: 'Learn from use and improve.',
-    disclosure: 'What happens after release',
-    description: 'Check the result against the task it was meant to support.',
-    detail: 'What I observe after release shows what to improve next, and what to leave alone.',
+    number: '03',
+    name: 'Engineer',
+    title: 'Make it work in the real world.',
+    description:
+      'Build software, systems and integrations that turn considered decisions into dependable working products.',
+    disciplines:
+      'Software development · System architecture · API integration · Technical implementation',
   },
 ];
 
@@ -65,132 +59,43 @@ export default function Home() {
     <main className="editorial-page min-h-screen">
       <Navbar />
       <Hero />
-      <section
-        className="swiss-problem site-gutter section-space"
-        aria-labelledby="problem-heading"
-      >
-        <div className="mx-auto grid max-w-[var(--layout-max)] gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p className="swiss-meta section-index">The gap</p>
-            <h2 id="problem-heading" className="section-title mt-4">
-              Good ideas need more than good intentions.
-            </h2>
-            <p className="mt-6 max-w-md leading-relaxed text-muted">
-              Most ideas do not stall because they were bad. They stall in the space between the
-              idea and something people can use.
-            </p>
-          </div>
-          <div className="md:col-span-7">
-            <ul className="divide-y divide-border border-y border-border">
-              {PROBLEMS.map((problem) => (
-                <li key={problem.title} className="py-5">
-                  <h3 className="text-lg font-medium leading-snug">{problem.title}</h3>
-                  <p className="mt-2 max-w-xl leading-relaxed text-muted">{problem.description}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 max-w-xl leading-relaxed">
-              Closing that gap takes structured thinking, sound decisions, thoughtful design and
-              careful engineering. That is the work I do.
-            </p>
-          </div>
-        </div>
-      </section>
 
       <section
-        className="swiss-services site-gutter section-space"
-        aria-labelledby="services-heading"
+        id="practice"
+        className="dp-practice dp-section site-gutter"
+        aria-labelledby="practice-heading"
       >
-        <div className="mx-auto max-w-[var(--layout-max)]">
-          <div className="swiss-section-heading">
+        <div className="dp-shell">
+          <div className="dp-practice-heading">
             <div>
-              <p className="swiss-meta section-index">Services</p>
-              <h2 id="services-heading">
-                Three ways
-                <br />I can help.
+              <p className="dp-meta">02 / The practice</p>
+              <h2 id="practice-heading" className="dp-display-lg">
+                Good work begins with <em className="dp-editorial-accent">better questions.</em>
               </h2>
             </div>
-            <p className="max-w-sm text-muted">
-              Each stands on its own, and they work well in sequence.{' '}
-              <Link prefetch={false} href="/services" className="swiss-text-link">
-                Compare all services <Arrow />
-              </Link>
-            </p>
-          </div>
-          <ul className="mt-10 grid gap-px border border-border bg-border md:grid-cols-3">
-            {SERVICES.map((service, index) => (
-              <li key={service.slug} className="flex flex-col bg-midnight p-6">
-                <span className="swiss-meta">0{index + 1}</span>
-                <h3 className="mt-4 text-2xl font-medium leading-snug">
-                  <Link
-                    prefetch={false}
-                    href={`/services/${service.slug}`}
-                    className="hover:text-accent"
-                  >
-                    {service.name}
-                  </Link>
-                </h3>
-                <p className="mt-3 flex-1 leading-relaxed text-muted">{service.summary}</p>
-                <Link
-                  prefetch={false}
-                  href={`/services/${service.slug}`}
-                  className="swiss-text-link mt-6"
-                  aria-label={`${service.name}: read more`}
-                >
-                  Read more <Arrow />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <FeaturedWork />
-
-      <section className="swiss-perspective site-gutter" aria-labelledby="perspective-heading">
-        <div className="mx-auto max-w-[var(--layout-max)]">
-          <div className="perspective-heading">
-            <p className="swiss-meta">How I work</p>
-            <span className="perspective-star" aria-hidden="true">
-              <Asterisk />
-            </span>
-          </div>
-          <div className="perspective-grid">
-            <h2 id="perspective-heading">
-              People first.
-              <br />
-              Decisions with
-              <br />
-              <span>a reason.</span>
-            </h2>
-            <div className="perspective-copy">
+            <div className="dp-practice-argument">
               <p>
-                Before choosing a screen or a technology, I want to understand the task someone
-                needs to complete and the conditions they are working in.
+                An idea can be compelling and still be wrong for the problem. A solution can look
+                convincing and still fail when put to use.
               </p>
               <p>
-                My perspective is shaped by life in Sierra Leone and by my work with AEEM, where I
-                initiated the website and later served as Chief Operating Officer.
+                The work begins by understanding what needs to exist, questioning what is taken for
+                granted and deciding what is worth pursuing.
               </p>
-              <p>The balance I aim for: think clearly, design simply, build carefully.</p>
-              <Link prefetch={false} href="/about" className="swiss-text-link">
-                Read about my background and approach <Arrow />
-              </Link>
+              <p>
+                I approach design and engineering as connected disciplines. One helps determine what
+                something should become; the other helps establish how it can work. Each challenges
+                and strengthens the other throughout the process.
+              </p>
             </div>
           </div>
-          <ol className="practice-steps">
-            {PRACTICE.map((step, index) => (
-              <li key={step.title}>
-                <span className="swiss-meta">0{index + 1}</span>
-                <div className="practice-step-copy">
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                  <details className="mt-4 max-w-2xl">
-                    <summary className="inline-block cursor-pointer py-1.5 text-sm font-medium text-[var(--shell-accent)] underline decoration-[color-mix(in_srgb,currentColor_42%,transparent)] underline-offset-4 transition-colors hover:text-[var(--brand-paper)] hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-                      {step.disclosure}
-                    </summary>
-                    <p className="mt-3">{step.detail}</p>
-                  </details>
+          <ol className="dp-principles">
+            {PRINCIPLES.map((principle) => (
+              <li key={principle.number}>
+                <span className="dp-meta">{principle.number}</span>
+                <div>
+                  <h3>{principle.title}</h3>
+                  <p>{principle.description}</p>
                 </div>
               </li>
             ))}
@@ -198,64 +103,111 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="swiss-explore site-gutter" aria-labelledby="explore-heading">
-        <div className="mx-auto max-w-[var(--layout-max)]">
-          <div className="swiss-section-heading">
+      <FeaturedWork />
+
+      <section
+        className="dp-capabilities dp-section site-gutter"
+        aria-labelledby="capabilities-heading"
+      >
+        <div className="dp-shell">
+          <div className="dp-capabilities-heading">
             <div>
-              <p className="swiss-meta section-index">Writing and learning</p>
-              <h2 id="explore-heading">
-                Here to read
-                <br />
-                or learn?
+              <p className="dp-meta">04 / Capabilities</p>
+              <h2 id="capabilities-heading" className="dp-display-lg">
+                From uncertainty to <em className="dp-editorial-accent">something that works.</em>
               </h2>
             </div>
-            <p className="max-w-sm text-muted">
-              Choose an essay to reflect on, a guide to practise with, or a glossary to look up an
-              unfamiliar term.
+            <p>
+              Some projects begin with a clearly defined problem. Others begin with an opportunity,
+              an unfinished idea or the sense that something could work better. I bring design
+              judgement and engineering together to help make sense of the challenge, establish a
+              direction and develop the right response.
             </p>
           </div>
-          <div className="explore-grid">
-            <Link prefetch={false} href="/writing" className="explore-card">
-              <span className="swiss-meta">Writing / Notes & essays</span>
-              <span className="explore-symbol" aria-hidden="true">
-                Aa
-                <span>
-                  <Arrow />
-                </span>
-              </span>
+          <ol className="dp-capability-list">
+            {CAPABILITIES.map((capability) => (
+              <li key={capability.number}>
+                <span className="dp-meta">{capability.number}</span>
+                <div>
+                  <p className="dp-meta">{capability.name}</p>
+                  <h3>{capability.title}</h3>
+                  <p>{capability.description}</p>
+                  <span className="dp-capability-disciplines">{capability.disciplines}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="dp-capability-note">
+            These are connected capabilities, not mandatory stages. A project may need one, two or
+            all three.
+          </p>
+        </div>
+      </section>
+
+      <section className="dp-writing dp-section site-gutter" aria-labelledby="writing-heading">
+        <div className="dp-shell dp-writing-layout">
+          <div>
+            <p className="dp-meta">05 / Writing</p>
+            <h2 id="writing-heading" className="dp-display-lg">
+              Thinking is part of <em className="dp-editorial-accent">the work.</em>
+            </h2>
+          </div>
+          <div>
+            <p>
+              I write to examine ideas, question familiar approaches and make sense of things worth
+              understanding. Some thoughts require an argument. Others begin as observations,
+              questions or discoveries along the way. Both have a place here.
+            </p>
+            <div className="dp-writing-types">
               <div>
-                <h3>Essays and reflections.</h3>
+                <span className="dp-meta">Essays</span>
                 <p>
-                  Personal reflections on identity, ambition and meaning, alongside writing on
-                  technology and society.
+                  Developed arguments and explorations on design, engineering, technology,
+                  creativity and the decisions shaping what we make.
                 </p>
               </div>
-              <span className="explore-card-link">
-                Browse essays <Arrow />
-              </span>
-            </Link>
-            <Link prefetch={false} href="/knowledge" className="explore-card explore-card-blue">
-              <span className="swiss-meta">Learn / Learn by building</span>
-              <span className="explore-symbol" aria-hidden="true">
-                &#123; &#125;
-                <span>
-                  <Arrow />
-                </span>
-              </span>
               <div>
-                <h3>Practise a skill. Understand a term.</h3>
-                <p>
-                  Short development guides, a glossary of design engineering, AI and API terms, and
-                  a free 12-part software protocol course.
-                </p>
+                <span className="dp-meta">Notes</span>
+                <p>Short reflections, questions, discoveries and fragments of ongoing thinking.</p>
               </div>
-              <span className="explore-card-link">
-                Choose a guide or look up a term <Arrow />
-              </span>
+            </div>
+            <Link prefetch={false} href="/writing" className="dp-section-link">
+              Explore writing <Arrow />
             </Link>
           </div>
         </div>
       </section>
+
+      <section className="dp-about dp-section site-gutter" aria-labelledby="about-heading">
+        <div className="dp-shell dp-about-layout">
+          <div>
+            <p className="dp-meta">06 / About</p>
+            <h2 id="about-heading" className="dp-display-lg">
+              Independent by practice.{' '}
+              <em className="dp-editorial-accent">Connected by perspective.</em>
+            </h2>
+          </div>
+          <div>
+            <p>
+              I’m Alhaji C.M. Kallon, an independent design engineer working across design,
+              technology and creative development.
+            </p>
+            <p>
+              My practice is shaped by a belief that good work requires more than technical ability
+              or visual polish. It requires curiosity, sound judgement and a willingness to take
+              responsibility for how an idea develops and what it becomes.
+            </p>
+            <p>
+              I work with founders, businesses and institutions to explore possibilities, make
+              considered decisions and build things that serve a real purpose.
+            </p>
+            <Link prefetch={false} href="/about" className="dp-section-link">
+              More about the practice <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </main>
   );

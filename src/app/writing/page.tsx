@@ -9,7 +9,7 @@ import { JOURNAL_ENTRIES } from '@/packages/content/server';
 import { SUBSTACK_URL } from '@/lib/public-channels';
 
 const description =
-  'Notes and essays by design engineer Alhaji C.M. Kallon on design, technology, society and the search for meaning.';
+  'Essays and notes by design engineer Alhaji C.M. Kallon on design, engineering, technology, creativity and the decisions shaping what we make.';
 
 export const metadata: Metadata = {
   title: 'Writing: notes and essays',
@@ -37,23 +37,19 @@ export default function WritingPage() {
   const newestNote = [...JOURNAL_ENTRIES].sort((a, b) => b.date.localeCompare(a.date))[0];
 
   return (
-    <main className="min-h-screen bg-midnight text-ivory selection:bg-accent/30">
+    <main className="dp-interior-page min-h-screen bg-midnight text-ivory selection:bg-accent/30">
       <Navbar />
       <section className="page-intro site-gutter relative overflow-hidden">
         <div className="max-w-[var(--layout-max)] mx-auto relative z-10">
           <p className="editorial-kicker text-accent mb-6">Writing</p>
-          <h1 className="page-title mb-6">
-            Notes and
-            <br />
-            <span>essays.</span>
-          </h1>
+          <h1 className="page-title mb-6">Thinking is part of the work.</h1>
           <p className="max-w-2xl text-muted text-lg font-body leading-relaxed">
             {hasNotes
-              ? 'Reflections on identity, society, design and technology, alongside notes from the work.'
-              : 'Short notes on product decisions, design and engineering, written with the reasoning left visible. The first ones are on their way.'}
+              ? 'I write to examine ideas, question familiar approaches and make sense of things worth understanding. Some thoughts require an argument. Others begin as observations, questions or discoveries along the way. Both have a place here.'
+              : 'I write to examine ideas, question familiar approaches and make sense of things worth understanding. Some thoughts require an argument. Others begin as observations, questions or discoveries along the way. Both have a place here.'}
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            Read the writing here, explore more essays on Substack, or use the{' '}
+            Read published work here, explore further essays on Substack, or use the{' '}
             <a href="/library" className="text-accent underline underline-offset-4">
               research library
             </a>{' '}
@@ -63,7 +59,7 @@ export default function WritingPage() {
       </section>
       <section className="section-space site-gutter pb-16">
         <div className="max-w-[var(--layout-max)] mx-auto">
-          <h2 className="mb-6 text-2xl font-medium tracking-tight">Published here</h2>
+          <h2 className="mb-6 text-2xl font-medium tracking-tight">Essays and notes</h2>
           <ArticleFilters
             entries={JOURNAL_ENTRIES.map(({ slug, title, excerpt, category, date, topics }) => ({
               slug,

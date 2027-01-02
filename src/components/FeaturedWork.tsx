@@ -6,168 +6,165 @@ import { PROJECTS } from '@/packages/content/server';
 export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }) => {
   const isWorkPage = variant === 'work';
   const aeem = PROJECTS.find((project) => project.slug === 'aeem-digital-presence');
-  const others = PROJECTS.filter((project) => project.slug !== 'aeem-digital-presence');
+  const mjStudio = PROJECTS.find((project) => project.slug === 'mj-studio-backend');
+  const otherProjects = PROJECTS.filter(
+    (project) => !['aeem-digital-presence', 'mj-studio-backend'].includes(project.slug),
+  );
 
   return (
-    <section
-      id="work"
-      className="swiss-work site-gutter"
-      aria-labelledby={isWorkPage ? undefined : 'work-heading'}
-      aria-label={isWorkPage ? 'Project case studies and development notes' : undefined}
-    >
-      <div className="mx-auto max-w-[var(--layout-max)]">
-        {!isWorkPage && (
-          <div className="swiss-section-heading">
-            <div>
-              <p className="swiss-meta section-index">01 / Selected work</p>
-              <h2 id="work-heading">
-                See the problem.
-                <br />
-                <span className="text-accent">Follow the decisions.</span>
-              </h2>
-            </div>
-            <Link prefetch={false} href="/work" className="swiss-text-link">
-              Browse all projects{' '}
-              <span aria-hidden="true">
-                <Arrow />
-              </span>
-            </Link>
+    <section id="work" className="dp-work dp-section site-gutter" aria-labelledby="work-heading">
+      <div className="dp-shell">
+        <header className="dp-work-heading">
+          <div>
+            <p className="dp-meta">03 / Selected work</p>
+            <h2 id="work-heading" className="dp-display-lg">
+              Ideas, put to <em className="dp-editorial-accent">work.</em>
+            </h2>
+            <p className="dp-work-intro">
+              A selection of projects and explorations shaped by curiosity, considered decisions and
+              the discipline of making things work.
+            </p>
           </div>
-        )}
+          {!isWorkPage && (
+            <Link prefetch={false} href="/work" className="dp-section-link">
+              Explore the work <Arrow />
+            </Link>
+          )}
+        </header>
 
         {aeem && (
-          <article className="work-feature">
+          <article className="dp-project dp-project-feature">
             <Link
               prefetch={false}
               href={`/work/${aeem.slug}`}
-              className="work-canvas"
+              className="dp-project-visual dp-project-aeem"
               aria-label="Read the AEEM website case study"
             >
-              <div className="work-canvas-top" aria-hidden="true">
+              <div className="dp-project-visual-meta">
                 <span>AEEM / EDUCATION & COMMUNITY</span>
-                <span>Live website</span>
+                <span>01</span>
               </div>
-              <div className="work-browser">
-                <div className="work-browser-chrome" aria-hidden="true">
-                  <span>● ● ●</span>
+              <div className="dp-project-browser">
+                <div className="dp-project-browser-bar">
+                  <span aria-hidden="true">● ● ●</span>
                   <span>aeem-w.vercel.app</span>
-                  <span>
-                    <Arrow />
-                  </span>
+                  <Arrow />
                 </div>
                 <Image
                   src="/assets/aeem-live-home.webp"
-                  alt="The AEEM homepage: mission, navigation, and clear paths to get involved"
+                  alt="The AEEM homepage showing its mission, navigation and paths to participate"
                   width={1356}
                   height={931}
-                  sizes="(max-width: 768px) 90vw, 950px"
+                  sizes="(max-width: 800px) 90vw, 58vw"
                   className="h-auto w-full"
                 />
               </div>
-              <span className="work-open" aria-hidden="true">
+              <span className="dp-project-open" aria-hidden="true">
                 <Arrow />
               </span>
             </Link>
-            <div className="work-caption">
-              <div>
-                <p className="swiss-meta text-accent">AEEM</p>
-                {isWorkPage && <span className="work-status">Live</span>}
-                <p className="mt-2 text-sm text-muted">Product thinking / UX / Development</p>
+            <div className="dp-project-copy">
+              <div className="dp-project-meta">
+                <span className="dp-meta">01 / AEEM</span>
+                <span className="dp-project-status">Live website</span>
               </div>
-              <div>
-                <h3>
-                  <Link prefetch={false} href={`/work/${aeem.slug}`}>
-                    AEEM: a clearer way
-                    <br />
-                    to understand and take part.
-                  </Link>
-                </h3>
-                <p className="mt-4 text-muted">
-                  One website for AEEM’s mission, programmes and ways to volunteer, partner or
-                  support. Read how I organised the content and built the journey.
-                </p>
-                {isWorkPage ? (
-                  <div className="work-evidence">
-                    <p>
-                      <strong>My role:</strong> I initiated the website and worked on content
-                      structure, user experience and development. I later volunteered as Chief
-                      Operating Officer.
-                    </p>
-                    <p>
-                      <strong>What the evidence says so far:</strong> The core team reviewed the
-                      pages and navigation and responded positively. Wider visitor outcomes have not
-                      been systematically measured.
-                    </p>
-                  </div>
-                ) : (
-                  <p className="mt-3 text-sm text-muted">
-                    The core team reviewed the pages positively; wider visitor outcomes are not yet
-                    measured.
-                  </p>
-                )}
-              </div>
-              <div className="work-links">
-                <Link prefetch={false} href={`/work/${aeem.slug}`} className="swiss-text-link">
-                  Read the AEEM case study
+              <h3>
+                <Link prefetch={false} href={`/work/${aeem.slug}`}>
+                  A clearer way to understand and take part.
                 </Link>
-                {aeem.links?.live && (
-                  <a
-                    href={aeem.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="swiss-secondary-link"
-                  >
-                    Open the AEEM website (new tab)
-                  </a>
-                )}
+              </h3>
+              <p>
+                One website for AEEM’s mission, programmes and ways to volunteer, partner or
+                support. The work brought content structure, user experience and development
+                together to make the organisation easier to understand and engage with.
+              </p>
+              <div className="dp-project-footer">
+                <span>Product thinking · UX · Development</span>
+                <Link
+                  prefetch={false}
+                  href={`/work/${aeem.slug}`}
+                  aria-label="Read the AEEM case study"
+                >
+                  Read case study <Arrow />
+                </Link>
               </div>
+              {isWorkPage && (
+                <p className="dp-project-evidence">
+                  The core team reviewed the pages and navigation positively. Wider visitor outcomes
+                  have not been systematically measured.
+                </p>
+              )}
             </div>
           </article>
         )}
 
-        {others.map((project) => (
-          <article key={project.slug} className="work-row">
-            <div>
-              <p className="swiss-meta text-muted">In development</p>
-              <span className="work-status">Development notes</span>
+        {mjStudio && (
+          <article className="dp-project dp-project-secondary">
+            <div className="dp-project-visual dp-project-mj" aria-hidden="true">
+              <div className="dp-mj-frame">
+                <span className="dp-meta">MJ / PRIVATE DELIVERY</span>
+                <div className="dp-mj-lines">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <div className="dp-mj-index">02</div>
+                <span className="dp-mj-caption">A considered way to deliver photographs.</span>
+              </div>
             </div>
-            <div>
+            <div className="dp-project-copy">
+              <div className="dp-project-meta">
+                <span className="dp-meta">02 / MJ Studio</span>
+                <span className="dp-project-status">In development</span>
+              </div>
               <h3>
-                <Link prefetch={false} href={`/work/${project.slug}`}>
-                  {project.slug === 'mj-studio-backend'
-                    ? 'Building the secure backend for a photography studio'
-                    : project.title}
+                <Link prefetch={false} href={`/work/${mjStudio.slug}`}>
+                  Making private photo delivery work better.
                 </Link>
               </h3>
-              <p className="mt-3 max-w-xl text-muted">
-                {project.slug === 'mj-studio-backend'
-                  ? 'A system that lets a studio manage clients, galleries and deliveries safely: each studio sees only its own data, related changes save together, and key operations are checked automatically.'
-                  : project.summary}
+              <p>
+                A photography delivery product exploring private client access, gallery workflows
+                and dependable delivery. The current work focuses on the system foundations and the
+                experience around sharing finished photographs.
               </p>
-              {isWorkPage && project.slug === 'mj-studio-backend' && (
-                <div className="work-evidence">
-                  <p>
-                    <strong>My role:</strong> Backend design and engineering using TypeScript,
-                    Express and Supabase.
-                  </p>
-                  <p>
-                    <strong>What the evidence says so far:</strong> Automated backend tests and
-                    PostgreSQL migration checks run in repository CI. The full photography workflow
-                    has not yet been validated for launch.
-                  </p>
-                </div>
+              <div className="dp-project-footer">
+                <span>Product engineering · Privacy · Workflows</span>
+                <Link
+                  prefetch={false}
+                  href={`/work/${mjStudio.slug}`}
+                  aria-label="Read MJ Studio development notes"
+                >
+                  Development notes <Arrow />
+                </Link>
+              </div>
+              {isWorkPage && (
+                <p className="dp-project-evidence">
+                  Backend tests and database migration checks exist in the repository. The complete
+                  photography workflow has not yet been validated for launch.
+                </p>
               )}
             </div>
-            <Link
-              prefetch={false}
-              href={`/work/${project.slug}`}
-              className="work-row-cta swiss-text-link"
-              aria-label={`Read the development notes for ${project.title}`}
-            >
-              Read project notes
-            </Link>
           </article>
-        ))}
+        )}
+
+        {otherProjects.length > 0 && (
+          <div className="dp-project-archive">
+            <div>
+              <p className="dp-meta">Further explorations</p>
+              <p>Other projects, experiments and work in progress.</p>
+            </div>
+            <ul>
+              {otherProjects.map((project) => (
+                <li key={project.slug}>
+                  <Link prefetch={false} href={`/work/${project.slug}`}>
+                    <span>{project.title}</span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
