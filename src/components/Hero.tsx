@@ -1,31 +1,10 @@
-'use client';
-
 import { Arrow } from './SwissMarks';
+import { HeroPointerSurface } from './HeroPointerSurface';
 import Link from 'next/link';
-import type { PointerEvent } from 'react';
 
 export const Hero = () => {
-  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType !== 'mouse') return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    event.currentTarget.style.setProperty('--pointer-x', String(x));
-    event.currentTarget.style.setProperty('--pointer-y', String(y));
-  };
-
-  const resetPointer = (event: PointerEvent<HTMLElement>) => {
-    event.currentTarget.style.setProperty('--pointer-x', '0');
-    event.currentTarget.style.setProperty('--pointer-y', '0');
-  };
-
   return (
-    <section
-      className="dp-hero"
-      aria-labelledby="hero-title"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
-    >
+    <HeroPointerSurface className="dp-hero" aria-labelledby="hero-title">
       <div className="dp-hero-inner">
         <div className="dp-hero-meta dp-meta">
           <span>DESIGN ENGINEERING · CREATIVE DEVELOPMENT</span>
@@ -84,6 +63,6 @@ export const Hero = () => {
           </span>
         </div>
       </div>
-    </section>
+    </HeroPointerSurface>
   );
 };

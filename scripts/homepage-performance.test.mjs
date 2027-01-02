@@ -48,7 +48,7 @@ test('identity imagery stays small and lazy rather than competing with the displ
     file,
     (node) => ts.isJsxSelfClosingElement(node) && node.tagName.getText(file) === 'Image',
   );
-  assert.ok(images.length > 0);
+  // The redesigned hero is geometric and carries no identity photo; any image added later must still obey these limits.
   for (const image of images) {
     const attributes = new Map(
       image.attributes.properties
