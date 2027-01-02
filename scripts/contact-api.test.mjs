@@ -202,6 +202,10 @@ test('accepts a bounded optional organisation and includes it in the notificatio
   assert.equal(parsed?.organization, 'Northstar Studio');
   assert.equal(parseContactInput({ ...valid, organization: 'x'.repeat(121) }), null);
   assert.equal(parseContactInput({ ...valid, organization: 'Studio\nBcc: hidden@example.com' }), null);
+  for (const bad of ['\r', '\x00', '\x7f', '\x85', '\u2028', '\u2029']) {
+    assert.equal(parseContactInput({ ...valid, organization: `Studio${bad}X` }), null, `org ${JSON.stringify(bad)}`);
+    assert.equal(parseContactInput({ ...valid, name: `Ada${bad}X` }), null, `name ${JSON.stringify(bad)}`);
+  }
 
   const api = fakeProvider();
   const handler = createContactHandler({ getEnv: () => env, fetcher: api.fetcher });

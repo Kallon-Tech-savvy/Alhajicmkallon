@@ -21,7 +21,7 @@ if (files.length === 0) {
 const result = spawnSync(
   process.execPath,
   [
-    "node_modules/dependency-cruiser/bin/dependency-cruise.mjs",
+    "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
     "--config", ".dependency-cruiser.cjs",
     "--output-type", "err-long",
     ...files,

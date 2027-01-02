@@ -114,12 +114,11 @@ test('contact email fallback preserves the draft and does not claim delivery', a
     return route.fulfill({ status: 503, json: { error: 'Test outage' } });
   });
   await page.goto('/contact');
-  await expect(
-    page.getByRole('button', { name: 'Open email draft instead', exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText('You will need to send it yourself.', { exact: false }),
-  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Email me instead', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read the privacy note' })).toHaveAttribute(
+    'href',
+    '/privacy',
+  );
   await page.waitForFunction(
     () =>
       (window as typeof window & { __turnstileTestReady?: boolean }).__turnstileTestReady === true,
@@ -127,13 +126,11 @@ test('contact email fallback preserves the draft and does not claim delivery', a
   const intent = page.getByRole('button', { name: 'Improve a product', exact: true });
   await intent.click();
   await expect(intent).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('textbox', { name: 'Name Required', exact: true }).fill('Test Visitor');
   await page
-    .getByRole('textbox', { name: 'Your name (required)', exact: true })
-    .fill('Test Visitor');
-  await page
-    .getByRole('textbox', { name: 'Your email (required)', exact: true })
+    .getByRole('textbox', { name: 'Email Required', exact: true })
     .fill('visitor@example.com');
-  const message = page.getByRole('textbox', { name: 'What are you trying to achieve?' });
+  const message = page.getByRole('textbox', { name: /^Tell me what you.re working towards/ });
   await message.fill('A local test draft.');
   await page.getByRole('button', { name: /^(Send enquiry|Open email draft)$/ }).click();
   await expect.poll(() => submittedToken).toBe('browser-test-token');
@@ -141,9 +138,7 @@ test('contact email fallback preserves the draft and does not claim delivery', a
     /preserved|not confirmed|not be confirmed|verification|Delivery is not confirmed|not be accepted/i,
   );
   await expect(message).toHaveValue('A local test draft.');
-  await expect(
-    page.getByRole('button', { name: 'Open email draft instead', exact: true }),
-  ).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Email me instead', exact: true })).toHaveCount(1);
   await expect(page.getByRole('heading', { name: 'Enquiry submitted' })).not.toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -392,7 +387,7 @@ test('About, Contact, Learn and FAQ use their own metadata', async ({ page }) =>
     );
   }
   await page.goto('/contact');
-  await expect(page.locator('.ui-form-panel')).toBeVisible();
+  await expect(page.locator('.dp-contact-form')).toBeVisible();
   await expect(page.locator('.footer-invitation')).toHaveCount(0);
   await page.goto('/knowledge');
   await expect(page.getByText('Protocols are the agreed rules', { exact: false })).toBeVisible();
@@ -411,9 +406,9 @@ test('contact timeout preserves the draft and restores the email fallback', asyn
     () =>
       (window as typeof window & { __turnstileTestReady?: boolean }).__turnstileTestReady === true,
   );
-  const name = page.getByRole('textbox', { name: 'Your name (required)', exact: true });
-  const email = page.getByRole('textbox', { name: 'Your email (required)', exact: true });
-  const message = page.getByRole('textbox', { name: 'What are you trying to achieve?' });
+  const name = page.getByRole('textbox', { name: 'Name Required', exact: true });
+  const email = page.getByRole('textbox', { name: 'Email Required', exact: true });
+  const message = page.getByRole('textbox', { name: /^Tell me what you.re working towards/ });
   await name.fill('Test Visitor');
   await email.fill('visitor@example.com');
   await message.fill('Preserve this draft after the network stalls.');
@@ -426,9 +421,7 @@ test('contact timeout preserves the draft and restores the email fallback', asyn
   await expect(message).toHaveValue('Preserve this draft after the network stalls.');
   await expect(name).toHaveValue('Test Visitor');
   await expect(email).toHaveValue('visitor@example.com');
-  await expect(
-    page.getByRole('button', { name: 'Open email draft instead', exact: true }),
-  ).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Email me instead', exact: true })).toBeEnabled();
   await expect(page.getByRole('heading', { name: 'Enquiry submitted' })).not.toBeVisible();
 });
 
@@ -442,24 +435,20 @@ test('contact acceptance clears the submitted draft and permits a fresh enquiry'
     () =>
       (window as typeof window & { __turnstileTestReady?: boolean }).__turnstileTestReady === true,
   );
+  await page.getByRole('textbox', { name: 'Name Required', exact: true }).fill('Test Visitor');
   await page
-    .getByRole('textbox', { name: 'Your name (required)', exact: true })
-    .fill('Test Visitor');
-  await page
-    .getByRole('textbox', { name: 'Your email (required)', exact: true })
+    .getByRole('textbox', { name: 'Email Required', exact: true })
     .fill('visitor@example.com');
   await page
-    .getByRole('textbox', { name: 'What are you trying to achieve?' })
+    .getByRole('textbox', { name: /^Tell me what you.re working towards/ })
     .fill('A mocked successful enquiry.');
   await page.getByRole('button', { name: 'Send enquiry', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Enquiry submitted' })).toBeVisible();
   await page.getByRole('button', { name: 'Write another message' }).click();
+  await expect(page.getByRole('textbox', { name: 'Name Required', exact: true })).toHaveValue('');
   await expect(
-    page.getByRole('textbox', { name: 'Your name (required)', exact: true }),
+    page.getByRole('textbox', { name: /^Tell me what you.re working towards/ }),
   ).toHaveValue('');
-  await expect(page.getByRole('textbox', { name: 'What are you trying to achieve?' })).toHaveValue(
-    '',
-  );
 });
 
 test('Services overview and detail pages are connected and offer a clear next step', async ({

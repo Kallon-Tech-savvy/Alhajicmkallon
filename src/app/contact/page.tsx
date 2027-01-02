@@ -70,16 +70,16 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[var(--layout-max)]">
           <Reveal variant="up" className="dp-contact-intro-content">
             <p className="editorial-kicker text-accent">Contact · 07</p>
-            <h1 className="page-title">Let's give the right idea a real chance.</h1>
+            <h1 className="page-title">Let&apos;s give the right idea a real chance.</h1>
             <div className="dp-contact-deck">
               <p>
-                Whether you're developing something new, reconsidering what already exists or
-                working through a difficult problem, I'd like to understand what you're trying to
-                achieve.
+                Whether you&apos;re developing something new, reconsidering what already exists or
+                working through a difficult problem, I&apos;d like to understand what you&apos;re
+                trying to achieve.
               </p>
               <p>
-                Tell me what you're working towards, what isn't working or what you're still trying
-                to figure out.
+                Tell me what you&apos;re working towards, what isn&apos;t working or what
+                you&apos;re still trying to figure out.
               </p>
             </div>
           </Reveal>
@@ -131,7 +131,6 @@ export default function ContactPage() {
                 ))}
               </ul>
             </section>
-
           </aside>
         </div>
       </section>

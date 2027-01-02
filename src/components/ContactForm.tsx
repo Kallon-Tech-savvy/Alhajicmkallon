@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
+import Link from 'next/link';
 import { Send, CheckCircle2 } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { buildContactMailto } from '@/lib/contact-form.mjs';
@@ -55,6 +56,7 @@ export function ContactForm() {
   const captchaWidgetId = useRef<string | undefined>(undefined);
   const showForm = status !== 'success';
   const pendingRequest = useRef<AbortController | null>(null);
+  const successHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(
     () => () => {
@@ -63,6 +65,11 @@ export function ContactForm() {
     },
     [],
   );
+
+  // Move focus to the confirmation so keyboard and screen-reader users land on the outcome.
+  useEffect(() => {
+    if (status === 'success') successHeading.current?.focus();
+  }, [status]);
 
   useEffect(() => {
     // Hydrate an optional booking draft passed from the chat widget after initial paint.
@@ -229,16 +236,14 @@ export function ContactForm() {
             <div className="dp-contact-form-heading">
               <p className="dp-meta">01 / YOUR ENQUIRY</p>
               <h2>Start with what you know.</h2>
-              <p>
-                There is no need for a finished brief. A clear first thought is enough.
-              </p>
+              <p>There is no need for a finished brief. A clear first thought is enough.</p>
             </div>
 
             {draftLoadedFromChat && (
               <div role="status" className="ui-notice dp-contact-chat-notice">
                 <p>
-                  A brief has been prepared from your chat notes. Review the topic and message,
-                  add your name and email, and send when ready.
+                  A brief has been prepared from your chat notes. Review the topic and message, add
+                  your name and email, and send when ready.
                 </p>
                 <button
                   type="button"
@@ -273,7 +278,8 @@ export function ContactForm() {
             <div className="dp-contact-field-grid">
               <div className="dp-contact-field-group">
                 <label htmlFor="contact-name" className="ui-label">
-                  <span>Name</span><span className="dp-contact-required">Required</span>
+                  <span>Name</span>
+                  <span className="dp-contact-required">Required</span>
                 </label>
                 <input
                   id="contact-name"
@@ -293,7 +299,8 @@ export function ContactForm() {
 
               <div className="dp-contact-field-group">
                 <label htmlFor="contact-email" className="ui-label">
-                  <span>Email</span><span className="dp-contact-required">Required</span>
+                  <span>Email</span>
+                  <span className="dp-contact-required">Required</span>
                 </label>
                 <input
                   id="contact-email"
@@ -332,7 +339,7 @@ export function ContactForm() {
 
             <div className="dp-contact-field-group">
               <label htmlFor="contact-message" className="ui-label">
-                <span>Tell me what you're working towards.</span>
+                <span>Tell me what you&apos;re working towards.</span>
                 <span className="dp-contact-required">Required</span>
               </label>
               <textarea
@@ -350,7 +357,7 @@ export function ContactForm() {
                 aria-describedby="contact-message-help"
               />
               <p id="contact-message-help" className="dp-contact-help">
-                What is happening now? What isn't working? What would you like to be different?
+                What is happening now? What isn&apos;t working? What would you like to be different?
                 A few sentences are enough to begin.
               </p>
             </div>
@@ -408,38 +415,37 @@ export function ContactForm() {
 
             <p className="dp-contact-privacy-note">
               Your details are used to respond to your enquiry.{' '}
-              <a href="/privacy">Read the privacy note</a>.
+              <Link href="/privacy">Read the privacy note</Link>.
             </p>
 
-            {(status === 'error' || status === 'fallback') && (
-              <div
-                role="status"
-                aria-live="polite"
-                className={`ui-notice dp-contact-status ${status === 'error' ? 'ui-notice-error' : ''}`}
-              >
-                <p
-                  className={`font-body text-sm leading-relaxed ${
-                    status === 'error' ? 'text-danger' : 'text-warning'
-                  }`}
+            {/* Always mounted so assistive tech registers the region before its content changes. */}
+            <div role="status" aria-live="polite" aria-atomic="true" className="dp-contact-live">
+              {(status === 'error' || status === 'fallback') && (
+                <div
+                  className={`ui-notice dp-contact-status ${status === 'error' ? 'ui-notice-error' : ''}`}
                 >
-                  {statusMessage ||
-                    'Your message has not been confirmed. Please retry or open an email draft.'}
-                </p>
-              </div>
-            )}
+                  <p
+                    className={`font-body text-sm leading-relaxed ${
+                      status === 'error' ? 'text-danger' : 'text-warning'
+                    }`}
+                  >
+                    {statusMessage ||
+                      'Your message has not been confirmed. Please retry or open an email draft.'}
+                  </p>
+                </div>
+              )}
+            </div>
           </form>
         ) : (
-          <div
-            role="status"
-            aria-live="polite"
-            className="dp-contact-success"
-          >
+          <div role="status" aria-live="polite" className="dp-contact-success">
             <div className="dp-contact-success-icon">
               <CheckCircle2 size={28} aria-hidden="true" />
             </div>
             <div>
               <p className="dp-meta">MESSAGE RECEIVED</p>
-              <h2>Enquiry submitted.</h2>
+              <h2 ref={successHeading} tabIndex={-1}>
+                Enquiry submitted.
+              </h2>
               <p>
                 {statusMessage ||
                   'Your enquiry has been submitted for delivery. I’ll respond when I can.'}

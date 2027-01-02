@@ -55,9 +55,20 @@ export function isValidContactEmail(value) {
   );
 }
 
+// Header-bound fields must be single-line: reject all control characters (C0, DEL, C1) and Unicode line/paragraph separators.
+const SINGLE_LINE_UNSAFE = /[\p{Cc}\u2028\u2029]/u;
+
 export function parseContactInput(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
-  const { name, email, organization = '', message, intent = '', website = '', turnstileToken } = input;
+  const {
+    name,
+    email,
+    organization = '',
+    message,
+    intent = '',
+    website = '',
+    turnstileToken,
+  } = input;
   if (
     [name, email, organization, message, intent, website, turnstileToken].some(
       (value) => typeof value !== 'string',
@@ -76,9 +87,9 @@ export function parseContactInput(input) {
   if (
     cleaned.name.length < 2 ||
     cleaned.name.length > 120 ||
-    /[\r\n\x00-\x1f]/.test(cleaned.name) ||
+    SINGLE_LINE_UNSAFE.test(cleaned.name) ||
     cleaned.organization.length > 120 ||
-    /[\r\n\x00-\x1f]/.test(cleaned.organization) ||
+    SINGLE_LINE_UNSAFE.test(cleaned.organization) ||
     !isValidContactEmail(cleaned.email) ||
     cleaned.message.length < 10 ||
     cleaned.message.length > 5000 ||

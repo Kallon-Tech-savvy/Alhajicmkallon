@@ -19,7 +19,7 @@ function runBoundaries(label) {
   if (files.length === 0) throw new Error("Boundary scan found no source files under src/.");
 
   const args = [
-    "node_modules/dependency-cruiser/bin/dependency-cruise.mjs",
+    "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
     "--config", ".dependency-cruiser.cjs",
     "--output-type", "err-long",
     ...files,
