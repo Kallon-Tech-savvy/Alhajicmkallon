@@ -12,11 +12,7 @@ export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }
   );
 
   return (
-    <section
-      id="work"
-      className="dp-work dp-section site-gutter"
-      aria-labelledby="work-heading"
-    >
+    <section id="work" className="dp-work dp-section site-gutter" aria-labelledby="work-heading">
       <div className="dp-shell">
         <header className="dp-work-heading">
           <div>
@@ -25,8 +21,8 @@ export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }
               Ideas, put to <em className="dp-editorial-accent">work.</em>
             </h2>
             <p className="dp-work-intro">
-              A selection of projects and explorations shaped by curiosity, considered decisions
-              and the discipline of making things work.
+              A selection of projects and explorations shaped by curiosity, considered decisions and
+              the discipline of making things work.
             </p>
           </div>
           {!isWorkPage && (
@@ -63,7 +59,9 @@ export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }
                   className="h-auto w-full"
                 />
               </div>
-              <span className="dp-project-open" aria-hidden="true"><Arrow /></span>
+              <span className="dp-project-open" aria-hidden="true">
+                <Arrow />
+              </span>
             </Link>
             <div className="dp-project-copy">
               <div className="dp-project-meta">
@@ -82,14 +80,18 @@ export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }
               </p>
               <div className="dp-project-footer">
                 <span>Product thinking · UX · Development</span>
-                <Link prefetch={false} href={`/work/${aeem.slug}`} aria-label="Read the AEEM case study">
+                <Link
+                  prefetch={false}
+                  href={`/work/${aeem.slug}`}
+                  aria-label="Read the AEEM case study"
+                >
                   Read case study <Arrow />
                 </Link>
               </div>
               {isWorkPage && (
                 <p className="dp-project-evidence">
-                  The core team reviewed the pages and navigation positively. Wider visitor
-                  outcomes have not been systematically measured.
+                  The core team reviewed the pages and navigation positively. Wider visitor outcomes
+                  have not been systematically measured.
                 </p>
               )}
             </div>
@@ -101,7 +103,11 @@ export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }
             <div className="dp-project-visual dp-project-mj" aria-hidden="true">
               <div className="dp-mj-frame">
                 <span className="dp-meta">MJ / PRIVATE DELIVERY</span>
-                <div className="dp-mj-lines"><i /><i /><i /></div>
+                <div className="dp-mj-lines">
+                  <i />
+                  <i />
+                  <i />
+                </div>
                 <div className="dp-mj-index">02</div>
                 <span className="dp-mj-caption">A considered way to deliver photographs.</span>
               </div>
@@ -118,12 +124,16 @@ export const FeaturedWork = ({ variant = 'home' }: { variant?: 'home' | 'work' }
               </h3>
               <p>
                 A photography delivery product exploring private client access, gallery workflows
-                and dependable delivery. The current work focuses on the system foundations and
-                the experience around sharing finished photographs.
+                and dependable delivery. The current work focuses on the system foundations and the
+                experience around sharing finished photographs.
               </p>
               <div className="dp-project-footer">
                 <span>Product engineering · Privacy · Workflows</span>
-                <Link prefetch={false} href={`/work/${mjStudio.slug}`} aria-label="Read MJ Studio development notes">
+                <Link
+                  prefetch={false}
+                  href={`/work/${mjStudio.slug}`}
+                  aria-label="Read MJ Studio development notes"
+                >
                   Development notes <Arrow />
                 </Link>
               </div>

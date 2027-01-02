@@ -10,10 +10,7 @@ export const CHAT_STARTER_QUESTIONS = [
   'Show me your best work',
 ] as const;
 export type BookingTopic =
-  | 'Clarify an idea'
-  | 'Design and build a product'
-  | 'Improve a product'
-  | 'Something else';
+  'Clarify an idea' | 'Design and build a product' | 'Improve a product' | 'Something else';
 export interface ChatBookingSuggestion {
   topic: BookingTopic;
   email: 'info@alhajikallon.com' | 'dev@alhajikallon.com';

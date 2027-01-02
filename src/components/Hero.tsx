@@ -79,7 +79,9 @@ export const Hero = () => {
 
         <div className="dp-hero-foot">
           <span className="dp-meta">A DELIBERATE BALANCE</span>
-          <span className="dp-hero-scroll dp-meta">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
+          <span className="dp-hero-scroll dp-meta">
+            SCROLL TO EXPLORE <span aria-hidden="true">↓</span>
+          </span>
         </div>
       </div>
     </section>

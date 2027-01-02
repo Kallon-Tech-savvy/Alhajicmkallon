@@ -49,7 +49,8 @@ const CAPABILITIES = [
     title: 'Make it work in the real world.',
     description:
       'Build software, systems and integrations that turn considered decisions into dependable working products.',
-    disciplines: 'Software development · System architecture · API integration · Technical implementation',
+    disciplines:
+      'Software development · System architecture · API integration · Technical implementation',
   },
 ];
 
@@ -59,7 +60,11 @@ export default function Home() {
       <Navbar />
       <Hero />
 
-      <section id="practice" className="dp-practice dp-section site-gutter" aria-labelledby="practice-heading">
+      <section
+        id="practice"
+        className="dp-practice dp-section site-gutter"
+        aria-labelledby="practice-heading"
+      >
         <div className="dp-shell">
           <div className="dp-practice-heading">
             <div>
@@ -74,13 +79,13 @@ export default function Home() {
                 convincing and still fail when put to use.
               </p>
               <p>
-                The work begins by understanding what needs to exist, questioning what is taken
-                for granted and deciding what is worth pursuing.
+                The work begins by understanding what needs to exist, questioning what is taken for
+                granted and deciding what is worth pursuing.
               </p>
               <p>
-                I approach design and engineering as connected disciplines. One helps determine
-                what something should become; the other helps establish how it can work. Each
-                challenges and strengthens the other throughout the process.
+                I approach design and engineering as connected disciplines. One helps determine what
+                something should become; the other helps establish how it can work. Each challenges
+                and strengthens the other throughout the process.
               </p>
             </div>
           </div>
@@ -100,7 +105,10 @@ export default function Home() {
 
       <FeaturedWork />
 
-      <section className="dp-capabilities dp-section site-gutter" aria-labelledby="capabilities-heading">
+      <section
+        className="dp-capabilities dp-section site-gutter"
+        aria-labelledby="capabilities-heading"
+      >
         <div className="dp-shell">
           <div className="dp-capabilities-heading">
             <div>
@@ -175,7 +183,8 @@ export default function Home() {
           <div>
             <p className="dp-meta">06 / About</p>
             <h2 id="about-heading" className="dp-display-lg">
-              Independent by practice. <em className="dp-editorial-accent">Connected by perspective.</em>
+              Independent by practice.{' '}
+              <em className="dp-editorial-accent">Connected by perspective.</em>
             </h2>
           </div>
           <div>

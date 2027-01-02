@@ -49,9 +49,18 @@ const PRINCIPLES = [
 
 const BACKGROUND = [
   ['2022', 'Began studying Computer Science at Central University Sierra Leone.'],
-  ['From 2024', 'Continued independent study and practical work in software, product thinking and design.'],
-  ['AEEM', 'Initiated the education organisation’s website and later volunteered as Chief Operating Officer.'],
-  ['Current work', 'Developing the backend of a photography-studio application and working from Freetown.'],
+  [
+    'From 2024',
+    'Continued independent study and practical work in software, product thinking and design.',
+  ],
+  [
+    'AEEM',
+    'Initiated the education organisation’s website and later volunteered as Chief Operating Officer.',
+  ],
+  [
+    'Current work',
+    'Developing the backend of a photography-studio application and working from Freetown.',
+  ],
   ['Tools', 'React, TypeScript, Next.js, Vite, Supabase, Express and Cloudflare Workers.'],
 ] as const;
 
@@ -82,12 +91,13 @@ export default function AboutPage() {
       <header className="dp-about-intro dp-shell">
         <p className="dp-meta">ABOUT / FREETOWN, SIERRA LEONE</p>
         <h1 className="dp-display-lg dp-about-title">
-          Independent by practice. <span className="dp-editorial-accent">Connected by perspective.</span>
+          Independent by practice.{' '}
+          <span className="dp-editorial-accent">Connected by perspective.</span>
         </h1>
         <div className="dp-about-deck">
           <p>
-            I’m Alhaji C.M. Kallon, an independent design engineer working across design,
-            technology and creative development.
+            I’m Alhaji C.M. Kallon, an independent design engineer working across design, technology
+            and creative development.
           </p>
           <p>
             I work with founders, businesses and institutions to explore possibilities, make
@@ -103,19 +113,22 @@ export default function AboutPage() {
         <div className="dp-about-origin-copy">
           <h2 id="about-origin-heading">The work is shaped by its context.</h2>
           <p>
-            I live and work in Freetown, Sierra Leone. The conditions in which people actually
-            use technology matter to me, from how they find information to what they can rely on.
+            I live and work in Freetown, Sierra Leone. The conditions in which people actually use
+            technology matter to me, from how they find information to what they can rely on.
           </p>
           <p>
             I began studying Computer Science at Central University Sierra Leone in 2022 and
             continued learning through practical work. Building a website for the Africa Education
-            Empowerment Movement (AEEM) connected questions about communication and experience
-            with the practical decisions involved in making a working product.
+            Empowerment Movement (AEEM) connected questions about communication and experience with
+            the practical decisions involved in making a working product.
           </p>
         </div>
       </section>
 
-      <section className="dp-about-perspective dp-shell" aria-labelledby="about-perspective-heading">
+      <section
+        className="dp-about-perspective dp-shell"
+        aria-labelledby="about-perspective-heading"
+      >
         <figure className="dp-about-portrait">
           <Image
             src="/assets/9b71762f-5943-4c5b-8a2b-48e47023b178.png"

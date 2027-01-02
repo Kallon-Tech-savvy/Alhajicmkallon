@@ -23,7 +23,10 @@
   gap: 1rem;
   color: var(--ui-muted);
 }
-.dp-hero-meta { padding-bottom: 1rem; border-bottom: 1px solid var(--ui-border-subtle); }
+.dp-hero-meta {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ui-border-subtle);
+}
 .dp-hero-stage {
   position: relative;
   display: grid;
@@ -32,23 +35,30 @@
   flex: 1;
   min-height: 510px;
 }
-.dp-hero-copy { position: relative; z-index: 2; padding-block: clamp(3rem, 7vh, 5.5rem); }
-.dp-hero-author { margin-bottom: 1.25rem; color: var(--ui-muted); }
+.dp-hero-copy {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3rem, 7vh, 5.5rem);
+}
+.dp-hero-author {
+  margin-bottom: 1.25rem;
+  color: var(--ui-muted);
+}
 .dp-hero-title {
   max-width: 10.5ch;
   margin: 0;
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(3.8rem, 7.4vw, 7.3rem);
   font-weight: 400;
-  line-height: .94;
-  letter-spacing: -.078em;
+  line-height: 0.94;
+  letter-spacing: -0.078em;
   text-wrap: balance;
 }
 .dp-hero-title em {
   color: var(--ui-accent);
   font-family: var(--font-instrument-serif), Georgia, serif;
   font-weight: 400;
-  letter-spacing: -.045em;
+  letter-spacing: -0.045em;
 }
 .dp-hero-intro {
   max-width: 34rem;
@@ -58,20 +68,47 @@
 }
 .dp-hero-description {
   max-width: 31rem;
-  margin-top: .75rem;
+  margin-top: 0.75rem;
   color: var(--ui-muted);
   line-height: 1.7;
 }
-.dp-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
-.dp-hero-primary, .dp-hero-secondary {
-  display: inline-flex; align-items: center; gap: .65rem; min-height: 44px;
-  font-size: .875rem; font-weight: 500;
+.dp-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
-.dp-hero-primary { padding: .7rem 1rem; background: var(--ui-text); color: var(--ui-background); }
-.dp-hero-primary svg, .dp-hero-secondary svg { width: 1rem; height: 1rem; }
-.dp-hero-secondary { border-bottom: 1px solid var(--ui-border); }
-.dp-hero-primary:hover { background: var(--ui-accent); color: #fff; }
-.dp-hero-secondary:hover { color: var(--ui-accent); border-color: currentColor; }
+.dp-hero-primary,
+.dp-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.dp-hero-primary {
+  padding: 0.7rem 1rem;
+  background: var(--ui-text);
+  color: var(--ui-background);
+}
+.dp-hero-primary svg,
+.dp-hero-secondary svg {
+  width: 1rem;
+  height: 1rem;
+}
+.dp-hero-secondary {
+  border-bottom: 1px solid var(--ui-border);
+}
+.dp-hero-primary:hover {
+  background: var(--ui-accent);
+  color: #fff;
+}
+.dp-hero-secondary:hover {
+  color: var(--ui-accent);
+  border-color: currentColor;
+}
 .dp-geometry {
   position: absolute;
   z-index: 1;
@@ -86,53 +123,155 @@
 .dp-geometry-plane {
   position: absolute;
   background: var(--ui-surface);
-  box-shadow: 0 24px 60px rgb(16 17 18 / 9%), inset 1px 1px 0 rgb(255 255 255 / 18%);
+  box-shadow:
+    0 24px 60px rgb(16 17 18 / 9%),
+    inset 1px 1px 0 rgb(255 255 255 / 18%);
 }
 .dp-geometry-plane-back {
-  width: 65%; height: 65%; right: 5%; top: 12%;
-  transform: rotate(14deg) translate3d(calc(var(--pointer-x) * 5px), calc(var(--pointer-y) * 4px), 0);
+  width: 65%;
+  height: 65%;
+  right: 5%;
+  top: 12%;
+  transform: rotate(14deg)
+    translate3d(calc(var(--pointer-x) * 5px), calc(var(--pointer-y) * 4px), 0);
 }
 .dp-geometry-plane-front {
-  width: 43%; height: 43%; right: 19%; top: 28%;
+  width: 43%;
+  height: 43%;
+  right: 19%;
+  top: 28%;
   background: color-mix(in srgb, var(--ui-surface) 78%, var(--ui-background));
-  transform: rotate(-9deg) translate3d(calc(var(--pointer-x) * -4px), calc(var(--pointer-y) * 3px), 0);
+  transform: rotate(-9deg)
+    translate3d(calc(var(--pointer-x) * -4px), calc(var(--pointer-y) * 3px), 0);
 }
-.dp-geometry-drawing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dp-geometry-drawing circle, .dp-geometry-drawing path {
-  stroke: var(--ui-muted); stroke-width: .8; opacity: .55;
+.dp-geometry-drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-.dp-geometry-drawing .dp-geometry-fine { opacity: .24; stroke-width: .6; }
-.dp-geometry-drawing .dp-geometry-point { fill: var(--ui-accent); stroke: none; opacity: 1; }
-.dp-geometry-drawing .dp-geometry-point-muted { fill: var(--ui-muted); stroke: none; opacity: .7; }
-.dp-geometry-index { position: absolute; right: 0; bottom: 7%; color: var(--ui-muted); }
-.dp-hero-foot { padding-top: 1rem; border-top: 1px solid var(--ui-border-subtle); }
-.dp-hero-scroll { display: inline-flex; gap: .65rem; align-items: center; }
-.dp-hero-scroll span { font-size: 1rem; }
+.dp-geometry-drawing circle,
+.dp-geometry-drawing path {
+  stroke: var(--ui-muted);
+  stroke-width: 0.8;
+  opacity: 0.55;
+}
+.dp-geometry-drawing .dp-geometry-fine {
+  opacity: 0.24;
+  stroke-width: 0.6;
+}
+.dp-geometry-drawing .dp-geometry-point {
+  fill: var(--ui-accent);
+  stroke: none;
+  opacity: 1;
+}
+.dp-geometry-drawing .dp-geometry-point-muted {
+  fill: var(--ui-muted);
+  stroke: none;
+  opacity: 0.7;
+}
+.dp-geometry-index {
+  position: absolute;
+  right: 0;
+  bottom: 7%;
+  color: var(--ui-muted);
+}
+.dp-hero-foot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--ui-border-subtle);
+}
+.dp-hero-scroll {
+  display: inline-flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+.dp-hero-scroll span {
+  font-size: 1rem;
+}
 @media (min-width: 1500px) {
-  .dp-hero { min-height: 790px; }
+  .dp-hero {
+    min-height: 790px;
+  }
 }
 @media (max-width: 900px) {
-  .dp-hero { min-height: auto; padding-top: 7.5rem; }
-  .dp-hero-inner { min-height: 650px; }
-  .dp-hero-stage { grid-template-columns: 1fr; min-height: 570px; }
-  .dp-hero-copy { padding-block: 5rem 4rem; }
-  .dp-geometry { width: min(65vw, 520px); right: -18%; opacity: .48; }
-  .dp-hero-title { max-width: 11ch; }
+  .dp-hero {
+    min-height: auto;
+    padding-top: 7.5rem;
+  }
+  .dp-hero-inner {
+    min-height: 650px;
+  }
+  .dp-hero-stage {
+    grid-template-columns: 1fr;
+    min-height: 570px;
+  }
+  .dp-hero-copy {
+    padding-block: 5rem 4rem;
+  }
+  .dp-geometry {
+    width: min(65vw, 520px);
+    right: -18%;
+    opacity: 0.48;
+  }
+  .dp-hero-title {
+    max-width: 11ch;
+  }
 }
 @media (max-width: 600px) {
-  .dp-hero { padding: 6.5rem 1.25rem 1.25rem; }
-  .dp-hero-inner { min-height: 650px; }
-  .dp-hero-meta { flex-direction: column; gap: .35rem; font-size: .6rem; }
-  .dp-hero-stage { min-height: 560px; }
-  .dp-hero-copy { padding-block: 4rem 3rem; }
-  .dp-hero-title { font-size: clamp(3.35rem, 15vw, 5.2rem); letter-spacing: -.075em; }
-  .dp-hero-intro { margin-top: 1.5rem; font-size: 1rem; }
-  .dp-hero-description { font-size: .9rem; }
-  .dp-hero-actions { align-items: flex-start; flex-direction: column; gap: .65rem; margin-top: 1.5rem; }
-  .dp-geometry { width: 105vw; right: -46%; top: 49%; opacity: .28; }
-  .dp-geometry-index { right: 8%; bottom: 13%; font-size: .58rem; }
-  .dp-hero-foot { font-size: .58rem; }
+  .dp-hero {
+    padding: 6.5rem 1.25rem 1.25rem;
+  }
+  .dp-hero-inner {
+    min-height: 650px;
+  }
+  .dp-hero-meta {
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.6rem;
+  }
+  .dp-hero-stage {
+    min-height: 560px;
+  }
+  .dp-hero-copy {
+    padding-block: 4rem 3rem;
+  }
+  .dp-hero-title {
+    font-size: clamp(3.35rem, 15vw, 5.2rem);
+    letter-spacing: -0.075em;
+  }
+  .dp-hero-intro {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
+  .dp-hero-description {
+    font-size: 0.9rem;
+  }
+  .dp-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+  .dp-geometry {
+    width: 105vw;
+    right: -46%;
+    top: 49%;
+    opacity: 0.28;
+  }
+  .dp-geometry-index {
+    right: 8%;
+    bottom: 13%;
+    font-size: 0.58rem;
+  }
+  .dp-hero-foot {
+    font-size: 0.58rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dp-geometry, .dp-geometry-plane { transition: none !important; transform: none !important; }
+  .dp-geometry,
+  .dp-geometry-plane {
+    transition: none !important;
+    transform: none !important;
+  }
 }

@@ -31,8 +31,8 @@ export function AEEMCaseStudy({ source, liveUrl }: { source: string; liveUrl?: s
           </h1>
           <div className="dp-aeem-deck">
             <p>
-              A website for understanding the organisation, exploring its documented activities
-              and finding a way to participate.
+              A website for understanding the organisation, exploring its documented activities and
+              finding a way to participate.
             </p>
             {liveUrl && (
               <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="dp-link">
@@ -101,8 +101,8 @@ export function AEEMCaseStudy({ source, liveUrl }: { source: string; liveUrl?: s
           <p className="dp-meta">A useful next step</p>
           <h2 className="dp-aeem-next-title">Does your organisation face a similar problem?</h2>
           <p className="dp-aeem-next-copy">
-            If people struggle to understand your work or find their way into it, tell me where
-            the journey gets difficult.
+            If people struggle to understand your work or find their way into it, tell me where the
+            journey gets difficult.
           </p>
         </div>
         <Link prefetch={false} href="/contact" className="dp-link">

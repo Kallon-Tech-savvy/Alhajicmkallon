@@ -98,12 +98,22 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {(project.links?.live || project.links?.source) && (
             <div className="dp-case-actions">
               {project.links?.live && (
-                <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="dp-link">
+                <a
+                  href={project.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dp-link"
+                >
                   Visit live project <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               )}
               {project.links?.source && (
-                <a href={project.links.source} target="_blank" rel="noopener noreferrer" className="dp-link">
+                <a
+                  href={project.links.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dp-link"
+                >
                   View source code <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               )}
@@ -111,7 +121,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           )}
           {project.technologies.length > 0 && (
             <ul className="dp-case-technologies" aria-label="Technologies">
-              {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+              {project.technologies.map((technology) => (
+                <li key={technology}>{technology}</li>
+              ))}
             </ul>
           )}
         </Reveal>

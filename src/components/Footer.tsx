@@ -25,8 +25,8 @@ export const Footer = ({ showInvitation = true }: { showInvitation?: boolean }) 
             <p className="dp-meta">A conversation begins here</p>
             <h2>Let’s give the right idea a real chance.</h2>
             <p>
-              Tell me what you’re working towards, what isn’t working or what you’re still trying
-              to figure out.
+              Tell me what you’re working towards, what isn’t working or what you’re still trying to
+              figure out.
             </p>
           </div>
           <Link prefetch={false} href="/contact" className="dp-footer-contact">
@@ -48,7 +48,9 @@ export const Footer = ({ showInvitation = true }: { showInvitation?: boolean }) 
           <ul>
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
-                <Link prefetch={false} href={item.href}>{item.name}</Link>
+                <Link prefetch={false} href={item.href}>
+                  {item.name}
+                </Link>
               </li>
             ))}
           </ul>

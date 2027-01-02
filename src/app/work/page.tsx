@@ -42,7 +42,9 @@ export default function WorkPage() {
           <p className="editorial-kicker mb-6 text-accent">Selected work</p>
           <h1 className="page-title">Ideas, put to work.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            Explore selected projects through the decisions behind them, what has been made and what the available evidence can tell us. Completed work and active development are clearly distinguished.
+            Explore selected projects through the decisions behind them, what has been made and what
+            the available evidence can tell us. Completed work and active development are clearly
+            distinguished.
           </p>
         </div>
       </header>
