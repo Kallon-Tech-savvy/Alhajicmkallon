@@ -11,7 +11,7 @@
   --ui-elevated: #ffffff;
   --ui-text: #101112;
   --ui-muted: #555650;
-  --ui-accent: #956047;
+  --ui-accent: #8d5a42;
   --ui-action: #80513e;
   --ui-border: #a5a49d;
   --ui-on-action: #ffffff;
@@ -20,7 +20,7 @@
   --ui-warning: #80513e;
   --brand-blue: #101112;
   --brand-blue-hover: #252829;
-  --brand-orange: #956047;
+  --brand-orange: #8d5a42;
   --brand-paper: #f4f2ec;
   --brand-ink: #101112;
   --color-midnight: var(--ui-background);
@@ -54,7 +54,7 @@
   --shell-background: #101112;
   --shell-text: #f4f2ec;
   --shell-muted: #b5b1a6;
-  --shell-accent: #b47b60;
+  --shell-accent: #bc8164;
   --shell-field: #191b1c;
   --shell-field-hover: #252829;
   --shell-border: #303333;
@@ -82,7 +82,7 @@
   --ui-elevated: #252829;
   --ui-text: #f4f2ec;
   --ui-muted: #b5b1a6;
-  --ui-accent: #b47b60;
+  --ui-accent: #bc8164;
   --ui-action: #c18a70;
   --ui-on-action: #101112;
   --ui-border: #555957;
