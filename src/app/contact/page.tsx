@@ -5,6 +5,7 @@ import { Code, Users, ArrowRight, Book, Video } from 'lucide-react';
 import { SUBSTACK_URL } from '@/lib/public-channels';
 import { ContactForm } from '@/components/ContactForm';
 import { Reveal } from '@/components/Reveal';
+import { serializeJsonLd } from '@/lib/serialize-json-ld';
 
 const description =
   'Start a conversation with Alhaji C.M. Kallon about an idea, product or difficult problem. No finished brief is needed.';
@@ -61,9 +62,49 @@ const socialLinks = [
   },
 ];
 
+const siteUrl = 'https://alhajikallon.com';
+
+// Public contact routes only; addresses match the visible page and FAQ. No phone number is published.
+const contactStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      '@id': `${siteUrl}/contact#page`,
+      url: `${siteUrl}/contact`,
+      name: 'Contact Alhaji C.M. Kallon',
+      description,
+      about: { '@id': `${siteUrl}/#person` },
+      mainEntity: { '@id': `${siteUrl}/#person` },
+      isPartOf: { '@id': `${siteUrl}/#website` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'general enquiries',
+          email: 'info@alhajikallon.com',
+          url: `${siteUrl}/contact`,
+        },
+        {
+          '@type': 'ContactPoint',
+          contactType: 'technical and development questions',
+          email: 'dev@alhajikallon.com',
+        },
+      ],
+    },
+  ],
+};
+
 export default function ContactPage() {
   return (
     <main className="dp-interior-page dp-contact-page min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactStructuredData) }}
+      />
       <Navbar />
 
       <header className="dp-contact-intro page-intro site-gutter">

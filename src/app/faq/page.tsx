@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { SERVICES } from '@/lib/services';
 
 const siteUrl = 'https://alhajikallon.com';
 
@@ -60,6 +61,16 @@ const faqs = [
         question: 'What services does Alhaji Kallon offer?',
         answer:
           'Alhaji Kallon offers four connected areas of work: problem discovery, product thinking, experience design and engineering. Problem discovery examines users, context and current workarounds. Product thinking clarifies the value proposition, risky assumptions and useful first version. Experience design shapes information, journeys and interfaces. Engineering builds and improves products with attention to usability, performance, accessibility, reliability and security.',
+      },
+      {
+        question: 'What are the three ways to work with Alhaji Kallon?',
+        answer: `Alhaji Kallon’s services page describes three ways to work together. ${SERVICES.map(
+          (service) => `${service.name}: ${service.summary}`,
+        ).join(' ')}`,
+        links: SERVICES.map((service) => ({
+          label: service.name,
+          href: `/services/${service.slug}`,
+        })),
       },
       {
         question: 'Who does Alhaji Kallon work with?',

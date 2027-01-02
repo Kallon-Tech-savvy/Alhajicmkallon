@@ -1,3 +1,4 @@
+import { SERVICES } from '@/lib/services';
 import { ARTICLES, PROJECTS } from '@/packages/content/server';
 
 const siteUrl = 'https://alhajikallon.com';
@@ -5,6 +6,22 @@ const siteUrl = 'https://alhajikallon.com';
 function section(title: string, body: string) {
   return `## ${title}\n\n${body.trim()}\n`;
 }
+
+const serviceText = SERVICES.map((service) =>
+  section(
+    service.name,
+    [
+      `URL: ${siteUrl}/services/${service.slug}`,
+      `Proposition: ${service.proposition}`,
+      `Summary: ${service.summary}`,
+      '',
+      service.intro,
+      service.startHere,
+      '',
+      ...service.faqs.flatMap((faq) => [`Q: ${faq.question}`, `A: ${faq.answer}`, '']),
+    ].join('\n'),
+  ),
+).join('\n');
 
 const projectText = PROJECTS.map((project) =>
   section(
@@ -57,6 +74,7 @@ const content = [
       'Alhaji C. M. Kallon is a Sierra Leonean design engineer and software developer focused on clarifying business ideas and turning them into working digital products.',
       `Canonical homepage: ${siteUrl}/`,
       `About: ${siteUrl}/about`,
+      `Services: ${siteUrl}/services`,
       `Selected work: ${siteUrl}/work`,
       `Writing: ${siteUrl}/writing`,
       `Knowledge hub: ${siteUrl}/knowledge`,
@@ -72,6 +90,7 @@ const content = [
       '- Use canonical page URLs when citing or linking to content.',
     ].join('\n'),
   ),
+  serviceText,
   projectText,
   articleText,
 ]
